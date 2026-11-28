@@ -7,6 +7,7 @@
   <meta name="description" content="만든 웹앱과 콘텐츠, 쓸모 있는 자료를 모아 보여 주는 ZeroLab 데모 쇼케이스입니다.">
   <title>ZeroLab — 작은 실험의 쇼케이스</title>
   <!-- v2: Cue 초안(index.html)에 Vooy 검수 보완 A~E를 통합한 단일 HTML 초안입니다. 외부 라이브러리·폰트·추적 코드는 쓰지 않습니다. -->
+  <!-- 2026-11-28: 무료 서식 섹션 추가(46종 × 3디자인 × 4포맷 = 552파일, forms/ 아래 정적 파일 직접 다운로드). -->
   <!-- 2026-11-26: 카테고리를 실무형 4종(업무 자동화·문서·서류 관리·웹앱·도구·실전 가이드)으로 개편하고 예시 카드를 4개로 맞췄습니다. -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
   <style>
@@ -131,6 +132,41 @@
     .footer-brand { color: white; font-weight: 800; }
     .toast { position: fixed; z-index: 20; left: 50%; bottom: 24px; max-width: calc(100% - 32px); padding: 12px 17px; border-radius: 12px; background: #172238; color: white; box-shadow: var(--shadow); font-size: 12px; opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .2s ease, transform .2s ease; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- 무료 서식 (Free forms) ---------- */
+    .count-badge { display: inline-block; margin-left: 10px; padding: 5px 11px; border: 1px solid #cfe9dc; border-radius: 999px; background: #e6f7ef; color: #1f6a4f; font-size: 12px; font-weight: 850; letter-spacing: 0; vertical-align: middle; }
+    .filter-count { margin-left: 5px; color: inherit; font-size: 11px; font-weight: 800; opacity: .62; }
+    .design-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; margin: 0 0 20px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .design-label { color: #85929f; font-size: 10.5px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .design-toggle { display: flex; flex-wrap: wrap; gap: 6px; }
+    .design-button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #e1e7e3; border-radius: 999px; background: transparent; color: #5e6b7e; font-size: 12px; font-weight: 750; }
+    .design-button:hover { border-color: #c3cec9; }
+    .design-button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .swatch { width: 11px; height: 11px; border: 1px solid rgba(0,0,0,.13); border-radius: 3px; }
+    .swatch.navy { background: #1f3a5f; }
+    .swatch.mono { background: #111827; }
+    .swatch.teal { background: #0f766e; }
+    .design-hint { margin-left: auto; color: #8b96a5; font-size: 11px; }
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .form-card { display: flex; flex-direction: column; padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 6px 22px rgba(18,34,55,.025); transition: transform .2s ease, box-shadow .2s ease; }
+    .form-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .form-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .form-num { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: #f1f4f2; color: #5d6b7d; font-size: 12px; font-weight: 850; }
+    .form-cat { padding: 4px 8px; border-radius: 999px; background: #eef4f1; color: #3d6f5c; font-size: 10.5px; font-weight: 800; }
+    .form-card h3 { margin: 13px 0 4px; font-size: 16px; letter-spacing: -.03em; overflow-wrap: anywhere; }
+    .form-kind { margin: 0 0 8px; color: #8b97a6; font-size: 10.5px; font-weight: 700; }
+    .form-desc { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+    .fmt-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 13px; border-top: 1px solid #eef1ef; }
+    .fmt { display: inline-flex; align-items: center; gap: 5px; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; font-size: 11px; font-weight: 850; transition: transform .15s ease, filter .15s ease; }
+    .fmt:hover { filter: brightness(.97); transform: translateY(-1px); }
+    .fmt .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; }
+    .fmt.pdf { background: #fdf0ee; border-color: #f5ddd7; color: #a4402f; }
+    .fmt.xlsx { background: #eaf6ef; border-color: #d7ecdf; color: #286b4b; }
+    .fmt.docx { background: #eef2fb; border-color: #dde5f4; color: #2f4f8a; }
+    .fmt.hwpx { background: #f7f2e7; border-color: #efe6d1; color: #6c5626; }
+    .forms-note { display: flex; gap: 13px; align-items: flex-start; margin-top: 22px; padding: 16px 18px; border: 1px solid #dfe6e1; border-radius: 13px; background: #f2f6f3; color: #54655c; font-size: 12px; }
+    .forms-note strong { display: block; margin-bottom: 2px; color: #244b38; }
+
     @media (max-width: 800px) {
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
       .hero { padding: 67px 0 45px; }
@@ -138,7 +174,7 @@
       .orbit { width: 265px; height: 265px; }
       .section-head { align-items: flex-start; flex-direction: column; }
       .search { width: 100%; }
-      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid, .form-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 560px) {
       .wrap { width: min(100% - 30px, 1120px); }
@@ -152,11 +188,14 @@
       .visual { min-height: 270px; }
       .showcase-window { width: min(92%, 320px); }
       section.content-section { padding: 64px 0; }
-      .card-grid, .principle-grid { grid-template-columns: 1fr; }
+      .card-grid, .principle-grid, .form-grid { grid-template-columns: 1fr; }
       .project-card { min-height: 270px; }
       .trust-items { justify-content: flex-start; gap: 10px 19px; font-size: 11px; }
       .about-callout { align-items: flex-start; flex-direction: column; padding: 22px; }
       .footer-row { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .count-badge { display: inline-block; margin-left: 0; margin-top: 8px; }
+      .design-hint { display: none; }
+      .form-card { padding: 17px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
@@ -171,6 +210,7 @@
       <a class="brand" href="#top" aria-label="ZeroLab 홈"><span class="brand-mark" aria-hidden="true">Z</span><span>ZeroLab</span></a>
       <div class="nav-links">
         <a href="#work">작업물</a>
+        <a href="#forms">무료 서식</a>
         <a href="#downloads">다운로드</a>
         <a href="#about">소개</a>
       </div>
@@ -187,6 +227,7 @@
           <p class="hero-copy">직접 만든 도구와 콘텐츠, 바로 써볼 수 있는 자료를 모았습니다. 하나씩 만들고, 나누고, 더 나은 다음 버전을 실험합니다.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#work">작업물 살펴보기 <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="#forms">무료 서식 552파일</a>
             <a class="button button-ghost" href="#about">운영 원칙</a>
           </div>
         </div>
@@ -210,6 +251,7 @@
         <span><b class="check" aria-hidden="true">✓</b> 로그인 없이 둘러보기</span>
         <span><b class="check" aria-hidden="true">✓</b> 외부 추적 스크립트 없음</span>
         <span><b class="check" aria-hidden="true">✓</b> 한 파일로 가볍게 시작</span>
+        <span><b class="check" aria-hidden="true">✓</b> 무료 서식 46종 · 552파일</span>
       </div>
     </div>
 
@@ -234,6 +276,31 @@
         <div class="notice" id="downloads">
           <span aria-hidden="true">ⓘ</span>
           <div><strong>다운로드는 데모 파일입니다</strong>버튼을 누르면 예시 텍스트 파일이 브라우저에서 생성됩니다. 실제 공개 전에는 파일 내용과 라이선스, 개인정보 포함 여부를 확인해 주세요.</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="content-section" id="forms" aria-labelledby="forms-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">FREE FORMS · 46 × 3 DESIGNS × 4 FORMATS</p>
+            <h2 id="forms-title">무료 서식 <span class="count-badge" id="formCountBadge">46종 · 552파일</span></h2>
+            <p class="section-desc">실무에서 가장 많이 찾는 서식 46종을 디자인 3가지, 포맷 4가지(PDF·XLSX·DOCX·HWPX)로 준비했습니다. 로그인 없이 바로 내려받고, 금액과 이름은 모두 더미 값입니다.</p>
+          </div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="formSearch" type="search" placeholder="서식 이름·용도 검색 (예: 견적, 외상값)" aria-label="무료 서식 검색"></label>
+        </div>
+        <div class="filter-row" role="group" aria-label="서식 분류 필터" id="formFilters"></div>
+        <div class="design-row">
+          <span class="design-label">디자인</span>
+          <div class="design-toggle" role="group" aria-label="디자인 선택" id="designToggle"></div>
+          <span class="design-hint" id="designHint">선택한 디자인으로 4개 포맷이 내려받힙니다</span>
+        </div>
+        <div class="form-grid" id="formGrid" aria-live="polite"></div>
+        <div class="forms-note">
+          <span aria-hidden="true">ⓘ</span>
+          <div><strong>받은 파일은 그대로 쓸 수 있습니다</strong>PDF·HWPX는 A4 한 장으로 맞췄고, XLSX는 수량×단가·부가세 10%·합계 수식이 살아 있으며, DOCX는 표를 그대로 편집할 수 있습니다. 회사명·성명·계좌는 더미 값이니 실제 사용 시 바꿔 쓰세요.</div>
         </div>
       </div>
     </section>
@@ -395,6 +462,93 @@
     searchInput.addEventListener("input", renderCards);
     document.getElementById("year").textContent = new Date().getFullYear();
     renderCards();
+
+    /* ---------- 무료 서식 렌더러 ---------- */
+    (function () {
+      const DATA = {"counts":{"forms":46,"designs":3,"formats":4,"files":552},"designs":[{"id":"01_네이비_모던","label":"네이비 모던","tone":"navy"},{"id":"02_클래식_모노","label":"클래식 모노","tone":"mono"},{"id":"03_포레스트_틸","label":"포레스트 틸","tone":"teal"}],"categories":[{"id":"01_사업_경리","label":"사업·경리","count":12},{"id":"02_인사_노무","label":"인사·노무","count":13},{"id":"03_계약_법무","label":"계약·법무","count":14},{"id":"04_자영업_매장","label":"자영업·매장","count":4},{"id":"05_생활_교육_행사","label":"생활·교육·행사","count":3}],"forms":[{"n":"거래명세서","c":"01_사업_경리","k":"A 경리·전표","d":"물품을 주고받은 내역과 공급가액·부가세를 남기는 정산 문서. 거래처 확인 서명란 포함."},{"n":"견적서","c":"01_사업_경리","k":"A 경리·전표","d":"거래처에 제시할 품목·수량·단가와 부가세를 한 장에 정리하는 견적 문서. 합계는 엑셀에서 자동으로 계산됩니다."},{"n":"납품서","c":"01_사업_경리","k":"C 납품·인수","d":"물건을 넘기고 인수자 서명을 받는 납품 확인서."},{"n":"매출_매입_관리표","c":"01_사업_경리","k":"A 경리·전표","d":"월별 매출·매입·차액(매출총이익)을 한 장에 정리하는 관리표. 차액은 엑셀에서 자동 계산."},{"n":"미수금독촉장(지급요청서)","c":"01_사업_경리","k":"A 경리·전표","d":"밀린 외상값을 정중하게 청구하는 지급 요청서. 미수 건별 내역과 입금 계좌를 담았습니다."},{"n":"발주서","c":"01_사업_경리","k":"A 경리·전표","d":"거래처에 물품을 주문하면서 품목·수량·납기일을 알리는 문서."},{"n":"세금계산서_양식","c":"01_사업_경리","k":"A 경리·전표","d":"세금계산서를 쓰기 전에 공급가액·부가세 구성을 잡아보는 작성 양식."},{"n":"영수증","c":"01_사업_경리","k":"A 경리·전표","d":"현장 수납·소액 결제를 확인해 주는 간이 영수증."},{"n":"입금표","c":"01_사업_경리","k":"A 경리·전표","d":"건별 입금 내역을 적어 수납을 확인하는 표."},{"n":"지급명세서","c":"01_사업_경리","k":"A 경리·전표","d":"직원별 지급액·공제액·실지급액을 정리하는 급여 지급 명세."},{"n":"지출결의서","c":"01_사업_경리","k":"A 경리·전표","d":"업무에 쓴 비용을 항목별로 정리해 결재를 받는 내부 문서."},{"n":"청구서_인보이스","c":"01_사업_경리","k":"A 경리·전표","d":"용역·물품 대금을 청구하는 인보이스. 입금 계좌와 지급 기한을 함께 적습니다."},{"n":"경력증명서","c":"02_인사_노무","k":"B 증명·통지","d":"담당 업무와 근무 기간을 증명해 제출하는 경력 증명서."},{"n":"사직서","c":"02_인사_노무","k":"B 신청·평가","d":"퇴직 의사와 사직일·인수인계 계획을 밝히는 문서."},{"n":"수습평가서","c":"02_인사_노무","k":"B 신청·평가","d":"수습 기간 종료 전 항목별 배점과 종합 의견을 남기는 평가서."},{"n":"시말서_경위서","c":"02_인사_노무","k":"B 신청·평가","d":"업무상 문제의 경위와 재발 방지 대책을 적는 경위서."},{"n":"아르바이트_단기근로계약서","c":"02_인사_노무","k":"C 계약","d":"1개월 단기·단시간 근로용 계약서. 시급·근무시간·휴게·4대보험 조건표 포함."},{"n":"야근_특근신청서","c":"02_인사_노무","k":"B 신청·평가","d":"일자별 연장·휴일 근무 시간을 합계로 정리하는 신청서."},{"n":"연차휴가신청서","c":"02_인사_노무","k":"B 신청·평가","d":"연차 사용 일시와 사유를 적어 승인을 받는 신청서."},{"n":"이력서","c":"02_인사_노무","k":"B 이력서","d":"인적사항·학력·경력·자격을 사진과 함께 정리하는 표준 이력서."},{"n":"인사발령통지서","c":"02_인사_노무","k":"B 증명·통지","d":"전보·승진 등 발령 전후를 나란히 비교해 알리는 통지서."},{"n":"재직증명서","c":"02_인사_노무","k":"B 증명·통지","d":"재직 중임과 직위·입사일을 증명해 발급하는 문서."},{"n":"출장신청서","c":"02_인사_노무","k":"B 신청·평가","d":"출장 목적·기간·교통비·일비를 정리해 승인을 받는 신청서."},{"n":"퇴직원","c":"02_인사_노무","k":"B 신청·평가","d":"퇴직 사유와 인수인계 항목을 적어 제출하는 퇴직 문서."},{"n":"표준근로계약서","c":"02_인사_노무","k":"B 근로계약","d":"근무 장소·업무·임금·근로시간 등 근로조건을 정하는 표준 근로계약서."},{"n":"각서(이행각서)","c":"03_계약_법무","k":"C 계약","d":"지급·이행을 약속하는 내용을 적어 서명하는 각서."},{"n":"내용증명","c":"03_계약_법무","k":"C 편지·내용증명","d":"지급 촉구·계약 해지 같은 의사를 편지 형식으로 남기는 내용증명."},{"n":"동업계약서","c":"03_계약_법무","k":"C 계약","d":"공동사업의 출자·지분·손익분배·탈퇴 조건을 정하는 계약서."},{"n":"물품인수증","c":"03_계약_법무","k":"C 납품·인수","d":"물품을 인수했다는 사실과 상태를 확인해 주는 인수증."},{"n":"부동산임대차계약서","c":"03_계약_법무","k":"C 계약","d":"보증금·월세·기간·특약 등 임대차 조건을 정하는 계약서."},{"n":"비밀유지서약서_NDA","c":"03_계약_법무","k":"C 계약","d":"협업·거래 과정에서 알게 된 정보를 누설하지 않겠다는 서약서."},{"n":"업무일지","c":"03_계약_법무","k":"C 기록·일지","d":"하루 업무 내용과 특이 사항, 다음 날 할 일을 적는 일지."},{"n":"업무협약서_MOU","c":"03_계약_법무","k":"C 계약","d":"기관·업체 간 협력 범위와 역할을 확인하는 업무협약서(MOU)."},{"n":"용역계약서(프리랜서)","c":"03_계약_법무","k":"C 계약","d":"프리랜서 외주 용역의 범위·대금·지식재산권·비밀유지 조항을 담은 계약서."},{"n":"위임장","c":"03_계약_법무","k":"C 계약","d":"특정 업무를 다른 사람에게 맡기는 권한을 위임하는 문서."},{"n":"자동차매매계약서","c":"03_계약_법무","k":"C 계약","d":"차량 정보와 매매 가격·인도일·하자 조건을 정하는 계약서."},{"n":"차용증","c":"03_계약_법무","k":"C 계약","d":"금액·이자·상환 기간을 정해 돈을 빌리고 갚는 내용을 남기는 문서."},{"n":"합의서","c":"03_계약_법무","k":"C 계약","d":"분쟁이나 거래 조건에 대해 양쪽이 합의한 내용을 남기는 문서."},{"n":"회의록","c":"03_계약_법무","k":"C 기록·일지","d":"회의 일시·참석자·안건·결정 사항을 표와 글로 남기는 기록."},{"n":"매장_인수인계서","c":"04_자영업_매장","k":"A 경리·전표","d":"교대 근무 때 시재·매출·재고·시설 점검을 넘겨주는 인수인계서."},{"n":"예약_주문접수표","c":"04_자영업_매장","k":"A 경리·전표","d":"예약 시간·인원·주문·금액을 접수 순서대로 적는 접수표."},{"n":"일일정산표(시재표)","c":"04_자영업_매장","k":"A 경리·전표","d":"결제수단별 매출과 권종별 시재를 한 장에 맞춰 보는 일일 정산표."},{"n":"재고실사표","c":"04_자영업_매장","k":"A 경리·전표","d":"장부수량과 실사수량을 비교해 과부족·재고금액을 정리하는 표. 자동 계산."},{"n":"가정통신문(안내문)","c":"05_생활_교육_행사","k":"B 공지·가정통신문","d":"학교·기관에서 학부모·이용자에게 안내와 협조를 전하는 공지문."},{"n":"초대장(행사안내장)","c":"05_생활_교육_행사","k":"C 초대장","d":"행사 개요·인사말·순서를 담아 초대하는 초대장."},{"n":"학습_일일계획표","c":"05_생활_교육_행사","k":"C 기록·일지","d":"시간표와 오늘의 목표·배운 점·내일 계획을 적는 학생용 계획표."}]};
+      const grid = document.getElementById("formGrid");
+      const searchInput2 = document.getElementById("formSearch");
+      const filters = document.getElementById("formFilters");
+      const toggle = document.getElementById("designToggle");
+      const hint = document.getElementById("designHint");
+      const badge = document.getElementById("formCountBadge");
+      if (!grid) return;
+
+      const cats = [{ id: "all", label: "전체", count: DATA.forms.length }]
+        .concat(DATA.categories.map(c => ({ id: c.id, label: c.label, count: c.count })));
+      let activeCat = "all";
+      let design = DATA.designs[0].id;
+
+      badge.textContent = DATA.counts.forms + "종 · " + DATA.counts.files + "파일";
+
+      filters.innerHTML = cats.map(c =>
+        `<button class="filter-button" type="button" data-cat="${c.id}" aria-pressed="${c.id === "all"}">${c.label}<span class="filter-count">${c.count}</span></button>`
+      ).join("");
+
+      toggle.innerHTML = DATA.designs.map(d =>
+        `<button class="design-button" type="button" data-design="${d.id}" aria-pressed="${d.id === design}"><i class="swatch ${d.tone}" aria-hidden="true"></i>${d.label}</button>`
+      ).join("");
+
+      function designLabel(id) {
+        const d = DATA.designs.find(x => x.id === id);
+        return d ? d.label : id;
+      }
+
+      function fileHref(form, ext) {
+        return encodeURI("forms/" + form.c + "/" + form.n + "/" + design + "/" + form.n + "_" + design + "." + ext);
+      }
+
+      function render() {
+        const q = searchInput2.value.trim().toLocaleLowerCase("ko-KR");
+        let n = 0;
+        const visible = DATA.forms.filter(f => {
+          const okCat = activeCat === "all" || f.c === activeCat;
+          if (!okCat) return false;
+          if (!q) return true;
+          const hay = [f.n, f.c, f.k, f.d].join(" ").toLocaleLowerCase("ko-KR");
+          return hay.includes(q);
+        });
+        if (!visible.length) {
+          grid.innerHTML = '<div class="empty-state">조건에 맞는 서식이 없습니다. 다른 검색어를 입력해 보세요.</div>';
+          return;
+        }
+        grid.innerHTML = visible.map(f => {
+          n += 1;
+          const num = DATA.forms.indexOf(f) + 1;
+          const buttons = ["pdf", "xlsx", "docx", "hwpx"].map(ext => {
+            const name = f.n + "_" + design + "." + ext;
+            return `<a class="fmt ${ext}" href="${fileHref(f, ext)}" download="${name}" title="${name} 내려받기"><i class="dot" aria-hidden="true"></i>${ext.toUpperCase()}</a>`;
+          }).join("");
+          return `<article class="form-card">
+            <div class="form-top"><span class="form-num">${String(num).padStart(2, "0")}</span><span class="form-cat">${f.c.replace(/^\d+_/, "").replace(/_/g, " ")}</span></div>
+            <h3>${f.n}</h3>
+            <p class="form-kind">${f.k}</p>
+            <p class="form-desc">${f.d}</p>
+            <div class="fmt-row">${buttons}</div>
+          </article>`;
+        }).join("");
+      }
+
+      filters.addEventListener("click", e => {
+        const b = e.target.closest("[data-cat]");
+        if (!b) return;
+        activeCat = b.dataset.cat;
+        [...filters.querySelectorAll("[data-cat]")].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        render();
+      });
+
+      toggle.addEventListener("click", e => {
+        const b = e.target.closest("[data-design]");
+        if (!b) return;
+        design = b.dataset.design;
+        [...toggle.querySelectorAll("[data-design]")].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        hint.textContent = designLabel(design) + " 디자인으로 내려받습니다";
+        render();
+      });
+
+      searchInput2.addEventListener("input", render);
+      render();
+    })();
   </script>
 </body>
 </html>
