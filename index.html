@@ -482,7 +482,7 @@
       let activeCat = "all";
       let design = DATA.designs[0].id;
 
-      badge.textContent = DATA.counts.forms + "종 · " + DATA.counts.files + "파일";
+      badge.textContent = DATA.counts.forms + "종 · " + DATA.counts.files.toLocaleString("en-US") + "파일";
 
       filters.innerHTML = cats.map(c =>
         `<button class="filter-button" type="button" data-cat="${c.id}" aria-pressed="${c.id === "all"}">${c.label}<span class="filter-count">${c.count}</span></button>`
