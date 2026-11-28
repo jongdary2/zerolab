@@ -10884,11 +10884,13 @@
   "share": "anyoneWithLink / reader (폴더 상속)",
   "note": "각 서식·디자인별 구글 시트(스프레드시트)·슬라이드(프레젠테이션) 사본 링크. 링크를 열면 구글의 \"사본 만들기\" 화면이 뜹니다(/copy). 로그인 없이 내려받기 외에 구글 계정으로 바로 사본을 만들어 쓸 수 있습니다.",
   "source": "documents/freeforms-master/google_templates_map.json",
-  "updated_at": "2026-11-28T21:44:54+09:00",
+  "updated_at": "2026-11-28T22:06:30+09:00",
   "counts": {
    "sheets": 540,
    "slides": 540,
    "copy_links": 1080
-  }
+  },
+  "updated_at_note": "마지막 슬라이드 교체 시각(슬라이드 540덱 재생성 완료). 시트는 2026-11-28T21:44:54+09:00 까지 업로드.",
+  "map_updated_at": "2026-11-28T21:44:54+09:00"
  }
 }
