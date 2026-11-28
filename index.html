@@ -134,6 +134,7 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* ---------- 무료 서식 (Free forms) ---------- */
+    section[id] { scroll-margin-top: 88px; }
     .count-badge { display: inline-block; margin-left: 10px; padding: 5px 11px; border: 1px solid #cfe9dc; border-radius: 999px; background: #e6f7ef; color: #1f6a4f; font-size: 12px; font-weight: 850; letter-spacing: 0; vertical-align: middle; }
     .filter-count { margin-left: 5px; color: inherit; font-size: 11px; font-weight: 800; opacity: .62; }
     .design-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 12px; margin: 0 0 20px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
@@ -489,6 +490,11 @@
         `<button class="design-button" type="button" data-design="${d.id}" aria-pressed="${d.id === design}"><i class="swatch ${d.tone}" aria-hidden="true"></i>${d.label}</button>`
       ).join("");
 
+      function catLabel(id) {
+        const c = DATA.categories.find(x => x.id === id);
+        return c ? c.label : id;
+      }
+
       function designLabel(id) {
         const d = DATA.designs.find(x => x.id === id);
         return d ? d.label : id;
@@ -520,7 +526,7 @@
             return `<a class="fmt ${ext}" href="${fileHref(f, ext)}" download="${name}" title="${name} 내려받기"><i class="dot" aria-hidden="true"></i>${ext.toUpperCase()}</a>`;
           }).join("");
           return `<article class="form-card">
-            <div class="form-top"><span class="form-num">${String(num).padStart(2, "0")}</span><span class="form-cat">${f.c.replace(/^\d+_/, "").replace(/_/g, " ")}</span></div>
+            <div class="form-top"><span class="form-num">${String(num).padStart(2, "0")}</span><span class="form-cat">${catLabel(f.c)}</span></div>
             <h3>${f.n}</h3>
             <p class="form-kind">${f.k}</p>
             <p class="form-desc">${f.d}</p>
