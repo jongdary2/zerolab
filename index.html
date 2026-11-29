@@ -674,6 +674,8 @@
             a.setAttribute("aria-disabled", "true");
           }
         });
+        const gRow = card.querySelector(".g-row");
+        if (gRow) gRow.setAttribute("aria-label", f.n + " " + designLabel(did) + " 구글 사본");
       }
 
       function render() {
