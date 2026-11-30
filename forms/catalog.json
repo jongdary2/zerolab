@@ -9,10 +9,10 @@
   "formats": 4,
   "files": 7200,
   "previews": 1800,
-  "google_sheets": 1620,
-  "google_slides": 1620,
-  "google_copy_links": 3240,
-  "google_forms": 540
+  "google_sheets": 1800,
+  "google_slides": 1800,
+  "google_copy_links": 3600,
+  "google_forms": 600
  },
  "designs": [
   {
@@ -361,6 +361,20 @@
     "거래실적확인서_03_포레스트_틸.xlsx": 8029,
     "거래실적확인서_03_포레스트_틸.docx": 39015,
     "거래실적확인서_03_포레스트_틸.hwpx": 11655
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/14NJxMxLx0DuikG6ZIi4JEiGIUsFhpIqJK-GusIQdHjY/copy",
+     "slides": "https://docs.google.com/presentation/d/1qB8DG3zBlSnyENZkC1XRAShgeJXpkKo6f62mvmsR1bQ/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1AIYua51XDzbElAJ_BTIdaIGi_JjRgGwoJWYnd_0DuLw/copy",
+     "slides": "https://docs.google.com/presentation/d/1DGPbfhY3bcKATOs9Zu83DLC3zCt-4Qo-uZBc0HrtnMY/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1zn4kWTK4y3I-oVIRwMVWt0ffZ8r8Vs2u7dgFF_sHrMg/copy",
+     "slides": "https://docs.google.com/presentation/d/1Y24nJpP6A7VCcMe4mnjeWCkcP33eDLdOt7fGAI5NrUg/copy"
+    }
    }
   },
   {
@@ -467,6 +481,20 @@
     "거래처방문보고서_03_포레스트_틸.xlsx": 8494,
     "거래처방문보고서_03_포레스트_틸.docx": 39300,
     "거래처방문보고서_03_포레스트_틸.hwpx": 12127
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1rXjim659HUSPF9edYHv0xm7IOM-4Zae4-U2OUMJSa6Y/copy",
+     "slides": "https://docs.google.com/presentation/d/1HVp4wrHXBi2NNS8yrMrqN5TJUVe5yD78sX4kUOyRfCg/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/12lEu6f3WSX-xmTTWvWAU2QMUELz8tsUxWZRgqNDXe2M/copy",
+     "slides": "https://docs.google.com/presentation/d/1Fugy48bOIdAEigkhpTdtLogRXG9rHLPga1qCYUxztYs/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1IJqUQwzGPqC3rY7iXmxo3bJRZFtd-7JSAOOedQvLTSg/copy",
+     "slides": "https://docs.google.com/presentation/d/1pnfDrunIZ2gCb93Zafbj-t5CWbU3ytxRZKyTS7D9ZE8/copy"
+    }
    }
   },
   {
@@ -573,6 +601,20 @@
     "거래처신용조사서_03_포레스트_틸.xlsx": 8153,
     "거래처신용조사서_03_포레스트_틸.docx": 39353,
     "거래처신용조사서_03_포레스트_틸.hwpx": 12042
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/13PVaXBuP1ycmclcdTzyLym0X6EMNO3T-wUsqm4Jg0Y8/copy",
+     "slides": "https://docs.google.com/presentation/d/1OjcYEXsuVZlbi6tComxpjtiHKtoVexuw26E8Fdm08oE/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1MrIadRKYjv1lfz6CIqySqxmkhT-RGiAR-yzsZFlxz4Y/copy",
+     "slides": "https://docs.google.com/presentation/d/1CBke9yVeEIljeSSOK56jx3xD4nsWKF4NUOaRtxazz2U/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1s3AVHln_QUVLe5-e-eVWKEPIbAIAMI3DL1Yzr9jxlP4/copy",
+     "slides": "https://docs.google.com/presentation/d/1LphGAhVdar0Te2c8mcmqW_ZgBtHnjoF4pO7sExh6LKM/copy"
+    }
    }
   },
   {
@@ -2359,6 +2401,20 @@
     "반품매입정산서_03_포레스트_틸.xlsx": 8788,
     "반품매입정산서_03_포레스트_틸.docx": 39983,
     "반품매입정산서_03_포레스트_틸.hwpx": 13208
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1guA_Iz_srTXggNQOHSIbxMSo_U0XUt_T8u5pr8xZguM/copy",
+     "slides": "https://docs.google.com/presentation/d/1GXbjIT_H608sJrfOkdtc9WzSozBmHxGqxJIxbIKzRaE/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1HNHMaBIA6_iySFxkHJ7IOMCvBdPaAvOVa8WZUFMHuNc/copy",
+     "slides": "https://docs.google.com/presentation/d/1HnmqIXqSNguLGGG2K8jT0Mrmr1SEgoFWT06GUxv6xHk/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1AZYLA6z2Ho-Oi_oR4fgqFPcBPGnmeBjnwBop_vVJmQY/copy",
+     "slides": "https://docs.google.com/presentation/d/1vYC0fFFCXAQiiEfza5Eihf5Lh0wZXZgsoAvhJRkRjqk/copy"
+    }
    }
   },
   {
@@ -2945,6 +3001,20 @@
     "비교견적표_03_포레스트_틸.xlsx": 7905,
     "비교견적표_03_포레스트_틸.docx": 38973,
     "비교견적표_03_포레스트_틸.hwpx": 11532
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Qn5LBLuJbYlmTpbYLnY6Y_XSFrPkZpuTEco2xMA6-Fo/copy",
+     "slides": "https://docs.google.com/presentation/d/1jQiKofbnNkC2atR_mWyaRrIKQAJ1eNP9UZNLCLz32N0/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1MwGhG33K0cQohiL87L1gP1FYBd3zj_GX94c2G5cC_IA/copy",
+     "slides": "https://docs.google.com/presentation/d/1JIfvvM6Yj_ylLrYa-egLNQov_kCbgWVwE7Ee8YmJ_-Y/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/16ufDxpJ9IkYJh85q_wAgtgF8_syusPHtOGr69bBp4GE/copy",
+     "slides": "https://docs.google.com/presentation/d/1ynM4IZSsmtdJX30Tchb-n89xHIU7DUSOne8wv9Vlmyg/copy"
+    }
    }
   },
   {
@@ -3711,6 +3781,20 @@
     "세무조사대응체크리스트_03_포레스트_틸.xlsx": 8695,
     "세무조사대응체크리스트_03_포레스트_틸.docx": 39576,
     "세무조사대응체크리스트_03_포레스트_틸.hwpx": 12428
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1F1ufBnOFy7D310L934WWu_KmLlvMLuQVrunmd0K6jIU/copy",
+     "slides": "https://docs.google.com/presentation/d/15gBnBgfB4z-XfsQJK3lo3yrtXhTzFHrpTOA96HsZzxc/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1FsmGBpdeRKwcKMlxcbkWBghHHAY7htxrk4VXfqNGTK4/copy",
+     "slides": "https://docs.google.com/presentation/d/1cGCiaQayFlJvDAnb3vEsN2xaHFiF9LN2f6bZo4kEeD8/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Zau8NAh2E8x6c7jZP-YjNUswXlgfFAQHD8kc4nVsLNI/copy",
+     "slides": "https://docs.google.com/presentation/d/1CgaWfmH1PaSLI6rtgV_36Bc-5uTZgXrEzTszOUNuB8w/copy"
+    }
    }
   },
   {
@@ -4177,6 +4261,20 @@
     "수주확인서_03_포레스트_틸.xlsx": 8534,
     "수주확인서_03_포레스트_틸.docx": 39620,
     "수주확인서_03_포레스트_틸.hwpx": 12694
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1r85rw9Ss2JgsMJn1YJdHFEE41I1QKv21WwLANx_aUaU/copy",
+     "slides": "https://docs.google.com/presentation/d/1-c6hOMzJ6Ce06kGLNzOS39_cWXU0UMpvIFFTUL6FUJI/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1hYqHxKJulCzRsbP9nioAKUycWoHq-8_DjyUolQmvrKQ/copy",
+     "slides": "https://docs.google.com/presentation/d/10cvPLPo8RREURcD_gzK7YopggswrUKF3IWfh5Qjy_W0/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1gYbk3invphBxR2a_aV4SMP0JMR1sOjoffX6W63PgNz0/copy",
+     "slides": "https://docs.google.com/presentation/d/1KM6DdYiLdhgCWJA9ZgDvEpBczzBFnamA2JOtytaraPc/copy"
+    }
    }
   },
   {
@@ -5423,6 +5521,20 @@
     "입찰참가신청서_03_포레스트_틸.xlsx": 8083,
     "입찰참가신청서_03_포레스트_틸.docx": 39130,
     "입찰참가신청서_03_포레스트_틸.hwpx": 11986
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1S55KmHT6p0E7LDO3JPDDExtT_usYudfGkvmlT3thdt0/copy",
+     "slides": "https://docs.google.com/presentation/d/1iRAyylayGQNLH5qtrad52D0YuDJzP9pI56g-GcilXGM/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1maiLOUpBouHJtq3DVc0Og3y9hMWnXMWBFA9dFLb_8kQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1uLbzBkNwFkkwgurLvBh8eMyzH_NwVgPjDnG-fbBp90Y/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1wrqWDtG-g_8zIpWUpliNiW8xqlOpmoASdFTiwecWobs/copy",
+     "slides": "https://docs.google.com/presentation/d/1t3xwfUr4bGEq_Qr1z3gsTNbbWfDO-2n4KELb-zzmwU4/copy"
+    }
    }
   },
   {
@@ -5589,6 +5701,20 @@
     "자금조달계획서_03_포레스트_틸.xlsx": 8314,
     "자금조달계획서_03_포레스트_틸.docx": 39318,
     "자금조달계획서_03_포레스트_틸.hwpx": 12145
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/10uksKD-j6eY9gcbKAy_M3anLqizJT93OP5Yq1M4xNmQ/copy",
+     "slides": "https://docs.google.com/presentation/d/16N384Rt9oiTckeb19XXKajE4z34bAvikHbfku42BdFw/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1OayQsUAuUfyKFWLptbBoDzeGqMkEywSa9RY5LUAWyXg/copy",
+     "slides": "https://docs.google.com/presentation/d/1UgIYF5Yg9TNFiLD0_5ugaSCMW2K1mbDlTwsExOdm570/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1nlaW2LWISQXD8YoUY8S1AFQbIihki3Tv1SD0WEl3JUA/copy",
+     "slides": "https://docs.google.com/presentation/d/1MbELK7RUOb4MCSzviHNGDlYpwCO1H1viFCn4VLkiFus/copy"
+    }
    }
   },
   {
@@ -5755,6 +5881,20 @@
     "작업지시서_03_포레스트_틸.xlsx": 8368,
     "작업지시서_03_포레스트_틸.docx": 39214,
     "작업지시서_03_포레스트_틸.hwpx": 12015
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1KwxXpsugxCe7CRLfJeC4UL203rm2pL1cbo2FMqSqXTw/copy",
+     "slides": "https://docs.google.com/presentation/d/18qI2lvjE2JE92hb0VeNgHEfCU8CdNyroDhDhrNDK5H4/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/19PwZv9Evf_o7ZUtgO96vZrEvwUOs9ivXCpzhRxZsfe4/copy",
+     "slides": "https://docs.google.com/presentation/d/1pjasoLL55pAg6520h4iMoy8_4hgMuPcAzRZiADbt_KI/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1egK2Ah0lytDdUr4Ir2aJvbLg0Ppz4_KENgBXPVwvNsg/copy",
+     "slides": "https://docs.google.com/presentation/d/11uU5tIxEI82o1BQlI2xOcTJyW8-FoFFacZnSl70tb0U/copy"
+    }
    }
   },
   {
@@ -6101,6 +6241,20 @@
     "전결권한표_03_포레스트_틸.xlsx": 8043,
     "전결권한표_03_포레스트_틸.docx": 39010,
     "전결권한표_03_포레스트_틸.hwpx": 11610
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1SsczFwEiidCosku2XV4kqj6NgRYjjf0O3tPZjqi306Y/copy",
+     "slides": "https://docs.google.com/presentation/d/1RTqxAlLK1LU50eeCwDFsRd2Xf5xmxLx_l0hawOs70lA/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Y2IextAIlNggpqGDzHs9MarQxL1E2hWHY4d9wm7oDv4/copy",
+     "slides": "https://docs.google.com/presentation/d/1GfzkY_CTBBFtDJVxti4salqQb7x1Wq1rRpXtEsLior8/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1arua6jxBWMELToBfAt4COYzVovLqXVCZ0t_xKoczSbA/copy",
+     "slides": "https://docs.google.com/presentation/d/1OnY-C5erunLZEwTaWMBOWUesqD93jXKmjc9CxYzhhPQ/copy"
+    }
    }
   },
   {
@@ -6267,6 +6421,20 @@
     "정책자금신청서류체크리스트_03_포레스트_틸.xlsx": 8655,
     "정책자금신청서류체크리스트_03_포레스트_틸.docx": 39629,
     "정책자금신청서류체크리스트_03_포레스트_틸.hwpx": 12450
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1JMUmpku5t-OJAxR73qyaOvKR83x5JTmNrVApw8GcBZA/copy",
+     "slides": "https://docs.google.com/presentation/d/1cX9e1lq1aEr6B1okw7T9T2nnc9dNyJuiHp8RDCbyP_g/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Z8U7ffYrtA1_xue2CN14SubyweV2OdHXAFCegpd_BfQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1jScrlMlE0a9MJtUS1MxbiYaGWOpYxiUcNvziVU6kaRs/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1SV80WtgzmrvwfoBrgBjFPHP0wWOyPwbUoh4HjltL_4M/copy",
+     "slides": "https://docs.google.com/presentation/d/1N6hwL_OjDV1rH7Xkao9f63_Q752NvEwl2XUt0Y0Adbg/copy"
+    }
    }
   },
   {
@@ -7453,6 +7621,20 @@
     "MSDS관리대장_03_포레스트_틸.xlsx": 8700,
     "MSDS관리대장_03_포레스트_틸.docx": 39624,
     "MSDS관리대장_03_포레스트_틸.hwpx": 12532
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Aswk5Lrk43RC-EGZaLTHaVDnj9EqrLjky_eFrUt09Yg/copy",
+     "slides": "https://docs.google.com/presentation/d/1ZvxbjAaFoNj849wfchxp4ryCGDjMlBQ7xG1NDAeDAws/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/116kjb3-233tfPjgPTkyTiquYFrJp_z60kzmysGglmrE/copy",
+     "slides": "https://docs.google.com/presentation/d/1NPRxv-B7CHFykOubyONowYgpdyAbWqu3al59q0_3aPs/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1sFPHengN1uWH6123VBg6zRFegHvs6Oclwxi7HQtqbbE/copy",
+     "slides": "https://docs.google.com/presentation/d/1uELvyhPZY5MGh_QLTRYvjFXSkhfb2KgZYBrT3mm84QE/copy"
+    }
    }
   },
   {
@@ -8039,6 +8221,20 @@
     "근골격계유해요인조사표_03_포레스트_틸.xlsx": 8513,
     "근골격계유해요인조사표_03_포레스트_틸.docx": 39473,
     "근골격계유해요인조사표_03_포레스트_틸.hwpx": 12371
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Nf6dTow1J5omige27R5ChGoNIg5czEcpl9_PLQqfpys/copy",
+     "slides": "https://docs.google.com/presentation/d/1bAGz1yxIx3g9yzbTIX9B0JK8MAhTc7XQDN9vsQ2be1k/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1TSHV42_e7C6PfbXxtEAtRJEWV1rc6XqlVH0Urhg_wkQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1nshXLhFHUobZz8hC_5Efbh0Fjzn-YmXD39XtFH81SwE/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/15s0RhFdZVXl8Lj6KaOOlxGcuXK4yiZgTLgqnuiH4H38/copy",
+     "slides": "https://docs.google.com/presentation/d/1GpB0dw1ROcLqnm13MGdr4-PoADB9VESWEqVqKKwFoPA/copy"
+    }
    }
   },
   {
@@ -8145,6 +8341,20 @@
     "근로시간준수점검표_03_포레스트_틸.xlsx": 8369,
     "근로시간준수점검표_03_포레스트_틸.docx": 39298,
     "근로시간준수점검표_03_포레스트_틸.hwpx": 12116
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1p-oKgzFl1ugYphp9LMs2UJ6q8tZriLxHNvLU1wXthP4/copy",
+     "slides": "https://docs.google.com/presentation/d/1j-Ig5WQQ4GqVPL0oQhGzRqvcThmYZvNxF59O2W7oNW8/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1OS9YxsJYUyCkmO8woo8hAb1m8Fx1cLxu9pS4Uwh0Whk/copy",
+     "slides": "https://docs.google.com/presentation/d/1II9yiIdDYbiBdonWdSqkZtJYKM5INJ088oi--zOT7ms/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1DdiWQYhdicxKUb8Q1rbNdKyEp_CSrVLlzKJh0eTxSqY/copy",
+     "slides": "https://docs.google.com/presentation/d/1ig2CBVUo3mpSUGBfxf1m_GsT365YdgSKG1njEZb20UU/copy"
+    }
    }
   },
   {
@@ -8551,6 +8761,20 @@
     "기간제근로자현황표_03_포레스트_틸.xlsx": 8624,
     "기간제근로자현황표_03_포레스트_틸.docx": 39641,
     "기간제근로자현황표_03_포레스트_틸.hwpx": 12382
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1aPNmn4Tc5Jt6G1Mkm6VtNPsO3CZfMn73YdoZu3zJG68/copy",
+     "slides": "https://docs.google.com/presentation/d/14WNeYu34x5qKlHh89qHmNNyB72iZItnJLkOqImIvI28/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1tKtODL2sU47bdUzdjnIjVIn8X_b3GhhDked9Y29VwRY/copy",
+     "slides": "https://docs.google.com/presentation/d/1k7VQJdSJ2ZooVAxqy057Iki6Bhl7mjNNF1qgTZMjqk8/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1-81Q0KiWKEmx3jJcUnfq_S63lgo2VtOMPorex3ovWFg/copy",
+     "slides": "https://docs.google.com/presentation/d/1x5emaPfo_-tDgBaiPD3nfNtDxn23gJX3Hz7HXL0iQ8o/copy"
+    }
    }
   },
   {
@@ -8657,6 +8881,20 @@
     "단체교섭요구서_03_포레스트_틸.xlsx": 8113,
     "단체교섭요구서_03_포레스트_틸.docx": 39140,
     "단체교섭요구서_03_포레스트_틸.hwpx": 11827
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1VPZZZ-7e-2BBx5uB_zhP0HUbwdUZCJyR6lnsFedN9Dw/copy",
+     "slides": "https://docs.google.com/presentation/d/1EX1yiRxJiUPE35GmS57lTicXsz9lB_LCdJDqyaTs_eY/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1dNlxZuhgCwKK6De7j7tNTJ3fDQSdhGQLehtZIVOD4Sc/copy",
+     "slides": "https://docs.google.com/presentation/d/1jEUgABi8GHeQbQCd9-nPh8mHYVKsYoCmCSpGZ4zVYNQ/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/14-LQGRuo3PtFJBYEfI4YaN6qQwTwtI3_U2pmHzQNgYM/copy",
+     "slides": "https://docs.google.com/presentation/d/1EBgvRc7tQ5XWnNuUx9ipD2--oUVwvYzDRCYIsgT_CYI/copy"
+    }
    }
   },
   {
@@ -8703,6 +8941,20 @@
     "면접질문지_03_포레스트_틸.xlsx": 8508,
     "면접질문지_03_포레스트_틸.docx": 39302,
     "면접질문지_03_포레스트_틸.hwpx": 12157
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1h8SbgfNBo1s2E-upKAeRlbDhOZ-s24DdjRVqfkMQPgQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1z2AgWxNEIzXpC3RRSD0s-B0WV9VOsbIcyE8t7teHhUY/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1wjQbm7HEfR2jMBQV2TnubjvfZazWOU3PT_cE2mbGW3Q/copy",
+     "slides": "https://docs.google.com/presentation/d/1nIdp7li1Ftzq5iwT1IKYC17qT4j2QL4oqmq9ipImGaA/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1pd5tCGnXGrbSd3NtAmp2kl6SRF1UJ-DOU23GGbgrZbE/copy",
+     "slides": "https://docs.google.com/presentation/d/1cjTwmQR_T0KAV-8v2mYjEDffH0lHz-hK6tMX9keeGGA/copy"
+    }
    }
   },
   {
@@ -10969,6 +11221,20 @@
     "외국인근로자고용신청서_03_포레스트_틸.xlsx": 8109,
     "외국인근로자고용신청서_03_포레스트_틸.docx": 39135,
     "외국인근로자고용신청서_03_포레스트_틸.hwpx": 11942
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1-Jy6cvAE-eNYwhi9gEob6WsItTej4ol8bpLgt6bT9sI/copy",
+     "slides": "https://docs.google.com/presentation/d/1xg4XymBBxJpDnXnnOFEmCnvzZoYwjUw9BV-pwLN0VhI/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1jDIL5n6ceQkEPhENvzGOxaX6qWseryTdxgCtDC3p2IQ/copy",
+     "slides": "https://docs.google.com/presentation/d/15QqZYNQDlNt6MP0_zW2ADHuSrdCihsyxVNnBEw0v5kc/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1iHCyyXFXu9Khhvot8pm8JyZTjG1eADwqt8GhmkzcKZk/copy",
+     "slides": "https://docs.google.com/presentation/d/1u-5Eg_eEIQHEaRizhqp8P7T5BG01Fnl6nBOgVTXMLm4/copy"
+    }
    }
   },
   {
@@ -11135,6 +11401,20 @@
     "유연근무제도입신청서_03_포레스트_틸.xlsx": 8087,
     "유연근무제도입신청서_03_포레스트_틸.docx": 39127,
     "유연근무제도입신청서_03_포레스트_틸.hwpx": 11940
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1ahxVJILS7oFtwWIpcVONuE9E85mQtAJ6p6RnTOBwtaM/copy",
+     "slides": "https://docs.google.com/presentation/d/1dQ32NjlTX2oe9vCVLdLJ4v2VFs5_hmJ1d6YD_678_as/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1IvzUdldRLxRvKaeuurcNpNKicCmxL2L-u7MINWGSEL4/copy",
+     "slides": "https://docs.google.com/presentation/d/1AYhMdDtmcN3lUPo0o89bncEqdZR5w6dK7lhEWGMKE_A/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1nlwtsb2LyLA4mIU-HEJIRFRym5ydMK6O5oXNW6xaGHs/copy",
+     "slides": "https://docs.google.com/presentation/d/1pv-v8UFxu4Svm05lLBOYSOFCZzeEF40IYj82g1MxiA4/copy"
+    }
    }
   },
   {
@@ -11901,6 +12181,20 @@
     "임금인상검토표_03_포레스트_틸.xlsx": 8316,
     "임금인상검토표_03_포레스트_틸.docx": 39343,
     "임금인상검토표_03_포레스트_틸.hwpx": 12219
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1gMLKa21Q-a2OwxydyCNUsXrI7z48nn9CUoAr69uMMo4/copy",
+     "slides": "https://docs.google.com/presentation/d/1GdFCrijGGS1cefO3Y8WlwS5EkDBTuQZz8ltcbmRRqUE/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1JHFDwPdrTrvjdwQcXcGqTUoDGVBjRT55LqOnPryM8N0/copy",
+     "slides": "https://docs.google.com/presentation/d/14EV0RTBfmUqC8gp_xIrfHUX3Nyp-GaPIFvG_Ag92KSg/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1KIDddj3yKkTsZIwk8LpDw9uv-1g8u_ce-2mpdLe2dOI/copy",
+     "slides": "https://docs.google.com/presentation/d/1R2PMJrE2GcjfwpH0-qpcibIHA6sq9lZ8AGEtdRSortk/copy"
+    }
    }
   },
   {
@@ -12547,6 +12841,20 @@
     "중대재해대응점검표_03_포레스트_틸.xlsx": 8446,
     "중대재해대응점검표_03_포레스트_틸.docx": 39388,
     "중대재해대응점검표_03_포레스트_틸.hwpx": 12163
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1ptEglXktH1TX77DnXw5_6HSroNQuGOj4PmLStMpvNyo/copy",
+     "slides": "https://docs.google.com/presentation/d/1R0N4lH9USA9Z6QK_7V8vP4c8uDLLCCD8OE0cPYiuhD4/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1JjX3VKuW8u0XkHZ1QWQPTXhU2kf2EYGz8GlS3ck9xNk/copy",
+     "slides": "https://docs.google.com/presentation/d/1OIdqD2JNjTLFhaych3kTuaZM1ZfKZ8iLzrG6YEPbrC4/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1pwPCw_QfPw_Eq34s32ectETfNjk_oJf0PqgmgXI-BIY/copy",
+     "slides": "https://docs.google.com/presentation/d/1UjmXe1f6kJa_-F_Sybgd3DACuss-odRG_e4J9-Tt8OM/copy"
+    }
    }
   },
   {
@@ -13793,6 +14101,20 @@
     "취업규칙변경신고서_03_포레스트_틸.xlsx": 8073,
     "취업규칙변경신고서_03_포레스트_틸.docx": 39118,
     "취업규칙변경신고서_03_포레스트_틸.hwpx": 11978
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1hi9xeyT0TsdL-jT7uB4zB0NGNk3TEiywu1LjXCtT_Wo/copy",
+     "slides": "https://docs.google.com/presentation/d/1aLplWp7CcIANq57MHvP71iJj4zpiRMGZfUwk9Mj8-vo/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1D9YCwq2rvxTdL4WPGCYKB1ydx86SQmkM87TgNRJl6tc/copy",
+     "slides": "https://docs.google.com/presentation/d/1o_dyglWvWOjqnByzA6Wms6KvolieaKLqJtRMTF4uN-s/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/14YF6yEJBbFJJayUEFZ_vzA4oMi95F3csCMJtCEYKZz4/copy",
+     "slides": "https://docs.google.com/presentation/d/1C_aXNr6Paltat2VA83iXffW9XwoHaWySOKgF_oMHrCc/copy"
+    }
    }
   },
   {
@@ -14259,6 +14581,20 @@
     "평가이의신청서_03_포레스트_틸.xlsx": 7976,
     "평가이의신청서_03_포레스트_틸.docx": 39036,
     "평가이의신청서_03_포레스트_틸.hwpx": 11807
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1NSigh2810pzLfJ1zKdudgNitcz72opJNs6eb9kwM01c/copy",
+     "slides": "https://docs.google.com/presentation/d/1tyeKRNE0_KeNZrN1D1vYqM4yuWtDZYlcu02uZcYbwLI/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Vtg9ZXrQZmW8o1hmE07BF_cbZ5j7zmSr7mJuEu_YsMw/copy",
+     "slides": "https://docs.google.com/presentation/d/1FByzbaTrQeLmu6nDmk1-_T1ODIYiwLIkKsLjnabARWQ/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/11Ay_zSll_Ytn21PtB61yZM37vdx5Dfrmndz1fl7Bf5I/copy",
+     "slides": "https://docs.google.com/presentation/d/1g0qhtNLGphyLednXXIk-6tDJU62uUGx3o5pQ1MXfewA/copy"
+    }
    }
   },
   {
@@ -17065,6 +17401,20 @@
     "민사조정신청서_03_포레스트_틸.xlsx": 8145,
     "민사조정신청서_03_포레스트_틸.docx": 39148,
     "민사조정신청서_03_포레스트_틸.hwpx": 11835
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1vC_9WdQEADZIJVHXh-JzJhu-qfdSCzKS4lbMDedjNWk/copy",
+     "slides": "https://docs.google.com/presentation/d/1AMfvvkM9ApUOpfH3mMoDc_wjxFejbqTKGosgWZ8CNeg/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1AJW_X9nRr63BMEuBLOQ3vrZ-W3rUl1jbOr9RDMBFY60/copy",
+     "slides": "https://docs.google.com/presentation/d/1YV54y7GzuSE2yAvXbAOjvo7UDjlXQ4YyiHGLSUmf4ME/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/10nuTdyhIadKBvnQ08yj10I2SFX-6-xigblVmQSAo5ZI/copy",
+     "slides": "https://docs.google.com/presentation/d/1fCgS7lLo2ypBpLmY5U-DY1-iLYivNxvdXfBrVvYxIqs/copy"
+    }
    }
   },
   {
@@ -17711,6 +18061,20 @@
     "사업자등록정정신고서_03_포레스트_틸.xlsx": 8016,
     "사업자등록정정신고서_03_포레스트_틸.docx": 39062,
     "사업자등록정정신고서_03_포레스트_틸.hwpx": 11867
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1WbLW9_Sp1ZyzeWHw98fQJGtmZXwW5v0mMe6RMgISb_M/copy",
+     "slides": "https://docs.google.com/presentation/d/1qeBng7dTOEEgdBmwdadG710hzL9srToC3HEcYLpQzdU/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1dq1196ZVAD2HBXyvRLB9HOgcxY2G1gWdfuOAaI3CHm4/copy",
+     "slides": "https://docs.google.com/presentation/d/1Y8gD_eg1QP2O2_WNWMnRXOcghWdZyRfPAN0o33tQGkY/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/12oxb0HNztPSRzqJ7g-hH3726ap3uGyVSArwn4fRxsEo/copy",
+     "slides": "https://docs.google.com/presentation/d/1IxcJb11t8O18q5mS1lPB3a8k_P6kSQX0vO2zx3vzt4A/copy"
+    }
    }
   },
   {
@@ -17997,6 +18361,20 @@
     "상속포기신고서_03_포레스트_틸.xlsx": 8277,
     "상속포기신고서_03_포레스트_틸.docx": 39130,
     "상속포기신고서_03_포레스트_틸.hwpx": 11775
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1k44q5RgRzlLXcIehDr5f5dU7BcpmmZXHVm-k9gpGP2E/copy",
+     "slides": "https://docs.google.com/presentation/d/1IQ2p6a-GMWtczSjiKTbnIIxEyXts2ZfsZN8wOm2HDWA/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1gTYZrEGa3lW-g5yA_rMKkAiNXVwhkpvc3fpGq1Jn5I8/copy",
+     "slides": "https://docs.google.com/presentation/d/11xFvNlxpKYGXSx9VmmEHuOYgRc2YDPkEpDDbmIdYTQs/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1LnBajMFLANkGmGZOOuhKGZN7MJKj9_xwfKRMWVj5zLw/copy",
+     "slides": "https://docs.google.com/presentation/d/1_9oB7VTbhWCQTXUoDssr2HnmABjbebw7JH5z0_Yytmo/copy"
+    }
    }
   },
   {
@@ -18883,6 +19261,20 @@
     "이사회의사록_03_포레스트_틸.xlsx": 8255,
     "이사회의사록_03_포레스트_틸.docx": 39124,
     "이사회의사록_03_포레스트_틸.hwpx": 11864
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/15gHLA1wF6x-C0XyJ9Is8FYM-flIeWo13AC-UmsiwPe4/copy",
+     "slides": "https://docs.google.com/presentation/d/1GZ1n5w7vq5A2d43ZA4whEOI7PW09ygNOYmGbNIWPMxk/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1k7gVKVXiEjhh-Mdl8Ay4bnP5uLhocoaRKpGqF7bil2I/copy",
+     "slides": "https://docs.google.com/presentation/d/1_JV6nMMUQLqjLbr3Pn4Vfpnj3QKQQ5ZvuhsqGO3e03c/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1EMbixGfXTT9sx26x4_yegbDlqte_zWnSs-3krEEatpo/copy",
+     "slides": "https://docs.google.com/presentation/d/10ZEpbWvfqA23V7wog9X-ceSffWhuH27kpHW_IQM_ndU/copy"
+    }
    }
   },
   {
@@ -19409,6 +19801,20 @@
     "임차권등기명령신청서_03_포레스트_틸.xlsx": 8420,
     "임차권등기명령신청서_03_포레스트_틸.docx": 39164,
     "임차권등기명령신청서_03_포레스트_틸.hwpx": 11655
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1B9hyJt4tOT0wc2TYUS7zDwBhZKfvqW3xvzArNtIWOlM/copy",
+     "slides": "https://docs.google.com/presentation/d/1zEMDTeOuAMwUrDK1Q9o_VdBGauVCE5ffVXKsZPxSeIc/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1M6Ab5QcBMPo2MvWecj1JM010wWU7oP6Md44N4QmTNiE/copy",
+     "slides": "https://docs.google.com/presentation/d/1r-HaNr-EsiU7XGGHob7ahc7zOF95jdU7_5v3bTstO7c/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1m-Ov_iyt-cB2jn-12rMJmlsfHGKddC7WcENATsbDceo/copy",
+     "slides": "https://docs.google.com/presentation/d/1rz5kxVaz5EqBxpU2RDGPekepHeR8_RLpendSRj0YFFk/copy"
+    }
    }
   },
   {
@@ -19455,6 +19861,20 @@
     "임차목적물인도확인서_03_포레스트_틸.xlsx": 8175,
     "임차목적물인도확인서_03_포레스트_틸.docx": 39160,
     "임차목적물인도확인서_03_포레스트_틸.hwpx": 11833
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1mGazTKRDstF63LBJcDj9D0TMRPZYYpMeFwpzXNCb-Mk/copy",
+     "slides": "https://docs.google.com/presentation/d/1sqNLY_9WsUCOxlbZ-HOOI9Oyaf9fD7hpF2SX7N8V6OU/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1ap7LPM-0p49sBHJm2qdkF7MGo-NDhtfwEX-jlv-5ofM/copy",
+     "slides": "https://docs.google.com/presentation/d/1qCdolKu1VPGrV7yVZi3KgWnIgsxhtIJvWCMheuehhm8/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/15jE1vdWj-w_CJSEFkYGGrd_e3elio_gEUVIss5Zfrds/copy",
+     "slides": "https://docs.google.com/presentation/d/1GI82vT4jwbDDRFd6U_a-pV-cbUGepv9tiZceV9CsDSM/copy"
+    }
    }
   },
   {
@@ -19561,6 +19981,20 @@
     "자문계약서_03_포레스트_틸.xlsx": 8462,
     "자문계약서_03_포레스트_틸.docx": 39384,
     "자문계약서_03_포레스트_틸.hwpx": 12159
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/12e_fSbEB8fQQbnGWkfu_k6SD9Bamjqk-2EElky2OLr8/copy",
+     "slides": "https://docs.google.com/presentation/d/1ioAbXDdHkPhSPQwLgnCZ5A6wLamSK5cCRH7dqgB_vBU/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1v5usv_nGx9k38MR52ub-cDljMDGJn-fefjbT_yUnIpc/copy",
+     "slides": "https://docs.google.com/presentation/d/17yGg1vAaojklxm2MmsOGL46a9K3FiJO7-JSCU8KEMlA/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1blY1aHR1qZmZtKk7R4F4XAnTg2yUeWzFxikPUDb3iv4/copy",
+     "slides": "https://docs.google.com/presentation/d/1K0jgyuFSwn7j6G_un2LFrfybD_JC5G7qmsh1deE0dp0/copy"
+    }
    }
   },
   {
@@ -19847,6 +20281,20 @@
     "전세권설정계약서_03_포레스트_틸.xlsx": 8549,
     "전세권설정계약서_03_포레스트_틸.docx": 39437,
     "전세권설정계약서_03_포레스트_틸.hwpx": 12068
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1kdj8Exrw4qQ6HJWYArn6K9GzsoOh_ydZMA140I7p9zY/copy",
+     "slides": "https://docs.google.com/presentation/d/1vjF7pJN0LRAlzPCtljDEogH1PiZH1w5cmA1ExmHV1xQ/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1t_i3TTAaYCy4M-ptNez5PRnPG_VQ3dLfe5cmjn9fF_8/copy",
+     "slides": "https://docs.google.com/presentation/d/10RAv1s7KxCfcjim6-ZbEObWsJ4Z8hq0ovGnTdrDItrI/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1ZXzB0SUrVOxvMs4ONwJ-BkPbupr7pp150xoYC0LM26w/copy",
+     "slides": "https://docs.google.com/presentation/d/17jDqfs0yEc42WFVo5GFcpFX__4hRK-iGduq-lIY-1t8/copy"
+    }
    }
   },
   {
@@ -19953,6 +20401,20 @@
     "주주간약정서_03_포레스트_틸.xlsx": 8472,
     "주주간약정서_03_포레스트_틸.docx": 39376,
     "주주간약정서_03_포레스트_틸.hwpx": 12140
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1pYP5g85E-uPoOPL4wPZ9pDgx_JE1Degm5Z4O6rLwp4M/copy",
+     "slides": "https://docs.google.com/presentation/d/1Sw9-BbgU4PH3JViNRgbttLmLrV0n-FPzTo6M5lt-7b4/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1ZIVSXnz99GW6Z-I8ZlaY4lMrBOqTlWz748EfNdY-C6E/copy",
+     "slides": "https://docs.google.com/presentation/d/19R4QSj8_VK3DIbk-vDFEvQCm9jfFgWkbH5pDpE1_Fpg/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1dowkuFy0e3GK4pNT_9q3emoX0_fLWh5RooivzZAw_EY/copy",
+     "slides": "https://docs.google.com/presentation/d/1U8gk2JTQhQAw2eYUoNmC7YZ84_9BJt1cT6hHoggCj3g/copy"
+    }
    }
   },
   {
@@ -19999,6 +20461,20 @@
     "주주명부_03_포레스트_틸.xlsx": 8081,
     "주주명부_03_포레스트_틸.docx": 39188,
     "주주명부_03_포레스트_틸.hwpx": 11840
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1d6kbaQUx4_a2l-yQsMWhLu_pxBYpgHEeaCqoHY4THYs/copy",
+     "slides": "https://docs.google.com/presentation/d/1VWT2cXtaiau56rGXMKsP96tIKHjmQ26nkyELuWRGBmI/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1ZaYNqbG3MMD_ltLq22YP9aQrUrqJlwsznVQqrkwh6hw/copy",
+     "slides": "https://docs.google.com/presentation/d/19pwYRHtQvoW-1f4de8OS1jis35NRFspzQUhNpIBxnxg/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1bdc0CzS0U1PZm96gEO7iIpYVEyyVzVup6bMtu-kN1NI/copy",
+     "slides": "https://docs.google.com/presentation/d/19ecr--T1dQaEIGKR_8G0IogfUQduV5re86T04obijNc/copy"
+    }
    }
   },
   {
@@ -21305,6 +21781,20 @@
     "폐업신고서_03_포레스트_틸.xlsx": 7985,
     "폐업신고서_03_포레스트_틸.docx": 39048,
     "폐업신고서_03_포레스트_틸.hwpx": 11844
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1f_P_LTwyynYOmGKPEwF8Exh2wujR55dMwsvLMNXs8_o/copy",
+     "slides": "https://docs.google.com/presentation/d/1frLHCFjOTNxrzNVyuawm_tGCUg8wGX8N8cwAcpKIXrM/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1r_SWsTmqmwJRzttiluRyVNRcBxUiu4wi53BFO4j7Qo4/copy",
+     "slides": "https://docs.google.com/presentation/d/1XB_KLpQ8lqh2L1xDkogHTRtEHTWXYUTdvtvbWeibi-4/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1ndjcyXS45hoFMuIex_PgaQcRZArnBOd1GIeQwEFy2sY/copy",
+     "slides": "https://docs.google.com/presentation/d/17tgmwXY1wp6VZwMduIp-M6AgvORp0T7izb80PYffpQI/copy"
+    }
    }
   },
   {
@@ -21651,6 +22141,20 @@
     "행정심판청구서_03_포레스트_틸.xlsx": 8022,
     "행정심판청구서_03_포레스트_틸.docx": 39050,
     "행정심판청구서_03_포레스트_틸.hwpx": 11628
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1QzGcgf7dN7jUlzZmLMt9gOe2IYm3l8Dqs64xyOcqPKQ/copy",
+     "slides": "https://docs.google.com/presentation/d/11YIvZm_AvV7jhxxQD1zKcGTi2ukfHrLgfIhDYqKt1HU/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Ny1oxc4s5Th-iVRbawgohz_LNXm885TtTfxyru0NQyQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1zfZTPbduD_qFPDCHVla2yJ7s9EHn5S5fp9OFMxPXEq4/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1MLDwLjgzMoTIo_Vii1_XRhcrNnjaKgdd-iFt6y8pbls/copy",
+     "slides": "https://docs.google.com/presentation/d/1iNlwimoCoJY_YefPvT-DdVF0cq0RWaqsjIap-Bit1JI/copy"
+    }
    }
   },
   {
@@ -22177,6 +22681,20 @@
     "가맹로열티정산서_03_포레스트_틸.xlsx": 8629,
     "가맹로열티정산서_03_포레스트_틸.docx": 39614,
     "가맹로열티정산서_03_포레스트_틸.hwpx": 12640
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/12_6eQ-cMgIM35N_qF8RivOKTpaNKxzjhiFJVnc5Sfu4/copy",
+     "slides": "https://docs.google.com/presentation/d/1MgDLxhnaAn2H4Hh4SQ5nH4y7RM4GDgIJmt23eDuw1LM/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1gqpwOs3bducWDkUfJwn6pyPBG7_jIq6IDsVGitf7iK4/copy",
+     "slides": "https://docs.google.com/presentation/d/11QXAil9iwCHUtH8Xqfxcp5fx68wjhH4hdglGrl3UZas/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1n5QFMv-sxoK6NWwoSM8ZE2MXqNtrAvUEM8VU38zWfKc/copy",
+     "slides": "https://docs.google.com/presentation/d/1RyWcIIcr16NnD5SlWr2jnUjns_uhR_0v9HLD8oU_9iA/copy"
+    }
    }
   },
   {
@@ -23603,6 +24121,20 @@
     "매장비상대응매뉴얼_03_포레스트_틸.xlsx": 8261,
     "매장비상대응매뉴얼_03_포레스트_틸.docx": 39017,
     "매장비상대응매뉴얼_03_포레스트_틸.hwpx": 11780
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1K0enP1UUSMZeUu8SX3tZsxbx0qa_35Wh9lm3YorrH-c/copy",
+     "slides": "https://docs.google.com/presentation/d/1zTyjQkP_EeInzphmU7k_ey04P-NdOheyFaGXcbS3sSw/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1S70yCJkNSm8Z_TpQ-QuQ2DR_GBxOOFN12ep7fSdwdGI/copy",
+     "slides": "https://docs.google.com/presentation/d/19fs5yAv1B664jeg3mCgwERBicCq4jfCRSndkuYWV3Kw/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1WgB084TNzGA8YatUyalnalEyKex2TxYo-JetLHwkTfM/copy",
+     "slides": "https://docs.google.com/presentation/d/1doynJrot40_WQ7XZdPvL_q9I7bqi7_WutEpAyZxpdcI/copy"
+    }
    }
   },
   {
@@ -23949,6 +24481,20 @@
     "매장이전안내문_03_포레스트_틸.xlsx": 8367,
     "매장이전안내문_03_포레스트_틸.docx": 39165,
     "매장이전안내문_03_포레스트_틸.hwpx": 11882
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1K_dVYtjKAZaVvBFoTQSIId9iHFI-NHvdyUzGqzPwFlM/copy",
+     "slides": "https://docs.google.com/presentation/d/1Ybp9cdUdVG6vC8Q9fMu1Ce2aLMnM_h-VhHkaM59caPs/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/184CFe_JO74P-ktWZqwx2XG8QhjPhaYiRXSfJYfynq3Y/copy",
+     "slides": "https://docs.google.com/presentation/d/14TQrlxioIDy4EEe7kjKhTTKcX8zETMA716y-jSOp5BA/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1GZavQnSm61PgdeDuMppu_g1quTfQGYpuPkWSSumFRqw/copy",
+     "slides": "https://docs.google.com/presentation/d/1tKk9hDtANCxT6TVxLW8hJ29dTQ5-e72nDXKYk45J1VA/copy"
+    }
    }
   },
   {
@@ -24655,6 +25201,20 @@
     "배달메뉴등록표_03_포레스트_틸.xlsx": 8062,
     "배달메뉴등록표_03_포레스트_틸.docx": 39098,
     "배달메뉴등록표_03_포레스트_틸.hwpx": 11757
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/193fcxOC4HmFXeELWLybC4TSuabiCBgZisreq7fVRErQ/copy",
+     "slides": "https://docs.google.com/presentation/d/17MHwwPndE5azHEJ9L71zN6oaDirO0JkcGW0jFCs64s8/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1gAKtj2dKbPcd3THx3HaZiNu4iRDvlZuhPM3c5bEZ1f4/copy",
+     "slides": "https://docs.google.com/presentation/d/1yTurlknMMbNpC9RtgX01hUqkH-BTUuV3Nvf4Zeg-WCc/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1BFSQsN_pP9agk6sSAJqvKrMU3qf9q4fep5c3I_0AnFc/copy",
+     "slides": "https://docs.google.com/presentation/d/151QlMakkU_cOTwrELX9DSj78n-kagt-AqAq54zhOUaw/copy"
+    }
    }
   },
   {
@@ -24941,6 +25501,20 @@
     "보건증관리대장_03_포레스트_틸.xlsx": 7960,
     "보건증관리대장_03_포레스트_틸.docx": 39178,
     "보건증관리대장_03_포레스트_틸.hwpx": 11895
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1wXZs2fptQXoh3eCs2Q4e4NU8XQh4U9M6e1_ABb0rhpc/copy",
+     "slides": "https://docs.google.com/presentation/d/15gXT0laIvjFAqdRc8vAaO7AmdMgTWO2YRWrv3ysuQLo/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1TNjI-QfYAkhaRYFNZwMfEPxsdRPIjLgu1h5ULQAc3cY/copy",
+     "slides": "https://docs.google.com/presentation/d/1mHNZHlcvGYJ7W2DTJuNAYPzsx-MgXA3EnpIcyymRxf0/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1mRyhASPa0G1N8SnjXF_FZk7DqzWdSaP6km2ytA5hOfU/copy",
+     "slides": "https://docs.google.com/presentation/d/1mp_kJsxwUYkqtbPACpewcVZaNBaL_aHaYb9OTwNFI0k/copy"
+    }
    }
   },
   {
@@ -25587,6 +26161,20 @@
     "수업일지_03_포레스트_틸.xlsx": 8380,
     "수업일지_03_포레스트_틸.docx": 39245,
     "수업일지_03_포레스트_틸.hwpx": 11967
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Auv7QpYYvO7JWsVsL_BOxvl1Ndg9ZvxXu9wX2GqlG5A/copy",
+     "slides": "https://docs.google.com/presentation/d/17kF82bgTCS_OBRj8yK81rxD1zigLydjSOopRo0REuwM/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1v7QMP8zAFRax7EPoqVUEn99xwisBXxipQ9s1GEisgEo/copy",
+     "slides": "https://docs.google.com/presentation/d/17x3r1tbEmXNoRNbffk7zdGKHvC5tETGkm6d2iOFGYlI/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1zBpgcdBZw8yaLOEzrR0zwUnGvVILZ02sVdrmChMclHo/copy",
+     "slides": "https://docs.google.com/presentation/d/1kaCcpoByBhGlxfYZoYUvyVNNuDbL4GZKCEYbiu3hcZY/copy"
+    }
    }
   },
   {
@@ -25753,6 +26341,20 @@
     "시술동의서_03_포레스트_틸.xlsx": 8343,
     "시술동의서_03_포레스트_틸.docx": 39293,
     "시술동의서_03_포레스트_틸.hwpx": 11980
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1AAqlvy4K8ylw-MQpr21oVdz81Lu60lYTi8msY0dxTZs/copy",
+     "slides": "https://docs.google.com/presentation/d/1NMvRTsJEfGZOegf1BFL2y-qjSrzP2Bc_SPcf0XlMi0I/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1sMwo5vj93TlI7J2TwcqkAl84Z9hoO4qr05YSWtqTC6w/copy",
+     "slides": "https://docs.google.com/presentation/d/1vMSYFMbryxD9HRNAucWvFHD2ZttBhiZlPCtI59bhZ1Q/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/16dDAYU7J_QTdE89ZsGf14UfOeu2vv_hrdqzRNVQaDgQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1vH_WNsP5qxcOGi6bl9warbMJiGwDnapFEdNQdyvKkg4/copy"
+    }
    }
   },
   {
@@ -25979,6 +26581,20 @@
     "신메뉴시식평가표_03_포레스트_틸.xlsx": 8392,
     "신메뉴시식평가표_03_포레스트_틸.docx": 39265,
     "신메뉴시식평가표_03_포레스트_틸.hwpx": 12074
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1IVJp4EA04mSmDq9lVMk4sYnn7TPdyUdXH0iAbd0xR7I/copy",
+     "slides": "https://docs.google.com/presentation/d/1dsNbv2vTA2pWQHNCkPN9-tPFFNjqAT82tb8pAeFTTmo/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1RywEHXMvuMWNiP4NVfCtjXgmB702XSxOdVd9fIpzFe8/copy",
+     "slides": "https://docs.google.com/presentation/d/15S5K65w8Vcbif7H-zcB-8Avm-_Xzi8aRz8eKklltb1I/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/15bP03FOnsHTjn-NLC3mzWX3tq7GSH7WM1dUncDzYaTE/copy",
+     "slides": "https://docs.google.com/presentation/d/1Ptku4-T-MkvLK1g36EYufo77gz92Jr03f2Kk-de8YE0/copy"
+    }
    }
   },
   {
@@ -26265,6 +26881,20 @@
     "영양성분표시표_03_포레스트_틸.xlsx": 8237,
     "영양성분표시표_03_포레스트_틸.docx": 39250,
     "영양성분표시표_03_포레스트_틸.hwpx": 12034
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1V9kWxf4OGhsxS7fUmNXab3yhgwgX6Om4PS1fPZ_WN4U/copy",
+     "slides": "https://docs.google.com/presentation/d/1FtuDOn0haze5LiBeYMVxYZnYx1BZqgcfJriQdMrSpDM/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1fOPWiibSifrkL7H1bIqgF50Llmujs-_iJbiwP_G3zl0/copy",
+     "slides": "https://docs.google.com/presentation/d/1nOiHCkqEaJguY1FvWqXU2J2PtdeuFHcPEeWAzd3K3tQ/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1ebrOsj5K6qHecKqvqeaS2irl4lBWP33JiQeYigcBsOc/copy",
+     "slides": "https://docs.google.com/presentation/d/1hLNfteuCfEPXa84HH3bZzlnwKw5QBZk3wXT0yZCxdMc/copy"
+    }
    }
   },
   {
@@ -27571,6 +28201,20 @@
     "조리중심온도기록표_03_포레스트_틸.xlsx": 8051,
     "조리중심온도기록표_03_포레스트_틸.docx": 39204,
     "조리중심온도기록표_03_포레스트_틸.hwpx": 11981
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/16Qi1sGfpxfBBYbObb8JisyKpkwY7fI6cnvGAAi0sfag/copy",
+     "slides": "https://docs.google.com/presentation/d/1Wlbjl8JeiohPHN_KkQRQ5-J0D21fS8q_5HWbyAFM7qQ/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1FBsKXgc1wpFMq3EaKY8TSEFmeeVCZ5eE-KjAzaZPfxI/copy",
+     "slides": "https://docs.google.com/presentation/d/1xgtljTnhEfzNCJEQBven9F-j8Po9iBnPH_LUOXa4KwA/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1pCpXLv8EgZALufAS8X0MDr3O7yiAMx6sofVWSW6Khks/copy",
+     "slides": "https://docs.google.com/presentation/d/1qfPBuAJKGPtFUFMAShNdD4Fvt8ZGx0oLZH-vTUNyiTg/copy"
+    }
    }
   },
   {
@@ -27797,6 +28441,20 @@
     "중고매입확인서_03_포레스트_틸.xlsx": 8469,
     "중고매입확인서_03_포레스트_틸.docx": 39504,
     "중고매입확인서_03_포레스트_틸.hwpx": 12572
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/11GmtrNRUZlBxMyZay2Hk5w6XMk_UOIeYion3jOs6YyU/copy",
+     "slides": "https://docs.google.com/presentation/d/1dmrgF71bR9FSn9N1qgDy1Hg-EageXGHOokbkYBV3zFk/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1aoGP1celmNsDmiBB-kmmCoekc3QdBoATeYzETXTs0iQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1mo9rXAjqwP1SieRYWHlBHy-MAlfiJYHjDPmeUfrOzlg/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1hcRmtSH9FhBUVqKc21lWc2cve15LgQsdd5DobQGS1M8/copy",
+     "slides": "https://docs.google.com/presentation/d/1bBymnt6xDSs7IbR-NxFCkiNcc0OWCyTpUe-yt6HSoNw/copy"
+    }
    }
   },
   {
@@ -28323,6 +28981,20 @@
     "표준조리지침서_03_포레스트_틸.xlsx": 8581,
     "표준조리지침서_03_포레스트_틸.docx": 39370,
     "표준조리지침서_03_포레스트_틸.hwpx": 12146
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1reZswEaI58bJHHXki4MqP_dpf9XrV4zDZ5gYpeMUZKI/copy",
+     "slides": "https://docs.google.com/presentation/d/1VZ2otSLPOz4JgpCGXqdRGBtK7INZDwE58s9P6ehylpg/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1S572SeNV0ILVzTOOvBbKa86AcfiO8PO0lwWXojzuup0/copy",
+     "slides": "https://docs.google.com/presentation/d/1wMIa5TKYs4HFrESqU3-3leHMoM7WH2jX_RgB4cxk_cM/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1PY8gdRg5zxskixWu7UxW-zgyDvcmrdZEe_oV5h24oI8/copy",
+     "slides": "https://docs.google.com/presentation/d/1YMwTT0Udf1RdTbwcixOfMg3ygCITLnpn8kIuOhEF5LM/copy"
+    }
    }
   },
   {
@@ -30529,6 +31201,20 @@
     "바자회정산표_03_포레스트_틸.xlsx": 8576,
     "바자회정산표_03_포레스트_틸.docx": 39465,
     "바자회정산표_03_포레스트_틸.hwpx": 12343
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1OSSg7k72h9K6NHQIhzkS93kNizoDDZwFMsbXl7wS_oc/copy",
+     "slides": "https://docs.google.com/presentation/d/1kqqt4HCJFTpALCuArQcKpA11GM-Alm_kbeum4DMm2-k/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1m6XeiGUs9oFboqYScaSmCDUKoqlu2Q514eAdX1-3p-0/copy",
+     "slides": "https://docs.google.com/presentation/d/1Tk4EGbzS-XXMmPJRolHmRZh1fkrw1Br8eruLWm2oJFQ/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1r7-C9EjR1GIdbgUhHDHPi8pmMnnDAAf3LX8drTEE3GU/copy",
+     "slides": "https://docs.google.com/presentation/d/1Ts0IOlDVXeK2OUVefJzKAKXO4ZxVXTe1gXhlkUG2pK8/copy"
+    }
    }
   },
   {
@@ -31235,6 +31921,20 @@
     "생활기록부활동정리표_03_포레스트_틸.xlsx": 8463,
     "생활기록부활동정리표_03_포레스트_틸.docx": 39270,
     "생활기록부활동정리표_03_포레스트_틸.hwpx": 11991
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1C1k1LmqdRFzhrI0nZ_6xhJpdzT7BdSicqq30sqTMTXU/copy",
+     "slides": "https://docs.google.com/presentation/d/1zjsTYhB_Pfl-QmPapvsD1c6ii8XizirC8H5tQ78DJio/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1mhwZ5E3uIRdLHXork2p_dJHpobosSeHEVtRnAx9bfbQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1g9lFNeukEja6mqJE-xHpojg_ed__86RFcdMOKBNUqSw/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1AKzl7lP_ChC84u0_f3AgnSbxwUir0MMMUnXvrYyaZLs/copy",
+     "slides": "https://docs.google.com/presentation/d/1sxB6MrHc_vhedIgPx021g5lhOLCpAZ5ITm00ReluH1I/copy"
+    }
    }
   },
   {
@@ -31281,6 +31981,20 @@
     "생활민원신청서_03_포레스트_틸.xlsx": 8029,
     "생활민원신청서_03_포레스트_틸.docx": 39054,
     "생활민원신청서_03_포레스트_틸.hwpx": 11737
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1vPfbUCkuRZgaPfg4wqqBWmEUaxYr5NGhuvQOtaJJfRE/copy",
+     "slides": "https://docs.google.com/presentation/d/1Hcp41jiUjXq0EiA6W5KrFzVkjnft3zx4NnUskP7T4pA/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/12oDNQ0bcgbsy1ZYFfffbVG5yKffx5_vpkD9eIKU8dww/copy",
+     "slides": "https://docs.google.com/presentation/d/1cHlbTTZXVIvpCOLRlpgZsJIvDngGJlj6MP97487zLHk/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1yv0jJ0c9JZzwUTkk7iXPpCTytZKeyDEgCM-iH_eLSCo/copy",
+     "slides": "https://docs.google.com/presentation/d/1cQMJwS84hmU0ij_0RJ2gBNJ8ShpapSBgaWzDscaasQw/copy"
+    }
    }
   },
   {
@@ -31387,6 +32101,20 @@
     "수행평가준비표_03_포레스트_틸.xlsx": 8507,
     "수행평가준비표_03_포레스트_틸.docx": 39420,
     "수행평가준비표_03_포레스트_틸.hwpx": 12138
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1rkc9a2VjQVonhHb-ZPmfVJmFjCrgglG3r0ZoTFDHjao/copy",
+     "slides": "https://docs.google.com/presentation/d/1k5_MjmsjvADkIgtGdxiye-ZysC0VelPJD4v3dDv6580/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1tJzPIuNySjQx0lPZ-9mzJXkrEKzTHh_3sSyNBYi760Y/copy",
+     "slides": "https://docs.google.com/presentation/d/1d-UsKvmB4jCxsFm1VybHlkKVtR15hRNZGN-gvBtMsWo/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1NAvVlQs2Yjot5HWa2f4zRmjqhMkgEsTBI7d98bfS0_w/copy",
+     "slides": "https://docs.google.com/presentation/d/1WIzkhqWaCaYcRj-P7RyEPMq6DLXsNkPnPjWROBT_SVk/copy"
+    }
    }
   },
   {
@@ -32213,6 +32941,20 @@
     "우리집관리일정표_03_포레스트_틸.xlsx": 8398,
     "우리집관리일정표_03_포레스트_틸.docx": 39222,
     "우리집관리일정표_03_포레스트_틸.hwpx": 11969
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1Ia0VA2Po1sG3dOAjVMPIaOLeiaCXxtLlBcwH6avgNbE/copy",
+     "slides": "https://docs.google.com/presentation/d/1x_aiwMuvDqSnls8Z8CSbQxDCmcC7yRw67667SSo0BOI/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1NsRbZsAAI6BDUJ9UmdCZpsQwIyhwqpzRSuAvrCpfMeQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1DarjlS8fHrOqWnC-n6ZxNWV0zkzskSwGAPuev5-MsgE/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/11HgIu72CNWaSv6TnyxyxH2gCJJz-b0t3W6twne2VBjE/copy",
+     "slides": "https://docs.google.com/presentation/d/1jIBATbq9VE0-5H1QluQ2_9BsizKohhQ5O3PZWZSQfZE/copy"
+    }
    }
   },
   {
@@ -33159,6 +33901,20 @@
     "장학금신청서_03_포레스트_틸.xlsx": 8079,
     "장학금신청서_03_포레스트_틸.docx": 39122,
     "장학금신청서_03_포레스트_틸.hwpx": 12001
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1cPrqJtzlGvC4cJB1rvH4PrCVZThCzsE9dhgZfsIbO8I/copy",
+     "slides": "https://docs.google.com/presentation/d/1uRiB7dCkBe-eIlmu1mQ_516leZzgdx9Fq7NTDnhUmDI/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/16eEyy2WF5Q4C7evRGdKSvG9h142ZYNg_2zB8nE-NbU4/copy",
+     "slides": "https://docs.google.com/presentation/d/1qfhTwwnLA3m6eQbwUIoSnPi-7uI7963WYjQJaGRB1sg/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1YF9D-K3J-yu0pbdlNGT4p1HWjh54ZeaqRmtGF71BCtc/copy",
+     "slides": "https://docs.google.com/presentation/d/1h4dULXZYQnXdnv0UidLJC6S43pqp8O2qLYc4P-CxcaY/copy"
+    }
    }
   },
   {
@@ -33385,6 +34141,20 @@
     "정기구독관리표_03_포레스트_틸.xlsx": 8385,
     "정기구독관리표_03_포레스트_틸.docx": 39399,
     "정기구독관리표_03_포레스트_틸.hwpx": 12291
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1bcr7TdczLsrfosNsCNvLRhlftJeWu85f6c85kdcgPNg/copy",
+     "slides": "https://docs.google.com/presentation/d/1_0KRh8SEmEl5N4e-q1oCIS-zkQoS-QFR5t2aTGpEJNs/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1i2GaVsbGy3f-TV93pNvTHQnTg4eui2_YM3KME_2ATus/copy",
+     "slides": "https://docs.google.com/presentation/d/1wE5hyZCk3-7vf8u9uLhXMq3rdfoPCbu-UrPyderJ_Go/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1C-YKNS_52ADc94_kMseys9ciDl_gxQjQySgHE2Ov5z0/copy",
+     "slides": "https://docs.google.com/presentation/d/1oykciqcJQg0z5Yyuqa05BR5fzpLwdBHihRHMYbQ5aQM/copy"
+    }
    }
   },
   {
@@ -33851,6 +34621,20 @@
     "집수리요청서_03_포레스트_틸.xlsx": 7996,
     "집수리요청서_03_포레스트_틸.docx": 39072,
     "집수리요청서_03_포레스트_틸.hwpx": 11869
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1P-T6j7UekpefgIhfTcrJH816QSD2QDwz8zbAtgePPAc/copy",
+     "slides": "https://docs.google.com/presentation/d/1h79c8c0FRu6q9ctN9rSNBkesQr33wV1ZiOM0Cc6pJRo/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1H6oHMMq5ZgiQPZhBLNR3t8GbXi3PVIuLwtRPLvamJWQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1qykOj8o6SYACOLD5zj_1b3in999VWT6aVH7Vzk8hqoI/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1-Lpl5Yb_awotSF255G7hwm7l1X5Gckm1ZP6x195AD3Q/copy",
+     "slides": "https://docs.google.com/presentation/d/12F45vUuDN4HOr1g3mP21UM5fV9ttoLWIBYMLwdMd4bA/copy"
+    }
    }
   },
   {
@@ -33957,6 +34741,20 @@
     "차량관리일정표_03_포레스트_틸.xlsx": 8414,
     "차량관리일정표_03_포레스트_틸.docx": 39357,
     "차량관리일정표_03_포레스트_틸.hwpx": 12298
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1WShRcshFnLvEQ9LWhux0JvAh0D28871Kw3QHJEGBz1o/copy",
+     "slides": "https://docs.google.com/presentation/d/1ZA62K5NLLQB8XmqyjOlGrRHADOpQX6j9PNrJQqspTp8/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1phuAwAL2AHI_6ip0uCOwRBjdHkiIx03CAAz4TfGW-sk/copy",
+     "slides": "https://docs.google.com/presentation/d/1u5K4GiMLd-oRkr-5iKeks-9Kg3ge5TUElzyP4Ztu914/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1gGPFJm7lj4Gjon524YzqcOMl7nyxxGapp6WKgMUMp7E/copy",
+     "slides": "https://docs.google.com/presentation/d/1XvTW5NqNREq6MyJ3bPfrpRzaFy1mv3BYrvv0T9GSJGw/copy"
+    }
    }
   },
   {
@@ -34363,6 +35161,20 @@
     "택배분실파손신고서_03_포레스트_틸.xlsx": 8112,
     "택배분실파손신고서_03_포레스트_틸.docx": 39142,
     "택배분실파손신고서_03_포레스트_틸.hwpx": 12011
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1gf9H7wvFcfsBXHeqCzRNOBgZDBSDPr-10mCdB572x4c/copy",
+     "slides": "https://docs.google.com/presentation/d/1aCmBTfBs1q6P4KXenisEoXovnvkN7AsX06QX40W3hKI/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1nVIgmJSFBhoU6yIxOgli1Be2tfwn9yCLLymOsGTAGVQ/copy",
+     "slides": "https://docs.google.com/presentation/d/1uw8zzkigpHibMkeKGmMv86f9f_jojGxNzuPMzaAHpKw/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1B4hb9e0sSuWN0kCOXHYB8tPqupRv1B3-k4JL1k1u6-8/copy",
+     "slides": "https://docs.google.com/presentation/d/1v-bEoCBr9QA3ctHzEzStQZgEccqpbxzfriuI0_1N244/copy"
+    }
    }
   },
   {
@@ -34469,6 +35281,20 @@
     "학교제출서류체크리스트_03_포레스트_틸.xlsx": 8486,
     "학교제출서류체크리스트_03_포레스트_틸.docx": 39365,
     "학교제출서류체크리스트_03_포레스트_틸.hwpx": 12142
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1igjiWfZGYlRbnrFpRQ2Bh7ktAZEPoHXDmmH_2woOa5o/copy",
+     "slides": "https://docs.google.com/presentation/d/1x82bYHuXRy3zfIbn_x7hzb4zfdn8wemjCNutZi0BElI/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1bmmW1MWFMm7x3Z9Crf037olK4BGNH8akf9baaUYCk3k/copy",
+     "slides": "https://docs.google.com/presentation/d/1OoDbwbe1XK87_6-S_vo2EAWC8_FDFmoy-YedeAbmXEI/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1MXjbhlMQeAhuYUaNAKpf3spO5zi2DwfbVWcFTpte_J0/copy",
+     "slides": "https://docs.google.com/presentation/d/13KqJVqY-ckhenmP8ARqtNqgZ2jzq9KuzPDRC_HnKaQA/copy"
+    }
    }
   },
   {
@@ -35115,6 +35941,20 @@
     "행사타임테이블_03_포레스트_틸.xlsx": 8442,
     "행사타임테이블_03_포레스트_틸.docx": 39248,
     "행사타임테이블_03_포레스트_틸.hwpx": 12037
+   },
+   "google": {
+    "01_네이비_모던": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1LwFqAUvdm5MCtDkS070lbmsGNJPbELBQdLc6vMZv1h8/copy",
+     "slides": "https://docs.google.com/presentation/d/1KqIgc52rGxttaW44wI84PsHQH1YPffgyCn4jheR3Hk0/copy"
+    },
+    "02_클래식_모노": {
+     "sheet": "https://docs.google.com/spreadsheets/d/12jwhg8YVNPNeij_XG-nm7G6ihOyHehfYE8V8RaMin0c/copy",
+     "slides": "https://docs.google.com/presentation/d/1eskEyBt5D0VgQYfUOOScII-8t982Mfk1nsru2ilCTqk/copy"
+    },
+    "03_포레스트_틸": {
+     "sheet": "https://docs.google.com/spreadsheets/d/1B7DLACKFheGS_UU9kNujABo8qqa2EFkRrMj0BIBkl3U/copy",
+     "slides": "https://docs.google.com/presentation/d/1BUC0kn49mTSzOTPcCQPXhIrPE3nbm5BngmYE8lp4M60/copy"
+    }
    }
   },
   {
@@ -35242,15 +36082,15 @@
   "folder": "ZeroLab_구글템플릿",
   "folder_url": "https://drive.google.com/drive/folders/1_SiDcKEq3E9HrqEWbb14xF4oCpgpV8mr",
   "share": "anyoneWithLink / reader (폴더 상속)",
-  "note": "각 서식·디자인별 구글 시트(스프레드시트)·슬라이드(프레젠테이션) 사본 링크. 링크를 열면 구글의 \"사본 만들기\" 화면이 뜹니다(/copy). 현재 540종에 연결되어 있고, 새로 더한 60종(541~600번)은 파일 내려받기·미리보기로 먼저 제공합니다(구글 사본은 순차 연결).",
+  "note": "각 서식·디자인별 구글 시트(스프레드시트)·슬라이드(프레젠테이션) 사본 링크. 링크를 열면 구글의 \"사본 만들기\" 화면이 뜹니다(/copy). 600종 전량(600종 × 3디자인 = 시트 1800 + 슬라이드 1800 = 3600개)에 연결되어 있습니다.",
   "source": "documents/freeforms-master/google_templates_map.json",
-  "updated_at": "2026-11-30T19:26:15+09:00",
+  "updated_at": "2026-12-01T07:35:00+09:00",
   "counts": {
-   "sheets": 1620,
-   "slides": 1620,
-   "copy_links": 3240
+   "sheets": 1800,
+   "slides": 1800,
+   "copy_links": 3600
   },
-  "updated_at_note": "2026-12-01 구글 사본 540종·3,240링크 전량 연결 유지. 600종 확장분(541~600번 60종·360링크)은 별도 업로드 후 순차 연결.",
-  "map_updated_at": "2026-11-30T19:26:15+09:00"
+  "updated_at_note": "2026-12-01 구글 사본 600종 전량 연결 완료 — 600종 × 3디자인 × 시트·슬라이드 = 3,600개 /copy 링크. 신규 60종(541~600번) 360링크 추가 연결(기존 540종 3,240링크는 그대로).",
+  "map_updated_at": "2026-12-01T07:12:58+09:00"
  }
 }
