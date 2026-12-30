@@ -301,9 +301,12 @@
             render();
           })
           .catch(function (err) {
-            resultCount.textContent = "한도 표를 불러오지 못했습니다.";
-            tableWrap.innerHTML = '<div class="load-error"><strong>데이터를 불러오지 못했습니다.</strong><br>' +
-              '파일 경로(data/free-ai-limits.json)를 확인하거나, 페이지를 새로고침해 주세요. (' + esc(err.message) + ')</div>';
+            resultCount.textContent = "한도 표를 불러오지 못했습니다. 아래 표는 페이지에 포함된 정적 백업입니다.";
+            var prev = document.getElementById("loadErrorNotice");
+            if (prev) prev.parentNode.removeChild(prev);
+            tableWrap.insertAdjacentHTML("beforebegin",
+              '<div id="loadErrorNotice" class="load-error" role="alert" style="margin-bottom:12px"><strong>최신 데이터를 불러오지 못했습니다.</strong><br>' +
+              '아래 표는 페이지에 포함된 정적 백업(13개 서비스)입니다. 파일 경로(data/free-ai-limits.json)를 확인하거나, 페이지를 새로고침해 주세요. (' + esc(err.message) + ')</div>');
           });
       }
 
