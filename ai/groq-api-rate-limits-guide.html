@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>Groq Cloud API 무료 한도 실전 — 10 RPM·100 RPD와 x-ratelimit-* 헤더 확인법 (2026-12-30 기준) | ZeroLab</title>
+  <meta name="description" content="2026-12-30 공식 문서 기준 Groq Cloud API 무료 한도 실전 가이드. 콘솔 Limits에서 조직 단위 한도 확인, curl -i로 x-ratelimit-* 헤더와 retry-after를 읽는 429 점검 순서, 주의점 3가지와 체크리스트 5개를 정리했습니다.">
+  <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/groq-api-rate-limits-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZeroLab">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="Groq Cloud API 무료 한도 실전 — 10 RPM·100 RPD와 x-ratelimit-* 헤더 확인법 (2026-12-30 기준) | ZeroLab">
+  <meta property="og:description" content="2026-12-30 공식 문서 기준 — Groq 한도는 API 키가 아니라 조직 단위. 키 발급 → 콘솔 Limits 확인 → curl -i 헤더로 429 원인 구분 순서와 주의점 3가지.">
+  <meta property="og:url" content="https://jongdary2.github.io/zerolab/ai/groq-api-rate-limits-guide.html">
+  <meta property="og:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroLab — Groq Cloud API 무료 한도 실전 (2026-12-30 기준)">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Groq Cloud API 무료 한도 실전 — 10 RPM·100 RPD와 x-ratelimit-* 헤더 확인법 (2026-12-30 기준) | ZeroLab">
+  <meta name="twitter:description" content="2026-12-30 공식 문서 기준 — Groq 한도는 조직 단위. 콘솔 Limits 확인 → curl -i 헤더 → 429 원인 구분 순서와 주의점 3가지.">
+  <meta name="twitter:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Groq Cloud API 무료 한도 실전 — 10 RPM·100 RPD와 x-ratelimit-* 헤더 확인법",
+    "description": "2026-12-30 공식 문서 기준 Groq Cloud API 무료 한도 실전 가이드. 콘솔 Limits에서 조직 단위 한도 확인, curl -i로 x-ratelimit-* 헤더와 retry-after를 읽는 429 점검 순서, 주의점 3가지와 체크리스트 5개를 정리했습니다.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "inLanguage": "ko-KR",
+    "url": "https://jongdary2.github.io/zerolab/ai/groq-api-rate-limits-guide.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jongdary2.github.io/zerolab/ai/groq-api-rate-limits-guide.html"
+    },
+    "image": "https://jongdary2.github.io/zerolab/assets/og-zerolab.png",
+    "author": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ZeroLab 홈",
+        "item": "https://jongdary2.github.io/zerolab/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI · 에이전트 실전",
+        "item": "https://jongdary2.github.io/zerolab/ai/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Groq Cloud API 무료 한도 실전",
+        "item": "https://jongdary2.github.io/zerolab/ai/groq-api-rate-limits-guide.html"
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/phase1.css">
+  <style>
+    /* 이 글 전용 최소 스타일 — 공용 phase1.css 위에 덧붙입니다. */
+    .post-copy p { margin: 0 0 12px; color: #33415a; font-size: 15px; line-height: 1.8; }
+    .post-copy p:last-child { margin-bottom: 0; }
+    .post-copy strong { color: var(--ink); }
+    .formula { margin: 18px 0 0; padding: 14px 16px; border-left: 4px solid #47ad88; border-radius: 0 12px 12px 0; background: #eef4f0; color: #33415a; font-size: 14px; }
+    .formula strong { color: var(--ink); }
+    .day-block h3.svc-name { margin: 6px 0 4px; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.35; letter-spacing: -.03em; }
+    .panel h4.panel-label { margin: 0 0 8px; font-size: 13px; letter-spacing: .03em; color: #2f8a6b; }
+    .panel p code, .post-copy code, .formula code, .check-card code, .footnote code { padding: 1px 6px; border-radius: 6px; background: #eef4f0; color: #1f5240; font-size: .92em; overflow-wrap: anywhere; }
+    .panel p strong { color: var(--ink); }
+    .panel ol { margin: 0; padding-left: 20px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .panel ol li + li { margin-top: 6px; }
+    .day-grid > .panel { min-width: 0; }
+    .scroll-hint { display: none; margin: 8px 0 0; color: #2f8a6b; font-size: 12.5px; font-weight: 700; }
+    .check-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+    .check-card .check-list { margin: 0; color: #33415a; font-size: 14.5px; line-height: 1.75; }
+    .check-card .check-list li + li { margin-top: 8px; }
+    .next-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .next-actions .button-line { border-color: #d8dfdb; background: #fff; color: var(--ink); }
+    .source-line { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .toc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13.5px; line-height: 1.6; }
+    .toc-line strong { color: var(--ink); }
+    .toc-line a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .footnote { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+    /* 코드 블록 — 모바일에서도 페이지가 넓어지지 않게 상자 안에서 가로 스크롤 */
+    .code-box { max-width: 100%; min-width: 0; margin: 14px 0 0; border-radius: 14px; background: #101b2d; overflow: hidden; }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid #22324d; color: #9fb3c8; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .code-head .copy-btn { position: static; }
+    .code-box pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; color: #e8eef5; font-size: 12.5px; line-height: 1.75; white-space: pre; tab-size: 2; }
+    .code-box pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .warn-title { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.03em; }
+    .cmp-list { margin: 0; padding-left: 19px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .cmp-list li + li { margin-top: 4px; }
+    .cmp-list strong { color: var(--ink); }
+    .next-block { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+    .next-block > div { flex: 1 1 300px; min-width: 0; }
+    .next-block h3 { font-size: 19px; margin-bottom: 6px; }
+    .next-block p { margin: 0; color: #33415a; font-size: 14px; }
+    @media (max-width: 640px) {
+      .scroll-hint { display: block; }
+      .code-box pre { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="../index.html" aria-label="ZeroLab 홈"><span class="brand-mark" aria-hidden="true">Z</span><span>ZeroLab</span></a>
+      <div class="nav-links">
+        <a href="../index.html#work">작업물</a>
+        <a href="../index.html#forms">무료 서식</a>
+        <a href="../index.html#downloads">통합 패키지</a>
+        <a href="../index.html#about">소개</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="../data/free-ai-limits.html">무료 데이터</a>
+      </div>
+      <a class="nav-cta" href="../data/free-ai-limits.html">무료 한도 표 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <section class="sub-hero" aria-labelledby="post-title">
+        <div class="inner wrap">
+          <a class="back-link" href="index.html">← AI · 에이전트 허브</a>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ZERO LAB AI · ARTICLE 03 · GROQ API RATE LIMITS</div>
+          <h1 id="post-title">Groq Cloud API <span>무료 한도 실전</span><br>10 RPM·100 RPD와 x-ratelimit-* 헤더 확인법</h1>
+          <p>Groq Cloud API는 응답이 빠른 편이라 자동화 테스트에 자주 쓰이지만, 공식 Rate Limits 문서 스스로가 <strong>“높은 수준 요약”</strong>이라고 밝히고 있어 내 계정의 정확한 한도는 콘솔 Limits 페이지가 기준입니다. 이 글은 월요일 총정리 표의 숫자를 반복하는 대신, <code style="padding:1px 6px;border-radius:6px;background:#192942;color:#a8f0d1">키 발급 → 콘솔 한도 확인 → curl -i 첫 요청 → 429 헤더 점검</code> 실행 순서만 2026년 12월 30일 공식 문서 기준으로 정리했습니다.</p>
+          <p class="data-meta"><strong>확인일: 2026-12-30</strong> · <strong>다음 갱신 예정: 2027-01-06</strong></p>
+          <div class="data-hero-stats" aria-label="이 글 요약">
+            <span class="stat-chip"><b>3</b>실행 단계</span>
+            <span class="stat-chip"><b>3</b>주의점</span>
+            <span class="stat-chip"><b>5</b>체크리스트</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="../data/free-ai-limits.html">무료 AI·API 한도 표 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="free-ai-api-13.html">월요일 13개 총정리</a>
+            <a class="button button-ghost" href="week1-plan.html">1주차 7편 목차</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="summary-title" id="summary">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">01 · 한눈에 요약</p>
+            <h2 id="summary-title">한눈에 요약 — 정확한 내 한도는 콘솔 Limits 페이지가 기준</h2>
+          </div>
+          <div class="post-copy">
+            <p>Groq Cloud API는 응답이 빠른 편이라 자동화 테스트에 자주 쓰이지만, 공식 Rate Limits 문서가 <strong>“높은 수준 요약”</strong>이라고 명시해 두고 있고 Developer 플랜 기본 한도 표와 함께 표기되어 있어, <strong>정확한 내 계정 한도는 콘솔 Limits 페이지가 기준</strong>입니다.</p>
+          </div>
+          <div class="grid-3" style="margin-top:20px">
+            <article class="card">
+              <span class="num" aria-hidden="true">1</span>
+              <h3>대표 모델 10 RPM · 100 RPD</h3>
+              <p>공식 문서 표 기준 <code>openai/gpt-oss-120b</code> · <code>openai/gpt-oss-20b</code> · <code>qwen/qwen3.8-27b</code>가 각각 <strong>10 RPM / 100 RPD / 8K TPM / 200K TPD</strong>입니다.</p>
+              <div class="tag-row"><span class="tag mint">10 RPM</span><span class="tag">100 RPD</span><span class="tag">8K TPM</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">2</span>
+              <h3>한도는 조직(Organization) 단위</h3>
+              <p>한도가 <strong>조직 단위</strong>라 API 키를 여러 개 만들어도 늘어나지 않습니다. <code>429</code>가 떠도 키를 새로 만들기 전에 조직 한도를 봅니다.</p>
+              <div class="tag-row"><span class="tag mint">조직 단위</span><span class="tag">API 키 단위 아님</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">3</span>
+              <h3>문서 표 ≠ 내 계정 확정값</h3>
+              <p>공식 문서 표는 “높은 수준 요약”이자 Developer 플랜 기본 한도와 함께 표기된 값입니다. <code>console.groq.com/settings/limits</code> 화면 값을 정본으로 삼습니다.</p>
+              <div class="tag-row"><span class="tag lilac">콘솔 Limits</span><span class="tag">정본 확인</span></div>
+            </article>
+          </div>
+          <p class="formula"><strong>함께 기억할 값:</strong> Whisper 오디오(<code>whisper-large-v3</code> · <code>v3-turbo</code>)는 <strong>10 RPM / 100 RPD</strong>(시간당 1.8K초 · 하루 7.2K초)입니다. <strong>미확인 항목:</strong> 카드 등록 필요 여부 · 한국어 공식 문서 지원은 <code>공식 문서 확인 필요</code>로 남겨 두었습니다.</p>
+          <nav class="toc-line" aria-label="이 글의 섹션 목차">
+            <strong>섹션 바로가기</strong>
+            <a href="#steps">실행 단계 3단계</a>
+            <a href="#warnings">주의점 3가지</a>
+            <a href="#checklist">복사 체크리스트</a>
+            <a href="#next">다음 화 예고</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="steps-title" id="steps">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">02 · 실행 단계</p>
+            <h2 id="steps-title">실행 단계 3단계 — 키 발급 → 첫 요청 → 429 헤더 점검</h2>
+            <p class="lead">오늘 10분 안에 끝나는 순서만 담았습니다. 실제 API 키는 코드·저장소에 넣지 말고 <code>$GROQ_API_KEY</code> 같은 환경변수 자리표시자만 씁니다.</p>
+          </div>
+
+          <article class="day-block" id="step1">
+            <div class="day-head">
+              <span class="day-chip">1단계</span>
+              <span class="date">API 키 발급 · 콘솔 한도 확인</span>
+            </div>
+            <h3 class="svc-name">1단계 · API 키 발급 &amp; 콘솔 Limits 먼저 확인</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">따라 하기</h4>
+                <ol>
+                  <li>Groq 콘솔 (<a href="https://console.groq.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">https://console.groq.com</a>)에서 API 키를 발급해 환경변수(<code>GROQ_API_KEY</code>)에 저장합니다.</li>
+                  <li>첫 코드를 돌리기 전에 <strong><a href="https://console.groq.com/settings/limits" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">https://console.groq.com/settings/limits</a></strong>를 열어 내 조직(Free 플랜)의 실제 모델별 RPM·RPD·TPM·TPD를 확인합니다.</li>
+                  <li>발급된 키는 GitHub·프론트엔드 HTML에 직접 넣지 말고, 환경변수(<code>GROQ_API_KEY</code>)나 서버/시크릿 저장소에만 보관합니다.</li>
+                </ol>
+              </div>
+              <div class="panel full">
+                <h4 class="panel-label">확인 포인트</h4>
+                <p>콘솔 Limits 페이지는 <strong>로그인이 필요</strong>할 수 있습니다. 문서 표 숫자만 믿지 말고 로그인 후 내 조직 화면에 보이는 값을 먼저 확인하세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="step2">
+            <div class="day-head">
+              <span class="day-chip">2단계</span>
+              <span class="date">첫 요청 · curl -i 헤더 포함</span>
+            </div>
+            <h3 class="svc-name">2단계 · <code>curl -i</code>로 응답 헤더까지 첫 요청 보내기</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">호출 방법</h4>
+                <p>Groq는 OpenAI 호환 엔드포인트를 쓰므로 <code>curl -i</code>로 호출하면 응답 본문뿐 아니라 <strong><code>x-ratelimit-*</code> 헤더</strong>까지 한 번에 볼 수 있습니다.</p>
+                <div class="code-box">
+                  <div class="code-head"><span>bash · 첫 요청 (헤더 포함)</span><button class="copy-btn" type="button" data-copy="curl-code">복사</button></div>
+                  <pre><code id="curl-code">curl -i "https://api.groq.com/openai/v1/chat/completions" \
+  -H "Authorization: Bearer $GROQ_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X POST \
+  -d '{
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {"role": "user", "content": "한 문장으로 429 오류 줄이는 팁 하나만 알려줘."}
+    ]
+  }'</code></pre>
+                </div>
+                <p class="scroll-hint">코드가 길면 코드 상자 안에서 옆으로 밀어서 볼 수 있습니다 →</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="step3">
+            <div class="day-head">
+              <span class="day-chip">3단계</span>
+              <span class="date">x-ratelimit-* · retry-after</span>
+            </div>
+            <h3 class="svc-name">3단계 · <code>x-ratelimit-*</code> 헤더와 <code>429</code> 점검 순서</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">응답 헤더에서 먼저 읽을 값</h4>
+                <p><code>429 Too Many Requests</code>는 <strong>RPM · RPD · TPM · TPD 중 어느 한도든 먼저 닿으면</strong> 발생합니다. 응답 헤더에서 아래 값을 먼저 읽으면 원인이 바로 갈립니다.</p>
+                <ul class="cmp-list">
+                  <li><code>x-ratelimit-limit-requests</code> / <code>x-ratelimit-remaining-requests</code> / <code>x-ratelimit-reset-requests</code>: <strong>요청 한도 창</strong>의 상한·남은 수·초기화까지 남은 시간</li>
+                  <li><code>x-ratelimit-limit-tokens</code> / <code>x-ratelimit-remaining-tokens</code> / <code>x-ratelimit-reset-tokens</code>: <strong>토큰 한도 창</strong>의 상한·남은 수·초기화까지 남은 시간</li>
+                  <li><code>retry-after</code> (<code>429</code> 응답 시): 다시 호출하기 전 기다려야 할 시간(초)</li>
+                </ul>
+                <p class="footnote">헤더 이름에는 분(RPM·TPM)·일(RPD·TPD) 구분이 없으니, 헤더 값만으로 단정하지 말고 콘솔 Limits의 분·일 한도 값과 맞춰 어느 한도 창의 값인지 판단하세요. 정확한 헤더 목록과 제공 여부는 모델·시점에 따라 달라질 수 있으니, 실제 <code>curl -i</code> 출력과 <a href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">공식 Rate Limits 문서</a>를 기준으로 확인하세요.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="warn-title" id="warnings">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">03 · 놓치기 쉬운 주의점</p>
+            <h2 id="warn-title">놓치기 쉬운 주의점 3가지</h2>
+            <p class="lead">키를 받은 뒤 실제 자동화에 붙이기 전에 아래 세 가지를 먼저 확인하세요.</p>
+          </div>
+
+          <article class="day-block" id="warn1">
+            <div class="day-head">
+              <span class="day-chip">주의 ①</span>
+              <span class="date">조직 단위</span>
+            </div>
+            <h3 class="warn-title">① 키를 늘려도 한도는 그대로 (조직 단위)</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <p>Groq 한도는 <strong>API 키 단위가 아니라 조직(Organization) 단위</strong>입니다. 같은 계정에서 키를 2~3개 나눠 발급해도 <code>10 RPM / 100 RPD</code> 총량은 늘어나지 않습니다.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="warn2">
+            <div class="day-head">
+              <span class="day-chip">주의 ②</span>
+              <span class="date">문서 요약 vs 콘솔 값</span>
+            </div>
+            <h3 class="warn-title">② 문서 표와 콘솔 숫자가 다를 수 있음</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <p>공식 문서 표 자체가 Developer 플랜 기본 한도와 함께 표기돼 있고, 문서에도 <strong>“높은 수준 요약”</strong>이라고 적혀 있습니다. 블로그나 글의 숫자를 맹신하지 말고 <strong><code>console.groq.com/settings/limits</code></strong> 화면 값을 정본으로 삼으세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="warn3">
+            <div class="day-head">
+              <span class="day-chip">주의 ③</span>
+              <span class="date">10 RPM 간격 · 백오프</span>
+            </div>
+            <h3 class="warn-title">③ 짧은 간격 연속 호출보다 <code>429</code> 대기·백오프가 먼저</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <p><code>10 RPM</code>은 평균 <strong>6초에 1회</strong> 꼴입니다. 자동화 스크립트에서 여러 건을 병렬로 쏘면 금방 <code>429</code>에 걸리므로, 요청 간 간격을 두고 <code>retry-after</code> 헤더만큼 기다렸다가 재시도하는 구조가 안전합니다.</p>
+              </div>
+            </div>
+          </article>
+          <p class="formula"><strong>정리:</strong> Groq 한도는 조직 단위이고, 문서 표는 ‘높은 수준 요약’입니다. 내 계정 한도는 콘솔 Limits에서 확인하고, 요청 간격과 <code>retry-after</code> 대기로 <code>429</code>를 줄이세요. (2026-12-30 기준)</p>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="check-title" id="checklist">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">04 · 복사 체크리스트</p>
+            <h2 id="check-title">복사해 쓸 체크리스트 5개</h2>
+            <p class="lead">키를 받기 전·요청을 보내기 전에 아래 다섯 줄만 확인하면 대부분의 실수를 피할 수 있습니다.</p>
+          </div>
+          <div class="check-card">
+            <ul class="check-list">
+              <li><code>GROQ_API_KEY</code>를 환경변수로 분리하고 코드·GitHub에 올리지 않았다</li>
+              <li><code>console.groq.com/settings/limits</code>에서 내 계정의 실제 한도를 먼저 확인했다</li>
+              <li><code>curl -i</code>로 응답 헤더의 <code>x-ratelimit-*</code> 값을 직접 확인했다</li>
+              <li><code>429</code> 발생 시 API 키를 추가하지 않고 <strong>조직 단위 RPM/RPD/TPM/TPD</strong> 중 어디에 닿았는지 구분했다</li>
+              <li>연속 호출에 <code>retry-after</code> 대기 또는 최소 간격(6초+)을 넣었다</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="next-title" id="next">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">05 · 다음 화 예고</p>
+            <h2 id="next-title">다음 화 예고 (1주차 목~금)</h2>
+            <p class="lead">월요일 13개 총정리, 화요일 Gemini, 수요일 Groq에 이어 목·금요일에는 다른 무료 API를 파고듭니다.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card next-block">
+              <div>
+                <h3>목(01-07) · OpenRouter <code>:free</code></h3>
+                <p><code>50회</code> vs <code>1,000회</code>(9~10크레딧) 차이 확인법</p>
+              </div>
+              <span class="tag lilac">01-07</span>
+            </article>
+            <article class="card next-block">
+              <div>
+                <h3>금(01-08) · GitHub Models 종료</h3>
+                <p>GitHub Models는 2026년 7월 30일 끝났다 — 대신 쓸 무료 AI API</p>
+              </div>
+              <span class="tag mint">01-08</span>
+            </article>
+          </div>
+          <div class="next-actions">
+            <a class="button button-primary" href="../data/free-ai-limits.html">무료 AI·API 한도 표 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-line" href="free-ai-api-13.html">월요일 13개 총정리 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="gemini-api-free-guide.html">화요일 Gemini 글 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="week1-plan.html">1주차 7편 목차 보기 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="source-line">출처 · 2026-12-30 Groq 공식 Rate Limits 문서 직접 확인 · 전체 인터랙티브 표: <a href="../data/free-ai-limits.html" style="text-decoration:underline;text-underline-offset:3px">제로랩 무료 AI·API 한도 표</a> · 원본 데이터: <code>data/free-ai-limits.json</code></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <span class="footer-brand">ZeroLab · 0원 실전 도구 &amp; AI·서식 허브</span>
+      <span class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="week1-plan.html">1주차 7편 목차</a>
+        <a href="../data/free-ai-limits.html">무료 AI·API 한도 표</a>
+      </span>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-copy"));
+        if (!el) return;
+        var text = el.textContent;
+        function done() {
+          btn.textContent = "복사됨";
+          setTimeout(function () { btn.textContent = "복사"; }, 1400);
+        }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          } catch (e) {
+            btn.textContent = "복사 불가";
+            setTimeout(function () { btn.textContent = "복사"; }, 1400);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
