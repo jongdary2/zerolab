@@ -84,6 +84,7 @@
   <style>
     /* 이 데이터 페이지 전용 최소 스타일 — 공용 phase1.css 위에 덧붙입니다. */
     html:not(.js) .prompt-copy { display: none; }
+    html:not(.js) .controls { display: none; }
     .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .prompt-card { display: flex; flex-direction: column; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 6px 22px rgba(18,34,55,.025); }
     .prompt-card.is-hidden { display: none; }
@@ -155,7 +156,7 @@
           <div class="filter-row" id="filterRow" role="group" aria-label="카테고리 필터"></div>
         </div>
         <p class="result-count" id="resultCount" aria-live="polite">전체 20개 중 20개 표시</p>
-        <div id="cardsWrap" aria-live="polite">
+        <div id="cardsWrap">
           <!-- static-fallback:start -->
           <div class="prompt-grid" id="promptGrid">
           <article class="prompt-card" data-category="업무·자동화" data-id="work-01">
