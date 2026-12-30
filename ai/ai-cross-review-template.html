@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2d">
+  <script>document.documentElement.classList.add('js');</script>
   <title>AI 1개로 끝내지 마세요 — PR #1~#8 교차검수로 실제 오류 잡은 지시문 템플릿 (2026-12-31 기준) | ZeroLab</title>
   <meta name="description" content="ZeroLab 실제 PR #1~#8 운영 기록으로 만든 AI 교차검수 지시문 템플릿(2026-12-31 기준). 교차검수가 잡아낸 실제 오류 5가지, 4개 항목 + 2택 판정을 고정한 복붙 지시문, 잘 작동하는 3가지 장치, 주의 체크리스트 4개를 정리했습니다.">
   <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/ai-cross-review-template.html">
@@ -119,6 +120,7 @@
     .code-box { max-width: 100%; min-width: 0; margin: 14px 0 0; border-radius: 14px; background: #101b2d; overflow: hidden; }
     .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid #22324d; color: #9fb3c8; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
     .code-head .copy-btn { position: static; flex: 0 0 auto; }
+    html:not(.js) [data-copy] { display: none; }
     .code-box pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; color: #e8eef5; font-size: 12.5px; line-height: 1.75; white-space: pre; tab-size: 2; }
     .code-box pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
     @media (max-width: 640px) {
@@ -450,22 +452,26 @@
           btn.textContent = "복사됨 ✓";
           setTimeout(function () { btn.textContent = "복사"; }, 1600);
         }
+        function fail() {
+          btn.textContent = "복사 실패";
+          setTimeout(function () { btn.textContent = "복사"; }, 1600);
+        }
         function fallback() {
+          var ta = document.createElement("textarea");
+          var ok = false;
           try {
-            var ta = document.createElement("textarea");
             ta.value = text;
             ta.setAttribute("readonly", "");
             ta.style.position = "fixed";
             ta.style.opacity = "0";
             document.body.appendChild(ta);
             ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            done();
+            ok = document.execCommand("copy");
           } catch (e) {
-            btn.textContent = "복사 불가";
-            setTimeout(function () { btn.textContent = "복사"; }, 1600);
+            ok = false;
           }
+          if (ta.parentNode) ta.parentNode.removeChild(ta);
+          if (ok) done(); else fail();
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done, fallback);
