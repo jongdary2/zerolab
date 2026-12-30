@@ -4,8 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2d">
-  <meta name="description" content="만든 웹앱과 콘텐츠, 쓸모 있는 자료를 모아 보여 주는 ZeroLab 데모 쇼케이스입니다.">
-  <title>ZeroLab — 작은 실험의 쇼케이스</title>
+  <meta name="description" content="가입·결제·팝업 없이 바로 쓰는 0원 AI·에이전트 실전 노트, 무료 데이터, 만들어 본 웹앱·도구, 무료서식 600종 허브.">
+  <link rel="canonical" href="https://jongdary2.github.io/zerolab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZeroLab">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="ZeroLab — 0원 실전 도구 &amp; AI·서식 허브">
+  <meta property="og:description" content="가입·결제·팝업 없이 바로 쓰는 0원 AI·에이전트 실전 노트, 무료 데이터, 만들어 본 웹앱·도구, 무료서식 600종 허브.">
+  <meta property="og:url" content="https://jongdary2.github.io/zerolab/">
+  <meta property="og:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroLab — 0원 실전 도구 &amp; AI·서식 허브">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZeroLab — 0원 실전 도구 &amp; AI·서식 허브">
+  <meta name="twitter:description" content="가입·결제·팝업 없이 바로 쓰는 0원 AI·에이전트 실전 노트, 무료 데이터, 만들어 본 웹앱·도구, 무료서식 600종 허브.">
+  <meta name="twitter:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <title>ZeroLab — 0원 실전 도구 &amp; AI·서식 허브</title>
   <!-- v2: Cue 초안(index.html)에 Vooy 검수 보완 A~E를 통합한 단일 HTML 초안입니다. 외부 라이브러리·폰트·추적 코드는 쓰지 않습니다. -->
   <!-- 2026-12-02: 도소매 구글 시트 V1(예시판·빈양식) /copy 공개 연결 — 업무 자동화 도소매 카드(사본 버튼 + Apps Script 안내)와 통합 패키지 도소매 카드에 추가. -->
   <!-- 2026-12-01: 구글 시트·슬라이드 사본(/copy) 3,600개 — 600종 × 3디자인 × 시트·슬라이드 전량 연결 완료. -->
@@ -60,6 +75,7 @@
     .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 18px; font-weight: 800; letter-spacing: -.04em; }
     .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 12px; color: var(--mint); background: var(--navy); font-size: 18px; }
     .nav-links { display: flex; align-items: center; gap: 29px; color: #59667a; font-size: 14px; font-weight: 650; }
+    .nav-links a { white-space: nowrap; }
     .nav-links a:hover { color: var(--ink); }
     .nav-cta { padding: 10px 16px; border: 1px solid #d8dfdb; border-radius: 999px; background: var(--white); color: var(--ink); font-size: 13px; font-weight: 750; }
     .hero { position: relative; overflow: hidden; padding: 86px 0 77px; color: #f6f8fa; background: var(--navy); }
@@ -69,7 +85,7 @@
     .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 58px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--mint); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 16px rgba(168,240,209,.8); }
-    h1 { max-width: 650px; margin: 18px 0 19px; font-size: clamp(42px, 6vw, 72px); line-height: 1.12; letter-spacing: -.065em; }
+    h1 { max-width: 690px; margin: 18px 0 19px; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.16; letter-spacing: -.055em; }
     h1 span { color: var(--mint); }
     .hero-copy { max-width: 510px; margin: 0; color: #bdc7d4; font-size: 17px; line-height: 1.8; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
@@ -261,6 +277,11 @@
     @media (max-width: 1100px) {
       .form-grid { grid-template-columns: repeat(3, 1fr); }
     }
+    @media (max-width: 960px) {
+      .nav { flex-wrap: wrap; gap: 4px 16px; padding: 10px 0 9px; min-height: 0; }
+      .nav-links { width: 100%; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+      .nav-cta { display: none; }
+    }
     @media (max-width: 800px) {
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
       .hero { padding: 67px 0 45px; }
@@ -269,6 +290,7 @@
       .section-head { align-items: flex-start; flex-direction: column; }
       .search { width: 100%; }
       .card-grid, .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .package-grid { grid-template-columns: 1fr; }
       .pv-body { grid-template-columns: 1fr; }
       .pv-side { border-left: 0; border-top: 1px solid var(--line); }
       .pv-stage img { max-width: 340px; }
@@ -277,7 +299,7 @@
     @media (max-width: 560px) {
       .wrap { width: min(100% - 30px, 1120px); }
       .nav { min-height: 65px; }
-      .nav-links { gap: 13px; font-size: 11px; }
+      .nav-links { gap: 4px 10px; font-size: 11px; }
       .nav-cta { display: none; }
       .brand { font-size: 16px; }
       .brand-mark { width: 31px; height: 31px; border-radius: 10px; }
@@ -316,6 +338,8 @@
         <a href="#forms">무료 서식</a>
         <a href="#downloads">통합 패키지</a>
         <a href="#about">소개</a>
+        <a href="ai/index.html">AI · 에이전트</a>
+        <a href="data/free-ai-limits.html">무료 데이터</a>
       </div>
       <a class="nav-cta" href="#work">둘러보기 <span aria-hidden="true">↗</span></a>
     </nav>
@@ -326,12 +350,13 @@
       <div class="hero-grid wrap">
         <div>
           <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ZERO LAB · DIGITAL MAKER'S SHELF</div>
-          <h1 id="hero-title">작은 실험이<br><span>쓸모 있는 결과</span>가 되는 곳.</h1>
-          <p class="hero-copy">직접 만든 도구와 콘텐츠, 바로 써볼 수 있는 자료를 모았습니다. 하나씩 만들고, 나누고, 더 나은 다음 버전을 실험합니다.</p>
+          <h1 id="hero-title">가입·결제·팝업 없이<br><span>바로 쓰는 0원 실전 도구</span><br>&amp; AI 허브.</h1>
+          <p class="hero-copy">공식 문서로 확인한 무료 AI·API 한도, 바로 따라 하는 AI·에이전트 실전 노트, 만들어 본 웹앱·도구와 무료서식 600종을 한곳에 모았습니다.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#work">작업물 살펴보기 <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="ai/index.html">AI · 에이전트 실전 <span aria-hidden="true">→</span></a>
+            <a class="button button-ghost" href="data/free-ai-limits.html">무료 AI·API 한도 표</a>
+            <a class="button button-ghost" href="#work">작업물 살펴보기 <span aria-hidden="true">↓</span></a>
             <a class="button button-ghost" href="#forms">무료 서식 600종 · 7,200파일</a>
-            <a class="button button-ghost" href="#about">운영 원칙</a>
           </div>
         </div>
         <div class="visual" aria-hidden="true">
@@ -499,7 +524,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-row wrap"><span class="footer-brand">ZeroLab <span style="font-weight:400;color:#9eacbc">· 작은 실험의 쇼케이스</span></span><span>데모 초안 v2 · <span id="year"></span></span></div>
+    <div class="footer-row wrap"><span class="footer-brand">ZeroLab <span style="font-weight:400;color:#9eacbc">· 0원 실전 도구 &amp; AI·서식 허브</span></span><span>Phase 1 · <span id="year"></span></span></div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
