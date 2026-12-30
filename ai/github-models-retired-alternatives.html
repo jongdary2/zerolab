@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>GitHub Models 2026-07-30 종료 — 대신 쓸 무료 AI API 비교·전환 가이드 (2026-12-30 기준) | ZeroLab</title>
+  <meta name="description" content="2026-12-30 공식 문서 기준. GitHub Models는 2026-07-30부로 완전 종료(플레이그라운드·모델 카탈로그·추론 API·BYOK 모두 사용 불가)됐고 공식 대안은 Azure AI Foundry·GitHub Copilot입니다. 대신 쓸 무료 등급·플랜 API 5곳(Google Gemini·Groq·OpenRouter :free·Cloudflare Workers AI·Cohere Trial) 비교표, 상황별 빠른 선택법 3단계, 옮길 때 주의점 3가지와 체크리스트 5개를 정리했습니다.">
+  <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/github-models-retired-alternatives.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZeroLab">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="GitHub Models 2026-07-30 종료 — 대신 쓸 무료 AI API 비교·전환 가이드 (2026-12-30 기준) | ZeroLab">
+  <meta property="og:description" content="2026-12-30 공식 문서 기준 — GitHub Models는 2026-07-30부로 완전 종료. 공식 대안(Azure AI Foundry·GitHub Copilot)과 대신 쓸 무료 등급 API 5곳 비교표, 상황별 선택법, 주의점 3가지, 체크리스트 5개.">
+  <meta property="og:url" content="https://jongdary2.github.io/zerolab/ai/github-models-retired-alternatives.html">
+  <meta property="og:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroLab — GitHub Models 2026-07-30 종료·무료 AI API 대안 (2026-12-30 기준)">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub Models 2026-07-30 종료 — 대신 쓸 무료 AI API 비교·전환 가이드 (2026-12-30 기준) | ZeroLab">
+  <meta name="twitter:description" content="2026-12-30 공식 문서 기준 — GitHub Models는 2026-07-30부로 완전 종료. 공식 대안(Azure AI Foundry·GitHub Copilot)과 무료 등급 API 5곳 비교표·상황별 선택법·주의점 3가지.">
+  <meta name="twitter:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "GitHub Models 2026-07-30 종료 — 대신 쓸 무료 AI API 비교·전환 가이드",
+    "description": "2026-12-30 공식 문서 기준. GitHub Models는 2026-07-30부로 완전 종료(플레이그라운드·모델 카탈로그·추론 API·BYOK 모두 사용 불가)됐고 공식 대안은 Azure AI Foundry·GitHub Copilot입니다. 대신 쓸 무료 등급·플랜 API 5곳 비교표, 상황별 빠른 선택법 3단계, 옮길 때 주의점 3가지와 체크리스트 5개를 정리했습니다.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "inLanguage": "ko-KR",
+    "url": "https://jongdary2.github.io/zerolab/ai/github-models-retired-alternatives.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jongdary2.github.io/zerolab/ai/github-models-retired-alternatives.html"
+    },
+    "image": "https://jongdary2.github.io/zerolab/assets/og-zerolab.png",
+    "author": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ZeroLab 홈",
+        "item": "https://jongdary2.github.io/zerolab/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI · 에이전트 실전",
+        "item": "https://jongdary2.github.io/zerolab/ai/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "GitHub Models 종료·대안 가이드",
+        "item": "https://jongdary2.github.io/zerolab/ai/github-models-retired-alternatives.html"
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/phase1.css">
+  <style>
+    /* 이 글 전용 최소 스타일 — 공용 phase1.css 위에 덧붙입니다. */
+    .post-copy p { margin: 0 0 12px; color: #33415a; font-size: 15px; line-height: 1.8; }
+    .post-copy p:last-child { margin-bottom: 0; }
+    .post-copy strong { color: var(--ink); }
+    .formula { margin: 18px 0 0; padding: 14px 16px; border-left: 4px solid #47ad88; border-radius: 0 12px 12px 0; background: #eef4f0; color: #33415a; font-size: 14px; }
+    .formula strong { color: var(--ink); }
+    .day-block h3.svc-name { margin: 6px 0 4px; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.35; letter-spacing: -.03em; }
+    .day-block h3.svc-name code { font-size: .88em; }
+    .panel h4.panel-label, .panel h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .03em; line-height: 1.5; color: #2f8a6b; }
+    .panel p code, .post-copy code, .formula code, .check-card code, .footnote code, .compare-table code, .source-line code { padding: 1px 6px; border-radius: 6px; background: #eef4f0; color: #1f5240; font-size: .92em; overflow-wrap: anywhere; }
+    .panel p strong { color: var(--ink); }
+    .panel ol { margin: 0; padding-left: 20px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .panel ol li + li { margin-top: 6px; }
+    .day-grid > .panel { min-width: 0; }
+    .scroll-hint { display: none; margin: 8px 0 0; color: #2f8a6b; font-size: 12.5px; font-weight: 700; }
+    .check-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+    .check-card .check-list { margin: 0; color: #33415a; font-size: 14.5px; line-height: 1.75; }
+    .check-card .check-list li + li { margin-top: 8px; }
+    .next-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .next-actions .button-line { border-color: #d8dfdb; background: #fff; color: var(--ink); }
+    .source-line { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .toc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13.5px; line-height: 1.6; }
+    .toc-line strong { color: var(--ink); }
+    .toc-line a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .footnote { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+    .warn-title { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.03em; }
+    .cmp-list { margin: 0; padding-left: 19px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .cmp-list li + li { margin-top: 4px; }
+    .cmp-list strong { color: var(--ink); }
+    .next-block { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+    .next-block > div { flex: 1 1 300px; min-width: 0; }
+    .next-block h3 { font-size: 19px; margin-bottom: 6px; }
+    .next-block p { margin: 0; color: #33415a; font-size: 14px; }
+    .guide-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+    .guide-links a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    /* 비교표 — 모바일에서도 페이지가 넓어지지 않게 .table-wrap 안에서만 가로 스크롤 */
+    .table-wrap { max-width: 100%; min-width: 0; margin: 16px 0 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .compare-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 13px; line-height: 1.7; color: #33415a; }
+    .compare-table th, .compare-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .compare-table thead th { background: #eef4f0; color: #33604f; font-size: 12px; letter-spacing: .04em; white-space: nowrap; }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+    .compare-table td:first-child { font-weight: 800; color: var(--ink); }
+    .compare-table th:nth-child(1), .compare-table td:nth-child(1) { width: 17%; }
+    .compare-table th:nth-child(2), .compare-table td:nth-child(2) { width: 37%; }
+    .compare-table th:nth-child(3), .compare-table td:nth-child(3) { width: 19%; }
+    .compare-table th:nth-child(4), .compare-table td:nth-child(4) { width: 27%; }
+    .compare-table .svc-link { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 640px) {
+      .scroll-hint { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="../index.html" aria-label="ZeroLab 홈"><span class="brand-mark" aria-hidden="true">Z</span><span>ZeroLab</span></a>
+      <div class="nav-links">
+        <a href="../index.html#work">작업물</a>
+        <a href="../index.html#forms">무료 서식</a>
+        <a href="../index.html#downloads">통합 패키지</a>
+        <a href="../index.html#about">소개</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="../data/free-ai-limits.html">무료 데이터</a>
+      </div>
+      <a class="nav-cta" href="../data/free-ai-limits.html">무료 한도 표 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <section class="sub-hero" aria-labelledby="post-title">
+        <div class="inner wrap">
+          <a class="back-link" href="index.html">← AI · 에이전트 허브</a>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ZERO LAB AI · ARTICLE 05 · GITHUB MODELS RETIRED</div>
+          <h1 id="post-title">GitHub Models <span>2026-07-30 종료</span><br>대신 쓸 무료 AI API 비교·전환 가이드</h1>
+          <p>예전 블로그·유튜브 글에는 아직도 GitHub Models를 "무료 LLM 테스트 API"로 추천하는 경우가 많지만, <strong>2026-07-30부로 서비스가 완전히 종료</strong>됐습니다. 이 글은 2026년 12월 30일 공식 문서 기준으로 공식 대안(Azure AI Foundry · GitHub Copilot)과 바로 옮겨 탈 수 있는 무료 등급·플랜 API 5곳, 상황별 선택법, 주의점 3가지와 체크리스트 5개를 정리했습니다.</p>
+          <p class="data-meta"><strong>확인일: 2026-12-30</strong> · <strong>다음 갱신 예정: 2027-01-06</strong></p>
+          <div class="data-hero-stats" aria-label="이 글 요약">
+            <span class="stat-chip"><b>5</b>무료 API 비교</span>
+            <span class="stat-chip"><b>3</b>주의점</span>
+            <span class="stat-chip"><b>5</b>체크리스트</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="../data/free-ai-limits.html">무료 AI·API 한도 표 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="free-ai-api-13.html">월요일 13개 총정리</a>
+            <a class="button button-ghost" href="week1-plan.html">1주차 7편 목차</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="summary-title" id="summary">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">01 · 한눈에 요약</p>
+            <h2 id="summary-title">한눈에 요약 — GitHub Models는 2026-07-30부로 완전 종료</h2>
+          </div>
+          <div class="post-copy">
+            <p>예전 블로그·유튜브 글에는 아직도 GitHub Models를 "무료 LLM 테스트 API"로 추천하는 경우가 많지만, <strong>2026-07-30부로 서비스가 완전히 종료</strong>됐습니다. 따라서 무료 토큰으로 프로토타입·개인 자동화를 테스트하려던 분은 <strong>다른 무료 AI API</strong>로 옮겨야 합니다.</p>
+          </div>
+          <div class="grid-3" style="margin-top:20px">
+            <article class="card">
+              <span class="num" aria-hidden="true">1</span>
+              <h3>2026-07-30 완전 종료 — 전부 사용 불가</h3>
+              <p><strong>종료 대상</strong>: 플레이그라운드 · 모델 카탈로그 · 추론 API · BYOK <strong>전부 사용 불가</strong>.</p>
+              <div class="tag-row"><span class="tag peach">2026-07-30</span><span class="tag">전부 사용 불가</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">2</span>
+              <h3>공식 문서가 안내하는 대안 — Azure AI Foundry · GitHub Copilot</h3>
+              <p><strong>공식 문서가 안내하는 대안</strong>은 <strong>Azure AI Foundry</strong> 또는 <strong>GitHub Copilot</strong>입니다.</p>
+              <div class="tag-row"><span class="tag lilac">Azure AI Foundry</span><span class="tag mint">GitHub Copilot</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">3</span>
+              <h3>대신 쓸 무료 등급·플랜 API 5곳</h3>
+              <p>Google Gemini API · Groq Cloud API · OpenRouter <code>:free</code> · Cloudflare Workers AI · Cohere API (Trial 키) — 모두 2026-12-30 공식 문서 기준입니다.</p>
+              <div class="tag-row"><span class="tag mint">무료 등급 5곳</span><span class="tag">2026-12-30 기준</span></div>
+            </article>
+          </div>
+          <p class="formula"><strong>함께 기억할 값:</strong> GitHub Models는 <strong>2026-07-30부로 완전 종료</strong>(플레이그라운드·모델 카탈로그·추론 API·BYOK 모두 사용 불가)됐고, 공식 문서가 안내하는 대안은 <strong>Azure AI Foundry</strong> 또는 <strong>GitHub Copilot</strong>입니다. 공식 문서 출처: <code>docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models</code></p>
+          <nav class="toc-line" aria-label="이 글의 섹션 목차">
+            <strong>섹션 바로가기</strong>
+            <a href="#compare">무료 API 5곳 비교표</a>
+            <a href="#choose">상황별 빠른 선택법</a>
+            <a href="#warnings">주의점 3가지</a>
+            <a href="#checklist">복사 체크리스트</a>
+            <a href="#next">다음 화 예고</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="compare-title" id="compare">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">02 · 비교표</p>
+            <h2 id="compare-title">대신 쓸 무료 등급·플랜 API 5곳 비교 (2026-12-30 기준)</h2>
+            <p class="lead">수치와 문구는 2026-12-30에 공식 문서를 직접 확인한 제로랩 정본 데이터 <code>data/free-ai-limits.json</code>과 그대로 맞췄습니다. 공식 문서에서 확인하지 못한 항목은 <code>공식 문서 확인 필요</code>로 남겼습니다.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">서비스</th>
+                  <th scope="col">핵심 무료 제공량</th>
+                  <th scope="col">카드 필요 여부</th>
+                  <th scope="col">꼭 알아둘 제한</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Google Gemini API (Google AI Studio)<a class="svc-link" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">공식 문서 ↗</a></td>
+                  <td>무료 등급(Free) 제공: 무료 입력·출력 토큰과 Google AI Studio 접근. 예) Gemini 3.8 Flash는 무료 등급에서 입력·출력 모두 Free of charge, Gemini 4 Carbon·Neon은 무료 등급 미제공. 한도는 모델·프로젝트별로 AI Studio에서 확인하며, 예로 gemini-transcribe-1은 무료 30 RPM·100K TPM·300 RPD. RPD는 태평양 시간 자정에 초기화.</td>
+                  <td>불필요 — 무료 등급은 결제 계정 없이 활성 프로젝트로 시작(일부 프로젝트는 검증 필요)</td>
+                  <td>무료 등급에서 입력·출력 데이터가 Google 제품 개선에 사용됨. 한도는 API 키가 아니라 프로젝트 단위. 한도 수치는 문서 고정 표기가 아니라 AI Studio 프로젝트 화면에서 확인해야 함(보장 안 됨). Batch API·Google Search 그라운딩은 무료 등급 미제공. Context caching은 무료 등급 표엔 Free of charge로 표기되어 있으나, 상단 플랜 안내엔 유료 기능으로 표기 — 공식 문서 간 충돌로 확인 필요.</td>
+                </tr>
+                <tr>
+                  <td>Groq Cloud API<a class="svc-link" href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">공식 문서 ↗</a></td>
+                  <td>Free 플랜 제공(유료 Developer 플랜과 한도 차등). 공식 Rate Limits 문서 표: openai/gpt-oss-120b·gpt-oss-20b·qwen/qwen3.8-27b 각 10 RPM / 100 RPD / 8K TPM / 200K TPD, Whisper-large-v3·v3-turbo 10 RPM / 100 RPD(오디오 1.8K초/시·7.2K초/일). 문서가 이 표를 Developer 플랜 기본 한도로 함께 표기하므로 Free 플랜 정확한 수치는 콘솔 Limits 페이지에서 최종 확인 필요.</td>
+                  <td>공식 문서 확인 필요</td>
+                  <td>한도는 조직 단위(키를 늘려도 한도는 그대로). 어느 한도든 먼저 닿으면 429 Too Many Requests. 문서가 '높은 수준 요약'이라 명시 — 정확한 수치는 콘솔 Limits 페이지가 기준.</td>
+                </tr>
+                <tr>
+                  <td>OpenRouter (무료 :free 모델)<a class="svc-link" href="https://openrouter.ai/docs/api-reference/limits" target="_blank" rel="noopener noreferrer">공식 문서 ↗</a></td>
+                  <td>:free 모델 한도 — 누적 크레딧 10 미만: 20 RPM / 50 RPD. 누적 10 크레딧 이상 충전: 20 RPM / 1,000 RPD. 모든 후보 모델이 무료(:free)이고 유료 플러그인을 쓰지 않을 때 적용. 문서 예외: 9크레딧부터 상위 한도 적용.</td>
+                  <td>불필요(:free 모델만 사용 시). 누적 10크레딧 이상 충전하면 일일 한도가 1,000회로 상승</td>
+                  <td>계정 잔액이 음수면 무료 모델도 402 오류. 업스트림 제공자 한도로 429가 날 수 있음. 유료 모델로 폴백하거나 유료 플러그인(웹 검색 등)을 쓰면 무료 한도 정책이 적용되지 않음.</td>
+                </tr>
+                <tr>
+                  <td>Cloudflare Workers AI<a class="svc-link" href="https://developers.cloudflare.com/workers-ai/platform/pricing/" target="_blank" rel="noopener noreferrer">공식 문서 ↗</a></td>
+                  <td>무료 할당 하루 10,000 Neurons(Workers Free·Paid 모두). 00:00 UTC에 초기화. 초과분은 Workers Paid에서 $0.011 / 1,000 Neurons 과금.</td>
+                  <td>공식 문서 확인 필요</td>
+                  <td>일부 모델(Kimi K2.6·K2.7-code, GLM 5.2·5.3, DeepSeek V4 계열 등)은 유료 결제수단(Workers Paid 또는 AI Gateway 선불 크레딧) 필요. 하루 한도 초과 시 이어지는 작업이 실패.</td>
+                </tr>
+                <tr>
+                  <td>Cohere API (Trial 키)<a class="svc-link" href="https://docs.cohere.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">공식 문서 ↗</a></td>
+                  <td>Trial 키 무료: 월 1,000 API 호출. Chat 모델(Command A+, A Reasoning, A Translate, A Vision, Command A, R+, R, R7B, North Mini Code) 트라이얼 20 req/min. Embed 2,000 inputs/min, Rerank 10 req/min, Audio Transcriptions 20 req/min·월 1,000회.</td>
+                  <td>공식 문서 확인 필요</td>
+                  <td>월 1,000회 상한은 트라이얼 키 기준(운영 키는 유료). Command A Reasoning·A+·A Translate·A Vision 등 최신 모델은 운영 키도 Cohere 세일즈 문의가 필요.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표가 넓으면 표 상자 안에서 옆으로 밀어서 볼 수 있습니다 →</p>
+          <div class="panel" style="margin-top:16px">
+            <h3>참고 — '완전 무료'로 보기 어려운 3곳</h3>
+            <p><strong>Cerebras</strong>는 결제수단 등록 후 <strong>$5</strong>(30일 만료) 체험이고, <strong>Mistral Free</strong>는 API 호출 시 <strong>HTTP 402</strong>, <strong>Hugging Face Free</strong>는 월간 무료 크레딧이 <strong>0</strong>입니다. "완전 무료"만 찾고 있다면 위 5곳부터 확인하는 편이 안전합니다.</p>
+          </div>
+          <p class="footnote">서비스별 확인일 2026-12-30. 한도·정책은 예고 없이 바뀔 수 있으니 가입·결제 전에 각 공식 문서를 다시 확인하세요.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="choose-title" id="choose">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">03 · 상황별 빠른 선택법</p>
+            <h2 id="choose-title">상황별 빠른 선택법 — 전환 3단계</h2>
+            <p class="lead">기존 GitHub Models 호출을 어디로 옮길지, 상황별로 먼저 고르세요. 각 선택지에는 앞선 1주차 글 3편의 링크를 달았습니다.</p>
+          </div>
+
+          <article class="day-block" id="choose1">
+            <div class="day-head">
+              <span class="day-chip">1단계</span>
+              <span class="date">긴 문서 요약·다국어·AI Studio 테스트</span>
+            </div>
+            <h3 class="svc-name">긴 문서 요약·다국어·AI Studio 테스트 → <code>Google Gemini API</code></h3>
+            <div class="day-grid">
+              <div class="panel">
+                <h4 class="panel-label">이럴 때</h4>
+                <p>긴 문서를 요약하거나 다국어 입력을 다루고, <strong>Google AI Studio</strong>에서 바로 프롬프트를 시험해 보고 싶을 때.</p>
+              </div>
+              <div class="panel">
+                <h4 class="panel-label">무료 제공량</h4>
+                <p>무료 등급(Free) — 예) Gemini 3.8 Flash는 무료 등급에서 입력·출력 모두 Free of charge, gemini-transcribe-1은 무료 30 RPM·100K TPM·300 RPD. 한도는 AI Studio 프로젝트 화면에서 확인합니다.</p>
+              </div>
+              <div class="panel full">
+                <h4 class="panel-label">따라 하기 가이드</h4>
+                <p><a href="gemini-api-free-guide.html" style="text-decoration:underline;font-weight:700">화요일 가이드 — Google Gemini API 무료 시작 가이드: 키 발급·첫 요청·429 확인법 →</a></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="choose2">
+            <div class="day-head">
+              <span class="day-chip">2단계</span>
+              <span class="date">빠른 응답 확인·OpenAI 호환 엔드포인트 교체</span>
+            </div>
+            <h3 class="svc-name">빠른 응답 확인·OpenAI 호환 엔드포인트 교체 → <code>Groq Cloud API</code> 또는 <code>OpenRouter :free</code></h3>
+            <div class="day-grid">
+              <div class="panel">
+                <h4 class="panel-label">이럴 때</h4>
+                <p>빠른 응답을 확인하거나, OpenAI 호환 엔드포인트로 기존 코드의 호출부를 바꿔 끼울 때.</p>
+              </div>
+              <div class="panel">
+                <h4 class="panel-label">무료 제공량</h4>
+                <p><strong>Groq</strong>: Free 플랜(문서 표 gpt-oss-120b·qwen3.8-27b 10 RPM / 100 RPD / 8K TPM / 200K TPD, 정확한 값은 콘솔 Limits 기준). <strong>OpenRouter</strong>: <code>:free</code> 모델 20 RPM / 50 RPD, 누적 10크레딧 이상 충전 시 20 RPM / 1,000 RPD(9크레딧부터 상위 한도).</p>
+              </div>
+              <div class="panel full">
+                <h4 class="panel-label">따라 하기 가이드</h4>
+                <ul class="guide-links">
+                  <li><a href="groq-api-rate-limits-guide.html">수요일 가이드 — Groq Cloud API 무료 한도 실전 →</a></li>
+                  <li><a href="openrouter-free-limits-guide.html">목요일 가이드 — OpenRouter :free 무료 한도 실전 →</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="choose3">
+            <div class="day-head">
+              <span class="day-chip">3단계</span>
+              <span class="date">Cloudflare 생태계 · 소량 Embeddings/Rerank</span>
+            </div>
+            <h3 class="svc-name">Cloudflare 생태계 · 소량 Embeddings/Rerank → <code>Cloudflare Workers AI</code> 또는 <code>Cohere Trial</code></h3>
+            <div class="day-grid">
+              <div class="panel">
+                <h4 class="panel-label">이럴 때</h4>
+                <p>Cloudflare 생태계 안에서 소량의 <strong>Embeddings·Rerank</strong>를 붙이거나, 월 1,000회 안의 소량 호출로 시작할 때.</p>
+              </div>
+              <div class="panel">
+                <h4 class="panel-label">무료 제공량</h4>
+                <p><strong>Cloudflare Workers AI</strong>: 하루 10,000 Neurons(00:00 UTC 초기화). <strong>Cohere Trial</strong>: 월 1,000 API 호출(Embed 2,000 inputs/min, Rerank 10 req/min).</p>
+              </div>
+              <div class="panel full">
+                <h4 class="panel-label">공식 문서</h4>
+                <ul class="guide-links">
+                  <li><a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" target="_blank" rel="noopener noreferrer">Cloudflare Workers AI 공식 문서 ↗</a></li>
+                  <li><a href="https://docs.cohere.com/docs/rate-limits" target="_blank" rel="noopener noreferrer">Cohere 공식 문서 ↗</a></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="warn-title" id="warnings">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">04 · 놓치기 쉬운 주의점</p>
+            <h2 id="warn-title">옮길 때 놓치기 쉬운 주의점 3가지</h2>
+            <p class="lead">옮기기 전에 아래 세 가지를 먼저 확인하세요.</p>
+          </div>
+
+          <article class="day-block" id="warn1">
+            <div class="day-head">
+              <span class="day-chip">주의 ①</span>
+              <span class="date">옛 <code>GITHUB_TOKEN</code> 호출부 교체</span>
+            </div>
+            <h3 class="warn-title">① 옛날 GitHub Models 토큰(<code>GITHUB_TOKEN</code>) 코드를 그대로 두지 않기</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <p>2026-07-30 이후 추론 API 자체가 종료됐으므로, 옛 예제 코드나 GitHub Actions 워크플로에 남아 있는 GitHub Models 호출부는 <strong>전부 엔드포인트·키·모델명을 교체</strong>해야 합니다.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="warn2">
+            <div class="day-head">
+              <span class="day-chip">주의 ②</span>
+              <span class="date">카드 필요 여부 구분</span>
+            </div>
+            <h3 class="warn-title">② "카드 불필요" 여부는 서비스마다 다름</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <p>정본 JSON 기준으로 <strong>불필요</strong>가 명확한 곳은 <code>Gemini API</code>(일부 프로젝트 검증 필요)와 <code>OpenRouter(:free)</code>뿐입니다. <code>Groq</code>, <code>Cloudflare Workers AI</code>, <code>Cohere Trial</code>의 카드 필요 여부는 <code>공식 문서 확인 필요</code>로 남아 있으니 가입 전에 꼭 직접 확인하세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="warn3">
+            <div class="day-head">
+              <span class="day-chip">주의 ③</span>
+              <span class="date">무료 등급의 숨은 조건 · fallback</span>
+            </div>
+            <h3 class="warn-title">③ 무료 등급에는 각각 "숨은 조건"이 있음</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <ul class="cmp-list">
+                  <li>Gemini 무료 등급: <strong>입력·출력 데이터가 제품 개선에 사용됨</strong> (민감 데이터 제외)</li>
+                  <li>Groq: <strong>조직 단위</strong> 한도, 콘솔 Limits 페이지가 최종 기준</li>
+                  <li>OpenRouter: <strong>모든 후보 <code>:free</code></strong> + 유료 플러그인 끄기</li>
+                </ul>
+                <p style="margin-top:10px">자동화에서 에러(<code>429</code>/<code>402</code>) 대응 fallback 을 걸 때도 <strong>무료 범위 안에서만 fallback</strong> 하도록 설정하세요. 유료 모델로 fallback 하면 무료 범위를 벗어납니다.</p>
+              </div>
+            </div>
+          </article>
+          <p class="formula"><strong>정리:</strong> GitHub Models는 2026-07-30부로 완전 종료됐고 공식 대안은 Azure AI Foundry·GitHub Copilot입니다. 무료 등급 API 5곳 중 카드 불필요가 명확한 곳은 Gemini API(일부 프로젝트 검증 필요)와 OpenRouter(:free)뿐, 나머지는 공식 문서 확인 필요입니다. 무료 등급의 데이터 사용·한도 단위·조건을 확인하고, fallback 도 무료 범위 안에서만 거세요. (2026-12-30 기준)</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="check-title" id="checklist">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">05 · 복사 체크리스트</p>
+            <h2 id="check-title">복사해 쓸 체크리스트 5개</h2>
+            <p class="lead">옮기기 전에 아래 다섯 줄만 확인하면 대부분의 실수를 피할 수 있습니다.</p>
+          </div>
+          <div class="check-card">
+            <ul class="check-list">
+              <li>기존 프로젝트·GitHub Actions에서 GitHub Models 호출부를 모두 찾아냈다</li>
+              <li>공식 대안(Azure AI Foundry · GitHub Copilot)과 무료 등급 API 5곳 중 목적에 맞는 곳을 골랐다</li>
+              <li>새 API 키는 환경변수로 분리하고 코드·공개 저장소에 넣지 않았다</li>
+              <li>카드 필요 여부(<code>공식 문서 확인 필요</code> 항목 포함)와 데이터 사용 정책을 직접 확인했다</li>
+              <li>에러(<code>429</code>/<code>402</code>) 대응 시 무료 범위 안에서만 fallback 하도록 설정했다</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="next-title" id="next">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">06 · 다음 화 예고</p>
+            <h2 id="next-title">다음 화 예고 (1주차 토~일)</h2>
+            <p class="lead">월요일 13개 총정리, 화요일 Gemini, 수요일 Groq, 목요일 OpenRouter, 금요일 GitHub Models 종료에 이어 토·일요일에는 무료 정적 호스팅 3곳과 무료 백엔드 Supabase를 다룹니다.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card next-block">
+              <div>
+                <h3>토(01-09) · 무료 정적 호스팅 3곳</h3>
+                <p>GitHub Pages vs Cloudflare Pages vs Vercel Hobby 선택법</p>
+              </div>
+              <span class="tag mint">01-09</span>
+            </article>
+            <article class="card next-block">
+              <div>
+                <h3>일(01-10) · Supabase Free 일시정지</h3>
+                <p>Supabase Free 1주 비활성 일시정지 대응법</p>
+              </div>
+              <span class="tag lilac">01-10</span>
+            </article>
+          </div>
+          <div class="next-actions">
+            <a class="button button-primary" href="../data/free-ai-limits.html">무료 AI·API 한도 표 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-line" href="free-ai-api-13.html">월요일 13개 총정리 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="gemini-api-free-guide.html">화요일 Gemini 글 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="groq-api-rate-limits-guide.html">수요일 Groq 글 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="openrouter-free-limits-guide.html">목요일 OpenRouter 글 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="week1-plan.html">1주차 7편 목차 보기 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="source-line">출처 · 2026-12-30 GitHub 공식 문서 확인(<a href="https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models</a>) · 전체 인터랙티브 표: <a href="../data/free-ai-limits.html" style="text-decoration:underline;text-underline-offset:3px">제로랩 무료 AI·API 한도 표</a> · 원본 데이터: <code>data/free-ai-limits.json</code></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <span class="footer-brand">ZeroLab · 0원 실전 도구 &amp; AI·서식 허브</span>
+      <span class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="week1-plan.html">1주차 7편 목차</a>
+        <a href="../data/free-ai-limits.html">무료 AI·API 한도 표</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
