@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>무료라 적혔지만 실제로 막히는 2곳 — Mistral Free(HTTP 402) · Hugging Face(크레딧 0) (2026-12-31 기준) | ZeroLab</title>
+  <meta name="description" content="AI 도구 목록에 ‘Free tier 있음’이라고 적혀 있어도 API 키로 호출하면 막히는 곳이 있습니다. 2026-12-30 공식 문서 기준 Mistral AI(HTTP 402·코드 2314)와 Hugging Face Inference Providers(무료 크레딧 0), 무료 대안 4곳과 체크리스트 4개를 정리했습니다.">
+  <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/free-tier-gotchas-mistral-hf.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZeroLab">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="무료라 적혔지만 실제로 막히는 2곳 — Mistral Free(HTTP 402) · Hugging Face(크레딧 0) (2026-12-31 기준) | ZeroLab">
+  <meta property="og:description" content="2026-12-30 공식 문서 기준 — 웹 체험은 무료인데 API는 HTTP 402(코드 2314)로 막히는 Mistral AI, 무료 계정 크레딧이 0인 Hugging Face Inference Providers. 오해 2가지와 무료 대안 4곳.">
+  <meta property="og:url" content="https://jongdary2.github.io/zerolab/ai/free-tier-gotchas-mistral-hf.html">
+  <meta property="og:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroLab — 무료라 적혔지만 실제로 막히는 2곳: Mistral Free·Hugging Face (2026-12-31 기준)">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="무료라 적혔지만 실제로 막히는 2곳 — Mistral Free(HTTP 402) · Hugging Face(크레딧 0) (2026-12-31 기준) | ZeroLab">
+  <meta name="twitter:description" content="2026-12-30 공식 문서 기준 — Mistral AI는 무료 모드 API 키로 요청 시 HTTP 402(코드 2314), Hugging Face Inference Providers는 무료 크레딧 0. 오해 2가지와 무료 대안 4곳.">
+  <meta name="twitter:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "무료라 적혔지만 실제로 막히는 2곳 — Mistral Free(HTTP 402) · Hugging Face(크레딧 0)",
+    "description": "AI 도구 목록에 ‘Free tier 있음’이라고 적혀 있어도 API 키로 호출하면 막히는 곳이 있습니다. 2026-12-30 공식 문서 기준 Mistral AI(HTTP 402·코드 2314)와 Hugging Face Inference Providers(무료 크레딧 0), 무료 대안 4곳과 체크리스트 4개를 정리했습니다.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "inLanguage": "ko-KR",
+    "url": "https://jongdary2.github.io/zerolab/ai/free-tier-gotchas-mistral-hf.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jongdary2.github.io/zerolab/ai/free-tier-gotchas-mistral-hf.html"
+    },
+    "image": "https://jongdary2.github.io/zerolab/assets/og-zerolab.png",
+    "author": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ZeroLab 홈",
+        "item": "https://jongdary2.github.io/zerolab/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI · 에이전트 실전",
+        "item": "https://jongdary2.github.io/zerolab/ai/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "무료라 적혔지만 실제로 막히는 2곳 (Mistral·Hugging Face)",
+        "item": "https://jongdary2.github.io/zerolab/ai/free-tier-gotchas-mistral-hf.html"
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/phase1.css">
+  <style>
+    /* 이 글 전용 최소 스타일 — 공용 phase1.css 위에 덧붙입니다. */
+    .post-copy p { margin: 0 0 12px; color: #33415a; font-size: 15px; line-height: 1.8; }
+    .post-copy p:last-child { margin-bottom: 0; }
+    .post-copy strong { color: var(--ink); }
+    .formula { margin: 18px 0 0; padding: 14px 16px; border-left: 4px solid #47ad88; border-radius: 0 12px 12px 0; background: #eef4f0; color: #33415a; font-size: 14px; }
+    .formula strong { color: var(--ink); }
+    .formula a, .post-copy a, .source-line a, .footnote a, .panel a, .card p a, .check-card a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .post-copy code, .formula code, .check-card code, .source-line code, .card code, .panel p code, .footnote code, .compare-table code, .card-link code { padding: 1px 6px; border-radius: 6px; background: #eef4f0; color: #1f5240; font-size: .92em; overflow-wrap: anywhere; }
+    .check-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+    .check-card .check-list { margin: 0; color: #33415a; font-size: 14.5px; line-height: 1.75; }
+    .check-card .check-list li + li { margin-top: 8px; }
+    .next-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .next-actions .button-line { border-color: #d8dfdb; background: #fff; color: var(--ink); }
+    .source-line { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .toc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13.5px; line-height: 1.6; }
+    .toc-line strong { color: var(--ink); }
+    .toc-line a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .card .card-link { margin-top: 12px; font-size: 13.5px; line-height: 1.7; color: #33415a; }
+    .card .card-link a { color: #1f6b52; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .card .card-hint { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+    .panel h4.panel-label { margin: 0 0 8px; font-size: 13px; letter-spacing: .03em; color: #2f8a6b; }
+    .panel p strong { color: var(--ink); }
+    .panel ol { margin: 0; padding-left: 20px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .panel ol li + li { margin-top: 6px; }
+    .day-grid > .panel { min-width: 0; }
+    .warn-title { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.03em; }
+    .scroll-hint { display: none; margin: 8px 0 0; color: #2f8a6b; font-size: 12.5px; font-weight: 700; }
+    .footnote { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+    /* 막히는 곳 비교표 — 모바일에서도 페이지가 넓어지지 않게 .table-wrap 안에서만 가로 스크롤 */
+    .table-wrap { max-width: 100%; min-width: 0; margin: 16px 0 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .compare-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13.5px; line-height: 1.7; color: #33415a; }
+    .compare-table th, .compare-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .compare-table thead th { background: #eef4f0; color: #33604f; font-size: 12px; letter-spacing: .04em; }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+    .compare-table td:first-child { font-weight: 800; color: var(--ink); width: 17%; }
+    /* 코드 블록 — 모바일에서도 페이지가 넓어지지 않게 상자 안에서 가로 스크롤 */
+    .code-box { max-width: 100%; min-width: 0; margin: 14px 0 0; border-radius: 14px; background: #101b2d; overflow: hidden; }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid #22324d; color: #9fb3c8; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .code-head .copy-btn { position: static; flex: 0 0 auto; }
+    .code-box pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; color: #e8eef5; font-size: 12.5px; line-height: 1.75; white-space: pre; tab-size: 2; }
+    .code-box pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    @media (max-width: 640px) {
+      .scroll-hint { display: block; }
+      .code-box pre { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="../index.html" aria-label="ZeroLab 홈"><span class="brand-mark" aria-hidden="true">Z</span><span>ZeroLab</span></a>
+      <div class="nav-links">
+        <a href="../index.html#work">작업물</a>
+        <a href="../index.html#forms">무료 서식</a>
+        <a href="../index.html#downloads">통합 패키지</a>
+        <a href="../index.html#about">소개</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="../data/free-ai-limits.html">무료 데이터</a>
+      </div>
+      <a class="nav-cta" href="../data/free-ai-limits.html">무료 한도 표 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <section class="sub-hero" aria-labelledby="post-title">
+        <div class="inner wrap">
+          <a class="back-link" href="index.html">← AI · 에이전트 허브</a>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ZERO LAB AI · ARTICLE 13 · FREE TIER GOTCHAS</div>
+          <h1 id="post-title">무료라 적혔지만 실제로 막히는 2곳 — <span>Mistral Free(HTTP 402)</span> · Hugging Face(크레딧 0)</h1>
+          <p>AI 도구 목록에 <strong>“Free tier 있음”</strong>이라고 적혀 있어도, 막상 <strong>API 키로 호출해 보면 첫 요청부터 막히는 곳</strong>이 있습니다. 2026-12-30 공식 문서 기준으로 대표적인 2곳과, 왜 이런 오해가 생기는지, 지금 무료 등급·플랜으로 시작할 대안을 정리했습니다.</p>
+          <p class="data-meta"><strong>확인일: 2026-12-30</strong> · <strong>공식 문서 기준</strong> · <strong>다음 갱신 예정: 2027-01-06</strong></p>
+          <div class="data-hero-stats" aria-label="이 글 요약">
+            <span class="stat-chip"><b>2곳</b>API에서 막히는 곳</span>
+            <span class="stat-chip"><b>402</b>Mistral HTTP 코드</span>
+            <span class="stat-chip"><b>0</b>Hugging Face 무료 크레딧</span>
+            <span class="stat-chip"><b>4곳</b>무료 대안</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#summary">막히는 2곳 표로 보기 <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="../data/free-ai-limits.html">무료 AI·API 한도 표 <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="week1-plan.html">1주차 7편 목차</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="summary-title" id="summary">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">01 · 한눈에 요약</p>
+            <h2 id="summary-title">한눈에 요약 — “Free tier 있음”과 “API 호출 가능”은 다릅니다</h2>
+            <p class="lead">목록에서 보는 인상과 실제 API 호출 결과가 다른 2곳을 나란히 놓았습니다.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">서비스</th>
+                  <th scope="col">화면·목록에서 보는 인상</th>
+                  <th scope="col">실제 API 호출 결과 (2026-12-30 공식 문서)</th>
+                  <th scope="col">카드/결제 필요 여부</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Mistral AI (La Plateforme)</td>
+                  <td>Free 모드 제공 (Vibe·Studio 월간 체험량 있음)</td>
+                  <td>무료 모드 API 키로 요청 시 <strong>HTTP 402(코드 2314)</strong>로 실패 — API 사용량 없음</td>
+                  <td><strong>사실상 필요</strong> (선불 크레딧 또는 Pro·Max·Team)</td>
+                </tr>
+                <tr>
+                  <td>Hugging Face Inference Providers</td>
+                  <td>Free 계정 가입 가능</td>
+                  <td>Free 사용자 <strong>월간 무료 크레딧 없음(None)</strong></td>
+                  <td><strong>사실상 필요</strong> (크레딧 구매 또는 PRO 월 <code>$2.00</code> 크레딧)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표가 넓으면 표 상자 안에서 옆으로 밀어서 볼 수 있습니다 →</p>
+          <p class="footnote">출처 · Mistral AI 요금 등급 문서 <a href="https://docs.mistral.ai/deployment/laplateforme/tier/" rel="noopener noreferrer" target="_blank">docs.mistral.ai/deployment/laplateforme/tier ↗</a> · Hugging Face Inference Providers 가격 문서 <a href="https://huggingface.co/docs/inference-providers/pricing" rel="noopener noreferrer" target="_blank">huggingface.co/docs/inference-providers/pricing ↗</a> · 정본 데이터는 <a href="../data/free-ai-limits.html">무료 AI·API 한도 표</a>의 <code>data/free-ai-limits.json</code>(<code>checked_at: 2026-12-30</code>)입니다.</p>
+          <p class="formula"><strong>한 줄 요약:</strong> Mistral AI는 <strong>웹 체험은 무료</strong>지만 무료 모드 API 키로 부르면 <strong>HTTP 402(코드 2314)</strong>, Hugging Face Inference Providers는 <strong>계정은 무료</strong>지만 Inference Providers에 쓸 <strong>월간 무료 크레딧이 0</strong>입니다. API를 0원부터 테스트하려면 아래 대안 4곳을 먼저 봅니다.</p>
+          <nav class="toc-line" aria-label="이 글의 섹션 목차">
+            <strong>섹션 바로가기</strong>
+            <a href="#why">왜 이런 오해가 생기나</a>
+            <a href="#alternatives">무료 대안 4곳</a>
+            <a href="#checklist">체크리스트</a>
+            <a href="#related">바로 쓰기</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="why-title" id="why">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">02 · 오해가 생기는 이유</p>
+            <h2 id="why-title">왜 이런 오해가 생기나?</h2>
+            <p class="lead">“무료”라는 같은 단어가 서로 다른 것을 가리키기 때문입니다.</p>
+          </div>
+
+          <article class="day-block" id="why1">
+            <div class="day-head">
+              <span class="day-chip">오해 ①</span>
+              <span class="date">웹 체험 무료 ≠ API 무료</span>
+            </div>
+            <h3 class="warn-title">① “웹 체험(Playground/Studio) 무료” ≠ “API 무료”</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">Mistral AI</h4>
+                <p>Vibe·Studio 체험량은 있어도, 코드에서 부르는 <strong>API 요청(<code>chat completion</code> 등)은 선불 크레딧이나 유료 플랜 전까지 <code>HTTP 402(코드 2314)</code></strong>로 막힙니다. “무료 모드”라는 이름만 보고 API도 무료라고 넘기기 쉽습니다.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="why2">
+            <div class="day-head">
+              <span class="day-chip">오해 ②</span>
+              <span class="date">계정 무료 ≠ 추론 크레딧 무료</span>
+            </div>
+            <h3 class="warn-title">② “계정 무료” ≠ “추론 크레딧 무료”</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">Hugging Face Inference Providers</h4>
+                <p>무료 계정은 Inference Providers에 쓸 <strong>월간 무료 크레딧이 <code>0</code></strong>입니다. PRO는 월 <code>$2.00</code> 크레딧, Team·Enterprise는 좌석당 월 <code>$2.00</code>이며, 크레딧 소진 후에는 사용량 기반 과금(제공자 요금에 마크업 없음)입니다.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="alt-title" id="alternatives">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">03 · 무료로 시작할 대안</p>
+            <h2 id="alt-title">지금 무료 등급·플랜으로 시작할 대안 4곳</h2>
+            <p class="lead">API 호출을 0원부터 테스트하려는 목적이라면, 먼저 아래 서비스의 공식 문서를 확인하는 편이 시간을 아낍니다.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>Google Gemini API — 무료 등급(일부 모델)</h3>
+              <p>무료 등급(일부 모델)이 있고, 단 <strong>입력·출력 데이터가 제품 개선에 사용</strong>됩니다. 키 발급·첫 요청·429 확인법은 1주차 화요일 가이드에 있습니다.</p>
+              <p class="card-link"><a href="gemini-api-free-guide.html">gemini-api-free-guide.html — 1주차 화요일 가이드 →</a></p>
+            </article>
+            <article class="card">
+              <h3>Groq Cloud API — Free 플랜</h3>
+              <p>Free 플랜을 제공하며 한도는 <strong>조직 단위</strong>, 콘솔 Limits 기준입니다. <code>x-ratelimit-*</code> 헤더로 429 원인을 구분하는 법은 1주차 수요일 가이드에 있습니다.</p>
+              <p class="card-link"><a href="groq-api-rate-limits-guide.html">groq-api-rate-limits-guide.html — 1주차 수요일 가이드 →</a></p>
+            </article>
+            <article class="card">
+              <h3>OpenRouter <code>:free</code> — 20 RPM/50 RPD</h3>
+              <p><code>:free</code> 모델은 <strong>20 RPM/50 RPD</strong>, 10크레딧 이상이면 1,000 RPD(예외 9크레딧)입니다. 조건과 <code>/api/v1/key</code> 확인법은 1주차 목요일 가이드에 있습니다.</p>
+              <p class="card-link"><a href="openrouter-free-limits-guide.html">openrouter-free-limits-guide.html — 1주차 목요일 가이드 →</a></p>
+            </article>
+            <article class="card">
+              <h3>Cloudflare Workers AI — 일 10,000 Neurons</h3>
+              <p>일 <strong>10,000 Neurons</strong> 무료 한도가 있고, <strong>일부 모델은 유료 결제수단 필요</strong>입니다. 전체 한도는 무료 AI·API 한도 표에서 확인합니다.</p>
+              <p class="card-link"><a href="../data/free-ai-limits.html">../data/free-ai-limits.html — 무료 AI·API 한도 표 →</a></p>
+            </article>
+          </div>
+          <p class="footnote">아래 대안의 무료 한도·카드 필요 여부는 2026-12-30 기준 공식 문서 확인 값입니다. 가입 전 각 공식 가격 페이지에서 다시 확인하세요.</p>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="check-title" id="checklist">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">04 · 복사해 쓸 체크리스트</p>
+            <h2 id="check-title">복사해 쓸 체크리스트 4개</h2>
+            <p class="lead">“무료”라고 적힌 서비스에 가입하기 전에 아래 네 줄만 확인하세요.</p>
+          </div>
+          <div class="check-card">
+            <ul class="check-list">
+              <li>“Free 플랜 있음” 문구만 보고 가입하지 말고 <strong>API 호출 한도</strong>가 따로 있는지 확인했다</li>
+              <li><strong>웹 체험(Playground/Studio) 무료량</strong>과 <strong>API 키 무료량</strong>을 구분했다</li>
+              <li><strong>HTTP 402</strong> 오류를 만나면 코드 버그로 의심하기 전에 <strong>결제·크레딧 조건</strong>부터 확인했다</li>
+              <li><strong>카드 필요 여부</strong>와 <strong>한국어 공식 문서 지원 여부</strong>는 가입 전 공식 가격 페이지에서 다시 확인했다</li>
+            </ul>
+          </div>
+          <div class="code-box">
+            <div class="code-head"><span>text · 무료 등급 가입 전 체크리스트 (복사용)</span><button class="copy-btn" type="button" data-copy="free-tier-checklist">복사</button></div>
+            <pre><code id="free-tier-checklist">- [ ] "Free 플랜 있음" 문구만 보고 가입하지 말고 API 호출 한도가 따로 있는지 확인했다
+- [ ] 웹 체험(Playground/Studio) 무료량과 API 키 무료량을 구분했다
+- [ ] HTTP 402 오류를 만나면 코드 버그로 의심하기 전에 결제·크레딧 조건부터 확인했다
+- [ ] 카드 필요 여부와 한국어 공식 문서 지원 여부는 가입 전 공식 가격 페이지에서 다시 확인했다</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="related-title" id="related">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">05 · 바로 쓰기</p>
+            <h2 id="related-title">바로 쓰기 — 함께 보면 좋은 제로랩 자료</h2>
+            <p class="lead">정본 한도 표와 1주차 무료 API 가이드를 함께 봅니다.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>무료 데이터 1호 — 무료 AI·API 한도 표</h3>
+              <p>Mistral AI·Hugging Face를 포함한 13개 서비스의 무료 한도·카드 필요 여부·주의점·출처를 검색·필터로 봅니다.</p>
+              <p class="card-link"><a href="../data/free-ai-limits.html">../data/free-ai-limits.html — 한도 표 보기 →</a></p>
+            </article>
+            <article class="card">
+              <h3>1주차 7편 목차 — 무료 API 7곳 가이드</h3>
+              <p>Gemini·Groq·OpenRouter·GitHub Models 대안·무료 호스팅·Supabase까지 1주차 7편의 검증 체크리스트와 편성표를 봅니다.</p>
+              <p class="card-link"><a href="week1-plan.html">week1-plan.html — 1주차 7편 목차 →</a></p>
+            </article>
+            <article class="card">
+              <h3>무료 데이터 2호 — 실무 복붙 프롬프트 20선</h3>
+              <p>업무·검수·구직·콘텐츠 4개 분야의 프롬프트 20개를 검색·필터·원클릭 복사로 씁니다.</p>
+              <p class="card-link"><a href="../data/prompts.html">../data/prompts.html — 뷰어 열기 →</a> · <a href="prompt-library-20.html">prompt-library-20.html — 가이드 읽기 →</a></p>
+            </article>
+            <article class="card">
+              <h3>AI · 에이전트 허브</h3>
+              <p>AI · 에이전트 실전 노트 전체와 무료 데이터 1·2호를 한곳에서 봅니다.</p>
+              <p class="card-link"><a href="index.html">index.html — AI · 에이전트 허브 →</a></p>
+            </article>
+          </div>
+          <div class="next-actions">
+            <a class="button button-primary" style="color:#101b2d" href="../data/free-ai-limits.html">무료 AI·API 한도 표 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-line" href="week1-plan.html">1주차 7편 목차 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="index.html">AI · 에이전트 허브 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="source-line">출처 · Mistral AI <a href="https://docs.mistral.ai/deployment/laplateforme/tier/" rel="noopener noreferrer" target="_blank">docs.mistral.ai/deployment/laplateforme/tier ↗</a> · Hugging Face <a href="https://huggingface.co/docs/inference-providers/pricing" rel="noopener noreferrer" target="_blank">huggingface.co/docs/inference-providers/pricing ↗</a> · 정본 데이터: <code>data/free-ai-limits.json</code>(<code>checked_at: 2026-12-30</code>) · 확인일 2026-12-30 · 다음 갱신 예정 2027-01-06</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <span class="footer-brand">ZeroLab · 0원 실전 도구 &amp; AI·서식 허브</span>
+      <span class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="week1-plan.html">1주차 7편 목차</a>
+        <a href="../data/free-ai-limits.html">무료 AI·API 한도 표</a>
+        <a href="../data/prompts.html">프롬프트 20선 뷰어</a>
+      </span>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-copy"));
+        if (!el) return;
+        var text = el.textContent;
+        function done() {
+          btn.textContent = "복사됨 ✓";
+          setTimeout(function () { btn.textContent = "복사"; }, 1600);
+        }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          } catch (e) {
+            btn.textContent = "복사 불가";
+            setTimeout(function () { btn.textContent = "복사"; }, 1600);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

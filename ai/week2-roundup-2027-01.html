@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>제로랩 2주차 총정리 — 무료 데이터 1·2호 연동과 3주차 예고 (2026-12-31 기준) | ZeroLab</title>
+  <meta name="description" content="제로랩 2주차(2027-01-11~17) 완주 허브 페이지. 무료 데이터 1호(AI·API 13종 한도 표)와 2호(실무 복붙 프롬프트 20선)를 연동해 월~일 7편을 한 표로 정리하고, 정기 점검 루틴·3주차 예고·주간 점검 체크리스트 4개를 담았습니다.">
+  <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/week2-roundup-2027-01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZeroLab">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="제로랩 2주차 총정리 — 무료 데이터 1·2호 연동과 3주차 예고 (2026-12-31 기준) | ZeroLab">
+  <meta property="og:description" content="2027-01-11~17 2주차 월~일 7편 한눈에 보기 — 무료 데이터 1호·2호 연동, 정기 점검 루틴, 3주차 예고, 주간 점검 체크리스트 4개.">
+  <meta property="og:url" content="https://jongdary2.github.io/zerolab/ai/week2-roundup-2027-01.html">
+  <meta property="og:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroLab — 제로랩 2주차 총정리: 무료 데이터 1·2호 연동과 3주차 예고 (2026-12-31 기준)">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="제로랩 2주차 총정리 — 무료 데이터 1·2호 연동과 3주차 예고 (2026-12-31 기준) | ZeroLab">
+  <meta name="twitter:description" content="2027-01-11~17 2주차 월~일 7편 한눈에 보기 — 무료 데이터 1호·2호 연동, 정기 점검 루틴, 3주차 예고, 주간 점검 체크리스트 4개.">
+  <meta name="twitter:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "제로랩 2주차 총정리 — 무료 데이터 1·2호 연동과 3주차 예고",
+    "description": "제로랩 2주차(2027-01-11~17) 완주 허브 페이지. 무료 데이터 1호(AI·API 13종 한도 표)와 2호(실무 복붙 프롬프트 20선)를 연동해 월~일 7편을 한 표로 정리하고, 정기 점검 루틴·3주차 예고·주간 점검 체크리스트 4개를 담았습니다.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "inLanguage": "ko-KR",
+    "url": "https://jongdary2.github.io/zerolab/ai/week2-roundup-2027-01.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jongdary2.github.io/zerolab/ai/week2-roundup-2027-01.html"
+    },
+    "image": "https://jongdary2.github.io/zerolab/assets/og-zerolab.png",
+    "author": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ZeroLab 홈",
+        "item": "https://jongdary2.github.io/zerolab/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI · 에이전트 실전",
+        "item": "https://jongdary2.github.io/zerolab/ai/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "제로랩 2주차 총정리 (2027-01)",
+        "item": "https://jongdary2.github.io/zerolab/ai/week2-roundup-2027-01.html"
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/phase1.css">
+  <style>
+    /* 이 글 전용 최소 스타일 — 공용 phase1.css 위에 덧붙입니다. */
+    .post-copy p { margin: 0 0 12px; color: #33415a; font-size: 15px; line-height: 1.8; }
+    .post-copy p:last-child { margin-bottom: 0; }
+    .post-copy strong { color: var(--ink); }
+    .formula { margin: 18px 0 0; padding: 14px 16px; border-left: 4px solid #47ad88; border-radius: 0 12px 12px 0; background: #eef4f0; color: #33415a; font-size: 14px; }
+    .formula strong { color: var(--ink); }
+    .formula a, .post-copy a, .source-line a, .footnote a, .panel a, .card p a, .check-card a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .post-copy code, .formula code, .check-card code, .source-line code, .card code, .panel p code, .footnote code, .compare-table code, .card-link code { padding: 1px 6px; border-radius: 6px; background: #eef4f0; color: #1f5240; font-size: .92em; overflow-wrap: anywhere; }
+    .check-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+    .check-card .check-list { margin: 0; color: #33415a; font-size: 14.5px; line-height: 1.75; }
+    .check-card .check-list li + li { margin-top: 8px; }
+    .next-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .next-actions .button-line { border-color: #d8dfdb; background: #fff; color: var(--ink); }
+    .source-line { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .toc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13.5px; line-height: 1.6; }
+    .toc-line strong { color: var(--ink); }
+    .toc-line a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .card .card-link { margin-top: 12px; font-size: 13.5px; line-height: 1.7; color: #33415a; }
+    .card .card-link a { color: #1f6b52; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .card .card-hint { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+    .panel h4.panel-label { margin: 0 0 8px; font-size: 13px; letter-spacing: .03em; color: #2f8a6b; }
+    .panel p strong { color: var(--ink); }
+    .panel ol { margin: 0; padding-left: 20px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .panel ol li + li { margin-top: 6px; }
+    .day-grid > .panel { min-width: 0; }
+    .warn-title { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.03em; }
+    .scroll-hint { display: none; margin: 8px 0 0; color: #2f8a6b; font-size: 12.5px; font-weight: 700; }
+    .footnote { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+    /* 2주차 7편 표 — 모바일에서도 페이지가 넓어지지 않게 .table-wrap 안에서만 가로 스크롤 */
+    .table-wrap { max-width: 100%; min-width: 0; margin: 16px 0 0; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .compare-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13.5px; line-height: 1.7; color: #33415a; }
+    .compare-table th, .compare-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .compare-table thead th { background: #eef4f0; color: #33604f; font-size: 12px; letter-spacing: .04em; white-space: nowrap; }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+    .compare-table td:first-child { font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .compare-table td:first-child small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 600; }
+    .compare-table a { color: #1f6b52; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .now-row { background: #f4faf6; }
+    /* 코드 블록 — 모바일에서도 페이지가 넓어지지 않게 상자 안에서 가로 스크롤 */
+    .code-box { max-width: 100%; min-width: 0; margin: 14px 0 0; border-radius: 14px; background: #101b2d; overflow: hidden; }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid #22324d; color: #9fb3c8; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .code-head .copy-btn { position: static; flex: 0 0 auto; }
+    .code-box pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; color: #e8eef5; font-size: 12.5px; line-height: 1.75; white-space: pre; tab-size: 2; }
+    .code-box pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    @media (max-width: 640px) {
+      .scroll-hint { display: block; }
+      .code-box pre { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="../index.html" aria-label="ZeroLab 홈"><span class="brand-mark" aria-hidden="true">Z</span><span>ZeroLab</span></a>
+      <div class="nav-links">
+        <a href="../index.html#work">작업물</a>
+        <a href="../index.html#forms">무료 서식</a>
+        <a href="../index.html#downloads">통합 패키지</a>
+        <a href="../index.html#about">소개</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="../data/free-ai-limits.html">무료 데이터</a>
+      </div>
+      <a class="nav-cta" href="../data/prompts.html">프롬프트 20선 뷰어 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <section class="sub-hero" aria-labelledby="post-title">
+        <div class="inner wrap">
+          <a class="back-link" href="index.html">← AI · 에이전트 허브</a>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ZERO LAB AI · ARTICLE 14 · WEEK 2 ROUNDUP</div>
+          <h1 id="post-title">제로랩 2주차 총정리 — <span>무료 데이터 1·2호 연동</span>과 3주차 예고</h1>
+          <p>1주차가 <strong>“지금 쓸 수 있는 무료 AI·API·호스팅 기준 세우기”</strong>였다면, 2주차는 <strong>“바로 복사해 쓰는 자산 + 실제 시행착오 기록”</strong>을 더한 한 주였습니다. 2주차 월~일 7편과 무료 데이터 1·2호를 한 표로 연결하고, 정기 점검 루틴과 3주차 예고를 정리했습니다.</p>
+          <p class="data-meta"><strong>확인일: 2026-12-31</strong> · <strong>ZeroLab 2주차 완주 허브 페이지</strong></p>
+          <div class="data-hero-stats" aria-label="이 글 요약">
+            <span class="stat-chip"><b>7편</b>2주차 월~일</span>
+            <span class="stat-chip"><b>2호</b>무료 데이터 1·2호</span>
+            <span class="stat-chip"><b>3가지</b>3주차 후보</span>
+            <span class="stat-chip"><b>4개</b>주간 점검 체크리스트</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#summary">2주차 7편 표로 보기 <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="../data/free-ai-limits.html">무료 AI·API 한도 표 <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="../data/prompts.html">프롬프트 20선 뷰어 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="summary-title" id="summary">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">01 · 2주차에 쌓인 자산</p>
+            <h2 id="summary-title">2주차에 쌓인 자산 한눈에 보기</h2>
+            <p class="lead">요일 · 페이지 · 핵심 가치 순서로 봅니다. 페이지 이름을 누르면 해당 글로 이동합니다.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">요일</th>
+                  <th scope="col">페이지</th>
+                  <th scope="col">핵심 가치</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>월<small>01-11</small></td>
+                  <td><a href="../data/prompts.html">무료 데이터 2호: 실무 복붙 프롬프트 20선</a></td>
+                  <td>4분야 × 5선, 검색·필터·원클릭 복사</td>
+                </tr>
+                <tr>
+                  <td>화<small>01-12</small></td>
+                  <td><a href="ai-cross-review-template.html">AI 교차검수 지시문 템플릿</a></td>
+                  <td>PR #1~#8 기록 기반 오류 5가지 &amp; 복붙 템플릿</td>
+                </tr>
+                <tr>
+                  <td>수<small>01-13</small></td>
+                  <td><a href="cerebras-trial-token-tips.html">Cerebras Free Trial <code>$5</code>(30일) &amp; 429 피하기</a></td>
+                  <td><code>max_completion_tokens</code> 팁 · 모델 종료 예정일 재확인 안내</td>
+                </tr>
+                <tr>
+                  <td>목<small>01-14</small></td>
+                  <td><a href="linkbox-zero-cost-stack.html">0원 링크 보관함(LinkBox v1.1) 제작기</a></td>
+                  <td>GitHub Pages + Supabase 실배포와 시행착오 2가지</td>
+                </tr>
+                <tr>
+                  <td>금<small>01-15</small></td>
+                  <td><a href="sheets-erp-starter-guide.html">구글 시트 + Apps Script 0원 ERP 시작법</a></td>
+                  <td>5개 시트 분리 · 모바일 폼 · 안전장치 3가지</td>
+                </tr>
+                <tr>
+                  <td>토<small>01-16</small></td>
+                  <td><a href="free-tier-gotchas-mistral-hf.html">Mistral Free(402) · Hugging Face(크레딧 0)</a></td>
+                  <td>웹 체험 무료 vs API 무료 오해 정리</td>
+                </tr>
+                <tr class="now-row">
+                  <td>일<small>01-17</small></td>
+                  <td><strong>2주차 총정리 (지금 읽는 글)</strong></td>
+                  <td>데이터 1·2호 연결 + 3주차 예고</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">표가 넓으면 표 상자 안에서 옆으로 밀어서 볼 수 있습니다 →</p>
+          <p class="footnote">화요일 <strong>AI 교차검수 지시문 템플릿</strong>은 PR #9 머지로 <a href="ai-cross-review-template.html">ai-cross-review-template.html</a>에서 바로 읽을 수 있습니다. 정본 데이터 · <a href="../data/free-ai-limits.html">무료 데이터 1호 (AI·API 13종)</a> · <a href="../data/prompts.html">무료 데이터 2호 (프롬프트 20선)</a></p>
+          <p class="formula"><strong>한 줄 요약:</strong> 2주차는 <strong>무료 데이터 2호(프롬프트 20선)</strong>를 공개하고, <strong>Cerebras·LinkBox·0원 ERP·Mistral/HF</strong>처럼 직접 부딪힌 기록을 남긴 한 주입니다. 다음 갱신은 <code>2027-01-06</code> 무료 데이터 1호 재확인부터 시작합니다.</p>
+          <nav class="toc-line" aria-label="이 글의 섹션 목차">
+            <strong>섹션 바로가기</strong>
+            <a href="#routine">정기 점검 루틴</a>
+            <a href="#next">3주차 예고</a>
+            <a href="#checklist">주간 점검 체크리스트</a>
+            <a href="#related">바로 쓰기</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="routine-title" id="routine">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">02 · 정기 점검 루틴</p>
+            <h2 id="routine-title">정기 점검 루틴 (실제 운영 기준)</h2>
+            <p class="lead">데이터는 한 번 만들고 끝이 아니라, 정해진 날짜에 공식 문서로 다시 확인합니다.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <span class="num" aria-hidden="true">1</span>
+              <h3>무료 데이터 1호 <code>free-ai-limits.json</code></h3>
+              <p><strong>2027-01-06</strong> 공식 문서 재확인 후 변경분을 반영합니다(<code>정적 표 생성 스크립트</code> 재실행).</p>
+              <div class="tag-row"><span class="tag mint">2027-01-06</span><span class="tag">재확인</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">2</span>
+              <h3>무료 데이터 2호 <code>prompts.json</code></h3>
+              <p>새 실무 사례가 쌓이면 <strong>분기/월 단위</strong>로 추가합니다(<code>정적 카드 생성 스크립트</code> 재실행).</p>
+              <div class="tag-row"><span class="tag lilac">분기·월 단위</span><span class="tag">사례 추가</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">3</span>
+              <h3>제작 원칙</h3>
+              <p><strong>일주일치 묶음 제작 → 교차검수 1곳 → 최종 승인 후 <code>main</code> 머지</strong> 순서를 지킵니다.</p>
+              <div class="tag-row"><span class="tag peach">묶음 제작</span><span class="tag">교차검수 1곳</span><span class="tag">승인 후 머지</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="next-title" id="next">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">03 · 3주차 예고</p>
+            <h2 id="next-title">3주차 예고 — 다음 묶음 후보 3가지</h2>
+            <p class="lead">3주차 편성은 확정이 아니라 후보입니다. 아래 셋 중 무엇을 먼저 할지는 1호 데이터 재확인(2027-01-06) 결과를 보고 정합니다.</p>
+          </div>
+          <article class="day-block" id="next-list">
+            <div class="day-head">
+              <span class="day-chip">3주차 후보</span>
+              <span class="date">데이터 · 유입 점검 · 실전 실험기</span>
+            </div>
+            <h3 class="warn-title">다음 묶음 후보 3가지</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">후보</h4>
+                <ol>
+                  <li><strong>무료 데이터 3호</strong>: 더미 CSV · 업무 체크리스트 · 용어 사전 팩</li>
+                  <li><strong>검색·유입 점검</strong>: 구글 서치콘솔 / 네이버 서치어드바이저 색인 상태 첫 확인</li>
+                  <li><strong>실전 실험기</strong>: 노션 자동 수집 사례 중 바로 써먹을 3선 해부</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="check-title" id="checklist">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">04 · 복사해 쓸 주간 점검 체크리스트</p>
+            <h2 id="check-title">복사해 쓸 주간 점검 체크리스트 4개</h2>
+            <p class="lead">매주 새 글을 올리기 전에 아래 네 줄만 확인하세요.</p>
+          </div>
+          <div class="check-card">
+            <ul class="check-list">
+              <li><code>free-ai-limits.json</code> 확인일(<code>checked_at</code>)이 최신인가?</li>
+              <li><code>sitemap.xml</code>에 새 글 URL이 빠짐없이 들어갔는가?</li>
+              <li>모든 페이지가 모바일 <strong>390px에서 가로 넘침 0px</strong>인가?</li>
+              <li>외부 게시(스레드·X·블로그)는 <strong>초안만 만들고 최종 승인 후</strong> 올리는가?</li>
+            </ul>
+          </div>
+          <div class="code-box">
+            <div class="code-head"><span>text · 주간 점검 체크리스트 (복사용)</span><button class="copy-btn" type="button" data-copy="week2-checklist">복사</button></div>
+            <pre><code id="week2-checklist">- [ ] free-ai-limits.json 확인일(checked_at)이 최신인가?
+- [ ] sitemap.xml에 새 글 URL이 빠짐없이 들어갔는가?
+- [ ] 모든 페이지가 모바일 390px에서 가로 넘침 0px인가?
+- [ ] 외부 게시(스레드·X·블로그)는 초안만 만들고 최종 승인 후 올리는가?</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="related-title" id="related">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">05 · 바로 쓰기</p>
+            <h2 id="related-title">바로 쓰기 — 함께 보면 좋은 제로랩 자료</h2>
+            <p class="lead">2주차 월~일 7편과 무료 데이터 1·2호를 다음 한 번에 오갑니다.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>무료 데이터 1호 — 무료 AI·API 한도 표</h3>
+              <p>2026-12-30 공식 문서로 확인한 13개 서비스의 무료 한도·카드 필요 여부·주의점·출처를 검색·필터로 봅니다.</p>
+              <p class="card-link"><a href="../data/free-ai-limits.html">../data/free-ai-limits.html — 한도 표 보기 →</a></p>
+            </article>
+            <article class="card">
+              <h3>무료 데이터 2호 — 실무 복붙 프롬프트 20선</h3>
+              <p>업무·검수·구직·콘텐츠 4개 분야의 프롬프트 20개를 검색·필터·원클릭 복사로 씁니다.</p>
+              <p class="card-link"><a href="../data/prompts.html">../data/prompts.html — 뷰어 열기 →</a> · <a href="prompt-library-20.html">prompt-library-20.html — 활용 가이드 →</a></p>
+            </article>
+            <article class="card">
+              <h3>1주차 7편 목차 — 무료 API·호스팅 기준 세우기</h3>
+              <p>1주차 월~일 7편(무료 AI·API 13종, Gemini·Groq·OpenRouter, 호스팅·Supabase)의 검증 체크리스트와 편성표를 봅니다.</p>
+              <p class="card-link"><a href="week1-plan.html">week1-plan.html — 1주차 7편 목차 →</a></p>
+            </article>
+            <article class="card">
+              <h3>AI · 에이전트 허브</h3>
+              <p>AI · 에이전트 실전 노트 전체와 무료 데이터 1·2호를 한곳에서 봅니다.</p>
+              <p class="card-link"><a href="index.html">index.html — AI · 에이전트 허브 →</a></p>
+            </article>
+          </div>
+          <div class="next-actions">
+            <a class="button button-primary" style="color:#101b2d" href="../data/prompts.html">2주차 월 · 프롬프트 20선 뷰어 <span aria-hidden="true">↗</span></a>
+            <a class="button button-line" href="ai-cross-review-template.html">화 · 교차검수 템플릿 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="cerebras-trial-token-tips.html">수 · Cerebras 429 팁 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="linkbox-zero-cost-stack.html">목 · LinkBox 제작기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="sheets-erp-starter-guide.html">금 · 0원 ERP 시작법 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="free-tier-gotchas-mistral-hf.html">토 · Mistral·HF 오해 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="footnote">2주차 7편 링크가 모두 활성 상태입니다. 월요일은 무료 데이터 2호 뷰어(<code>../data/prompts.html</code>), 화요일은 <a href="ai-cross-review-template.html">ai-cross-review-template.html</a>입니다.</p>
+          <p class="source-line">출처 · ZeroLab 2주차(2027-01-11~17) 편성 및 2026-12-31 기준 자료 · 정본 데이터: <code>data/free-ai-limits.json</code>(<code>checked_at: 2026-12-30</code>) · <code>data/prompts.json</code> · 확인일 2026-12-31</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <span class="footer-brand">ZeroLab · 0원 실전 도구 &amp; AI·서식 허브</span>
+      <span class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="week1-plan.html">1주차 7편 목차</a>
+        <a href="../data/free-ai-limits.html">무료 AI·API 한도 표</a>
+        <a href="../data/prompts.html">프롬프트 20선 뷰어</a>
+      </span>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-copy"));
+        if (!el) return;
+        var text = el.textContent;
+        function done() {
+          btn.textContent = "복사됨 ✓";
+          setTimeout(function () { btn.textContent = "복사"; }, 1600);
+        }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          } catch (e) {
+            btn.textContent = "복사 불가";
+            setTimeout(function () { btn.textContent = "복사"; }, 1600);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
