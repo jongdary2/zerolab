@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>OpenRouter :free 무료 한도 실전 — 50회 vs 1,000회(9~10크레딧)와 /api/v1/key 확인법 (2026-12-30 기준) | ZeroLab</title>
+  <meta name="description" content="2026-12-30 공식 문서 기준 OpenRouter :free 무료 한도 실전 가이드. 누적 크레딧 10 미만 20 RPM·50 RPD vs 10 이상 20 RPM·1,000 RPD(문서 예외 9크레딧부터), :free 모델 첫 curl 요청과 /api/v1/key 상태 확인법, 주의점 3가지(음수 잔액 402·유료 폴백/플러그인·업스트림 429)와 체크리스트 5개를 정리했습니다.">
+  <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/openrouter-free-limits-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZeroLab">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="OpenRouter :free 무료 한도 실전 — 50회 vs 1,000회(9~10크레딧)와 /api/v1/key 확인법 (2026-12-30 기준) | ZeroLab">
+  <meta property="og:description" content="2026-12-30 공식 문서 기준 — OpenRouter :free 모델 일일 한도는 누적 크레딧이 가른다(50 RPD vs 1,000 RPD, 문서 예외 9크레딧부터). 키 발급 → :free 첫 요청 → /api/v1/key 확인 순서와 주의점 3가지.">
+  <meta property="og:url" content="https://jongdary2.github.io/zerolab/ai/openrouter-free-limits-guide.html">
+  <meta property="og:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroLab — OpenRouter :free 무료 한도 실전 (2026-12-30 기준)">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenRouter :free 무료 한도 실전 — 50회 vs 1,000회(9~10크레딧)와 /api/v1/key 확인법 (2026-12-30 기준) | ZeroLab">
+  <meta name="twitter:description" content="2026-12-30 공식 문서 기준 — :free 모델 일일 한도는 누적 크레딧이 가른다(50 RPD vs 1,000 RPD, 9크레딧 예외). :free 첫 요청 → /api/v1/key 확인 → 주의점 3가지.">
+  <meta name="twitter:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "OpenRouter :free 무료 한도 실전 — 50회 vs 1,000회(9~10크레딧)와 /api/v1/key 확인법",
+    "description": "2026-12-30 공식 문서 기준 OpenRouter :free 무료 한도 실전 가이드. 누적 크레딧 10 미만 20 RPM·50 RPD vs 10 이상 20 RPM·1,000 RPD(문서 예외 9크레딧부터), :free 모델 첫 curl 요청과 /api/v1/key 상태 확인법, 주의점 3가지와 체크리스트 5개를 정리했습니다.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "inLanguage": "ko-KR",
+    "url": "https://jongdary2.github.io/zerolab/ai/openrouter-free-limits-guide.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jongdary2.github.io/zerolab/ai/openrouter-free-limits-guide.html"
+    },
+    "image": "https://jongdary2.github.io/zerolab/assets/og-zerolab.png",
+    "author": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ZeroLab 홈",
+        "item": "https://jongdary2.github.io/zerolab/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI · 에이전트 실전",
+        "item": "https://jongdary2.github.io/zerolab/ai/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "OpenRouter :free 무료 한도 실전",
+        "item": "https://jongdary2.github.io/zerolab/ai/openrouter-free-limits-guide.html"
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/phase1.css">
+  <style>
+    /* 이 글 전용 최소 스타일 — 공용 phase1.css 위에 덧붙입니다. */
+    .post-copy p { margin: 0 0 12px; color: #33415a; font-size: 15px; line-height: 1.8; }
+    .post-copy p:last-child { margin-bottom: 0; }
+    .post-copy strong { color: var(--ink); }
+    .formula { margin: 18px 0 0; padding: 14px 16px; border-left: 4px solid #47ad88; border-radius: 0 12px 12px 0; background: #eef4f0; color: #33415a; font-size: 14px; }
+    .formula strong { color: var(--ink); }
+    .day-block h3.svc-name { margin: 6px 0 4px; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.35; letter-spacing: -.03em; }
+    .panel h4.panel-label { margin: 0 0 8px; font-size: 13px; letter-spacing: .03em; color: #2f8a6b; }
+    .panel p code, .post-copy code, .formula code, .check-card code, .footnote code { padding: 1px 6px; border-radius: 6px; background: #eef4f0; color: #1f5240; font-size: .92em; overflow-wrap: anywhere; }
+    .panel p strong { color: var(--ink); }
+    .panel ol { margin: 0; padding-left: 20px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .panel ol li + li { margin-top: 6px; }
+    .day-grid > .panel { min-width: 0; }
+    .scroll-hint { display: none; margin: 8px 0 0; color: #2f8a6b; font-size: 12.5px; font-weight: 700; }
+    .check-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+    .check-card .check-list { margin: 0; color: #33415a; font-size: 14.5px; line-height: 1.75; }
+    .check-card .check-list li + li { margin-top: 8px; }
+    .next-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .next-actions .button-line { border-color: #d8dfdb; background: #fff; color: var(--ink); }
+    .source-line { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .toc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13.5px; line-height: 1.6; }
+    .toc-line strong { color: var(--ink); }
+    .toc-line a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .footnote { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+    /* 코드 블록 — 모바일에서도 페이지가 넓어지지 않게 상자 안에서 가로 스크롤 */
+    .code-box { max-width: 100%; min-width: 0; margin: 14px 0 0; border-radius: 14px; background: #101b2d; overflow: hidden; }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid #22324d; color: #9fb3c8; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .code-head .copy-btn { position: static; }
+    .code-box pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; color: #e8eef5; font-size: 12.5px; line-height: 1.75; white-space: pre; tab-size: 2; }
+    .code-box pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .warn-title { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.03em; }
+    .cmp-list { margin: 0; padding-left: 19px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .cmp-list li + li { margin-top: 4px; }
+    .cmp-list strong { color: var(--ink); }
+    .next-block { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+    .next-block > div { flex: 1 1 300px; min-width: 0; }
+    .next-block h3 { font-size: 19px; margin-bottom: 6px; }
+    .next-block p { margin: 0; color: #33415a; font-size: 14px; }
+    @media (max-width: 640px) {
+      .scroll-hint { display: block; }
+      .code-box pre { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="../index.html" aria-label="ZeroLab 홈"><span class="brand-mark" aria-hidden="true">Z</span><span>ZeroLab</span></a>
+      <div class="nav-links">
+        <a href="../index.html#work">작업물</a>
+        <a href="../index.html#forms">무료 서식</a>
+        <a href="../index.html#downloads">통합 패키지</a>
+        <a href="../index.html#about">소개</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="../data/free-ai-limits.html">무료 데이터</a>
+      </div>
+      <a class="nav-cta" href="../data/free-ai-limits.html">무료 한도 표 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <section class="sub-hero" aria-labelledby="post-title">
+        <div class="inner wrap">
+          <a class="back-link" href="index.html">← AI · 에이전트 허브</a>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ZERO LAB AI · ARTICLE 04 · OPENROUTER :FREE LIMITS</div>
+          <h1 id="post-title">OpenRouter <span>:free 무료 한도 실전</span><br>50회 vs 1,000회(9~10크레딧)와 /api/v1/key 확인법</h1>
+          <p>OpenRouter의 <code style="padding:1px 6px;border-radius:6px;background:#192942;color:#a8f0d1">:free</code> 모델은 카드 등록 없이 시작할 수 있지만, 일일 한도(RPD)가 누적 크레딧에 따라 <strong>20배</strong> 차이 납니다. 이 글은 월요일 총정리 표의 숫자를 반복하는 대신, <code style="padding:1px 6px;border-radius:6px;background:#192942;color:#a8f0d1">키 발급 → :free 첫 요청 → /api/v1/key 상태 확인</code> 실행 순서만 2026년 12월 30일 공식 문서 기준으로 정리했습니다.</p>
+          <p class="data-meta"><strong>확인일: 2026-12-30</strong> · <strong>다음 갱신 예정: 2027-01-06</strong></p>
+          <div class="data-hero-stats" aria-label="이 글 요약">
+            <span class="stat-chip"><b>3</b>실행 단계</span>
+            <span class="stat-chip"><b>3</b>주의점</span>
+            <span class="stat-chip"><b>5</b>체크리스트</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="../data/free-ai-limits.html">무료 AI·API 한도 표 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="free-ai-api-13.html">월요일 13개 총정리</a>
+            <a class="button button-ghost" href="week1-plan.html">1주차 7편 목차</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="summary-title" id="summary">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">01 · 한눈에 요약</p>
+            <h2 id="summary-title">한눈에 요약 — :free 한도는 누적 크레딧이 가른다</h2>
+          </div>
+          <div class="post-copy">
+            <p>OpenRouter의 <code>:free</code> 모델은 <strong>카드 등록 없이</strong> 시작할 수 있지만, 일일 한도(RPD)가 누적 크레딧에 따라 <strong>20배</strong> 차이 납니다. 어느 구간에 있는지는 추측하지 말고 <code>/api/v1/key</code>로 직접 확인합니다.</p>
+          </div>
+          <div class="grid-3" style="margin-top:20px">
+            <article class="card">
+              <span class="num" aria-hidden="true">1</span>
+              <h3>누적 크레딧 10 미만 · 20 RPM / 50 RPD</h3>
+              <p>누적 크레딧 <strong>10 미만</strong>이면 <code>:free</code> 모델 한도는 <strong>분당 20회 · 하루 50회</strong>입니다.</p>
+              <div class="tag-row"><span class="tag mint">20 RPM</span><span class="tag">50 RPD</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">2</span>
+              <h3>10크레딧 이상 충전 · 20 RPM / 1,000 RPD</h3>
+              <p>누적 크레딧 <strong>10 이상</strong> 충전하면 <strong>분당 20회 · 하루 1,000회</strong>로 올라갑니다. 문서 예외로 <strong>9크레딧부터</strong> 상위 한도가 적용됩니다.</p>
+              <div class="tag-row"><span class="tag lilac">1,000 RPD</span><span class="tag">9크레딧 예외</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">3</span>
+              <h3>적용 조건 · 카드 불필요</h3>
+              <p>요청에 넣은 <strong>모든 후보 모델이 <code>:free</code></strong>이고 <strong>유료 플러그인(웹 검색 등)</strong>을 쓰지 않을 때만 적용됩니다. <code>:free</code> 모델만 사용하면 카드는 필요 없습니다.</p>
+              <div class="tag-row"><span class="tag mint">모든 후보 :free</span><span class="tag">유료 플러그인 끄기</span></div>
+            </article>
+          </div>
+          <p class="formula"><strong>함께 기억할 값:</strong> 누적 크레딧 10 미만은 <strong>20 RPM / 50 RPD</strong>, 10 이상 충전하면 <strong>20 RPM / 1,000 RPD</strong>(문서 예외: <code>9크레딧</code>부터 상위 한도 적용)입니다. <strong>미확인 항목:</strong> 한국어 공식 문서 지원은 <code>공식 문서 확인 필요</code>로 남겨 두었습니다.</p>
+          <nav class="toc-line" aria-label="이 글의 섹션 목차">
+            <strong>섹션 바로가기</strong>
+            <a href="#steps">실행 단계 3단계</a>
+            <a href="#warnings">주의점 3가지</a>
+            <a href="#checklist">복사 체크리스트</a>
+            <a href="#next">다음 화 예고</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="steps-title" id="steps">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">02 · 실행 단계</p>
+            <h2 id="steps-title">실행 단계 3단계 — 키 발급 → :free 첫 요청 → /api/v1/key 확인</h2>
+            <p class="lead">오늘 10분 안에 끝나는 순서만 담았습니다. 실제 API 키는 코드·저장소에 넣지 말고 <code>$OPENROUTER_API_KEY</code> 같은 환경변수 자리표시자만 씁니다.</p>
+          </div>
+
+          <article class="day-block" id="step1">
+            <div class="day-head">
+              <span class="day-chip">1단계</span>
+              <span class="date">API 키 발급 · 환경변수 보관</span>
+            </div>
+            <h3 class="svc-name">1단계 · API 키 발급 (<code>openrouter.ai</code>)</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">따라 하기</h4>
+                <ol>
+                  <li>OpenRouter (<a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">https://openrouter.ai</a>)에 로그인한 뒤 Keys 메뉴에서 API 키를 발급합니다.</li>
+                  <li>발급한 키는 환경변수(<code>OPENROUTER_API_KEY</code>)에만 보관하고, 코드·GitHub 공개 저장소·프론트엔드 HTML에는 넣지 않습니다.</li>
+                </ol>
+              </div>
+              <div class="panel full">
+                <h4 class="panel-label">확인 포인트</h4>
+                <p><code>:free</code> 모델만 사용하면 <strong>카드 등록은 필요 없습니다</strong>. 다만 누적 10크레딧 이상 충전하면 일일 한도가 <strong>1,000회</strong>로 올라가는 만큼, 지금 내 키가 어느 구간인지 <code>/api/v1/key</code>로 확인하는 습관을 들이세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="step2">
+            <div class="day-head">
+              <span class="day-chip">2단계</span>
+              <span class="date">:free 모델 첫 요청 · curl</span>
+            </div>
+            <h3 class="svc-name">2단계 · <code>:free</code> 모델로 첫 요청 보내기 (<code>curl</code>)</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">호출 방법</h4>
+                <p>OpenAI 호환 엔드포인트로 호출하되, 모델 ID 끝에 반드시 <strong><code>:free</code></strong>가 붙어 있는지 확인합니다. <em>(실제 사용 가능한 <code>:free</code> 모델 목록은 시점에 따라 바뀌므로 OpenRouter 모델 목록에서 확인한 뒤 <code>모델ID:free</code> 자리에 바꿔 넣으세요.)</em></p>
+                <div class="code-box">
+                  <div class="code-head"><span>bash · :free 모델 첫 요청</span><button class="copy-btn" type="button" data-copy="curl-code">복사</button></div>
+                  <pre><code id="curl-code">curl "https://openrouter.ai/api/v1/chat/completions" \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+  -H "Content-Type: application/json" \
+  -X POST \
+  -d '{
+    "model": "모델ID:free",
+    "messages": [
+      {"role": "user", "content": "한 문장으로 무료 API 호출 팁 하나만 알려줘."}
+    ]
+  }'</code></pre>
+                </div>
+                <p class="scroll-hint">코드가 길면 코드 상자 안에서 옆으로 밀어서 볼 수 있습니다 →</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="step3">
+            <div class="day-head">
+              <span class="day-chip">3단계</span>
+              <span class="date">/api/v1/key · 상태·한도 조회</span>
+            </div>
+            <h3 class="svc-name">3단계 · <code>/api/v1/key</code>로 내 키 상태·한도 확인하기</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">상태 조회</h4>
+                <p>요청이 갑자기 막히면 추측하지 말고 <strong>키 상태 엔드포인트</strong>를 먼저 조회합니다.</p>
+                <div class="code-box">
+                  <div class="code-head"><span>bash · 키 상태 조회</span><button class="copy-btn" type="button" data-copy="key-code">복사</button></div>
+                  <pre><code id="key-code">curl "https://openrouter.ai/api/v1/key" \
+  -H "Authorization: Bearer $OPENROUTER_API_KEY"</code></pre>
+                </div>
+                <p class="scroll-hint">코드가 길면 코드 상자 안에서 옆으로 밀어서 볼 수 있습니다 →</p>
+                <p class="footnote">응답 JSON에서 내 키의 크레딧·사용량·제한 상태를 확인해, 지금 <strong>50 RPD 구간인지 1,000 RPD 구간인지</strong>, 잔액이 음수로 내려가진 않았는지 점검합니다. 응답 필드 구성은 시점에 따라 달라질 수 있으니 <a href="https://openrouter.ai/docs/api-reference/limits" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">공식 Limits 문서</a>와 함께 확인하세요.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="warn-title" id="warnings">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">03 · 놓치기 쉬운 주의점</p>
+            <h2 id="warn-title">놓치기 쉬운 주의점 3가지</h2>
+            <p class="lead">키를 받은 뒤 실제 자동화에 붙이기 전에 아래 세 가지를 먼저 확인하세요.</p>
+          </div>
+
+          <article class="day-block" id="warn1">
+            <div class="day-head">
+              <span class="day-chip">주의 ①</span>
+              <span class="date">음수 잔액 · 402</span>
+            </div>
+            <h3 class="warn-title">① 잔액이 음수면 <code>:free</code>도 <code>402</code> 오류</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <p>무료 모델만 쓰고 있더라도 <strong>계정 잔액이 음수</strong>가 되면 <code>402 Payment Required</code> 오류로 막힙니다. <code>402</code>가 보이면 먼저 <code>/api/v1/key</code>와 계정 잔액 화면에서 잔액이 음수로 내려갔는지 확인하세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="warn2">
+            <div class="day-head">
+              <span class="day-chip">주의 ②</span>
+              <span class="date">유료 폴백 · 유료 플러그인</span>
+            </div>
+            <h3 class="warn-title">② 유료 폴백 · 유료 플러그인 섞이면 무료 정책 미적용</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <p>모델 폴백 배열에 <strong>유료 모델이 하나라도 섞이거나</strong>, <strong>웹 검색 같은 유료 플러그인</strong>을 켜면 무료 한도(<code>:free</code>) 정책이 적용되지 않습니다. 모든 후보 모델이 <code>:free</code>인지 꼭 확인하세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="warn3">
+            <div class="day-head">
+              <span class="day-chip">주의 ③</span>
+              <span class="date">업스트림 429 · 재시도</span>
+            </div>
+            <h3 class="warn-title">③ OpenRouter 한도 안이어도 업스트림 <code>429</code> 가능</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <p>내 일일 한도(<code>50</code> / <code>1,000 RPD</code>)가 남아 있어도, 뒤쪽 <strong>업스트림 제공자 한도</strong> 때문에 <code>429 Too Many Requests</code>가 날 수 있습니다. 자동화에서는 다른 <code>:free</code> 모델로만 fallback 하거나 짧은 대기 후 재시도하는 편이 안전합니다.</p>
+              </div>
+            </div>
+          </article>
+          <p class="formula"><strong>정리:</strong> <code>:free</code> 한도는 누적 크레딧 구간(50 vs 1,000 RPD, 9크레딧 예외)이 가르고, 모든 후보 모델이 <code>:free</code>이고 유료 플러그인이 없을 때만 적용됩니다. 잔액이 음수면 <code>402</code>, 내 한도가 남아도 업스트림 <code>429</code>가 날 수 있습니다. (2026-12-30 기준)</p>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="check-title" id="checklist">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">04 · 복사 체크리스트</p>
+            <h2 id="check-title">복사해 쓸 체크리스트 5개</h2>
+            <p class="lead">키를 받기 전·요청을 보내기 전에 아래 다섯 줄만 확인하면 대부분의 실수를 피할 수 있습니다.</p>
+          </div>
+          <div class="check-card">
+            <ul class="check-list">
+              <li><code>OPENROUTER_API_KEY</code>를 환경변수로 분리하고 코드·GitHub에 올리지 않았다</li>
+              <li>요청의 <strong>모든 후보 모델</strong> 끝에 <code>:free</code>가 붙어 있고 유료 플러그인을 껐다</li>
+              <li>첫 테스트 전/막힐 때 <code>/api/v1/key</code>로 크레딧·사용량 상태를 직접 확인했다</li>
+              <li><code>402</code> 발생 시 계정 잔액이 음수인지 먼저 확인했다</li>
+              <li><code>429</code> 발생 시 내 한도 외 <strong>업스트림 제공자 한도</strong> 가능성도 고려해 재시도·대체 모델을 준비했다</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="next-title" id="next">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">05 · 다음 화 예고</p>
+            <h2 id="next-title">다음 화 예고 (1주차 금~토)</h2>
+            <p class="lead">월요일 13개 총정리, 화요일 Gemini, 수요일 Groq, 목요일 OpenRouter에 이어 금·토요일에는 종료된 서비스의 대안과 무료 호스팅 3곳을 다룹니다.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card next-block">
+              <div>
+                <h3>금(01-08) · GitHub Models 종료</h3>
+                <p>GitHub Models는 2026년 7월 30일 끝났다 — 대신 쓸 무료 AI API</p>
+              </div>
+              <span class="tag lilac">01-08</span>
+            </article>
+            <article class="card next-block">
+              <div>
+                <h3>토(01-09) · 무료 정적 호스팅 3곳</h3>
+                <p>GitHub Pages vs Cloudflare Pages vs Vercel Hobby 선택법</p>
+              </div>
+              <span class="tag mint">01-09</span>
+            </article>
+          </div>
+          <div class="next-actions">
+            <a class="button button-primary" href="../data/free-ai-limits.html">무료 AI·API 한도 표 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-line" href="free-ai-api-13.html">월요일 13개 총정리 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="gemini-api-free-guide.html">화요일 Gemini 글 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="groq-api-rate-limits-guide.html">수요일 Groq 글 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="week1-plan.html">1주차 7편 목차 보기 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="source-line">출처 · 2026-12-30 OpenRouter 공식 Limits 문서 확인(<a href="https://openrouter.ai/docs/api-reference/limits" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">https://openrouter.ai/docs/api-reference/limits</a>) · 전체 인터랙티브 표: <a href="../data/free-ai-limits.html" style="text-decoration:underline;text-underline-offset:3px">제로랩 무료 AI·API 한도 표</a> · 원본 데이터: <code>data/free-ai-limits.json</code></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <span class="footer-brand">ZeroLab · 0원 실전 도구 &amp; AI·서식 허브</span>
+      <span class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="week1-plan.html">1주차 7편 목차</a>
+        <a href="../data/free-ai-limits.html">무료 AI·API 한도 표</a>
+      </span>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-copy"));
+        if (!el) return;
+        var text = el.textContent;
+        function done() {
+          btn.textContent = "복사됨";
+          setTimeout(function () { btn.textContent = "복사"; }, 1400);
+        }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          } catch (e) {
+            btn.textContent = "복사 불가";
+            setTimeout(function () { btn.textContent = "복사"; }, 1400);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
