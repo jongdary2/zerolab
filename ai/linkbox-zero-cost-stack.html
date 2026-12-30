@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2d">
   <title>0원 링크 보관함(LinkBox v1.1) 제작기 — GitHub Pages + Supabase 실배포와 시행착오 (2026-12-31 기준) | ZeroLab</title>
-  <meta name="description" content="GitHub Pages(정적 프런트) + Supabase Free(인증·동기화) 조합으로 0원 PWA 링크 보관함 LinkBox v1.1을 만들어 실배포한 기록입니다. IndexedDB 임시·영구 2축 구조, 입력 경로 4가지, 8자리 OTP 로그인, 매직링크 404 경로 오류와 1주 비활성 주의, 점검 체크리스트 4개를 정리했습니다.">
+  <meta name="description" content="GitHub Pages(정적 프런트) + Supabase Free(인증·동기화) 조합으로 0원 PWA 링크 보관함 LinkBox v1.1을 만들어 실배포한 기록입니다. IndexedDB 임시·영구 2축 구조, 입력 경로 4가지, 6자리 OTP 로그인(기본), 매직링크 404 경로 오류와 1주 비활성 주의, 점검 체크리스트 4개를 정리했습니다.">
   <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/linkbox-zero-cost-stack.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ZeroLab">
@@ -28,7 +28,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "0원 링크 보관함(LinkBox v1.1) 제작기 — GitHub Pages + Supabase 실배포와 시행착오",
-    "description": "GitHub Pages(정적 프런트) + Supabase Free(인증·동기화) 조합으로 0원 PWA 링크 보관함 LinkBox v1.1을 만들어 실배포한 기록입니다. IndexedDB 임시·영구 2축 구조, 입력 경로 4가지, 8자리 OTP 로그인, 매직링크 404 경로 오류와 1주 비활성 주의, 점검 체크리스트 4개를 정리했습니다.",
+    "description": "GitHub Pages(정적 프런트) + Supabase Free(인증·동기화) 조합으로 0원 PWA 링크 보관함 LinkBox v1.1을 만들어 실배포한 기록입니다. IndexedDB 임시·영구 2축 구조, 입력 경로 4가지, 6자리 OTP 로그인(기본), 매직링크 404 경로 오류와 1주 비활성 주의, 점검 체크리스트 4개를 정리했습니다.",
     "datePublished": "2026-12-31",
     "dateModified": "2026-12-31",
     "inLanguage": "ko-KR",
@@ -146,7 +146,7 @@
           <div class="data-hero-stats" aria-label="이 글 요약">
             <span class="stat-chip"><b>2축</b>임시 보관·영구 북마크</span>
             <span class="stat-chip"><b>4가지</b>입력 경로</span>
-            <span class="stat-chip"><b>8자리</b>OTP 로그인</span>
+            <span class="stat-chip"><b>6자리</b>OTP 로그인(기본)</span>
             <span class="stat-chip"><b>0원</b>GitHub Pages 호스팅</span>
           </div>
           <div class="hero-actions">
@@ -164,7 +164,7 @@
             <h2 id="summary-title">한눈에 요약 — GitHub Pages + Supabase Free로 만든 0원 PWA 링크 보관함</h2>
           </div>
           <div class="post-copy">
-            <p>서버를 빌리지 않고 <strong>정적 프런트(GitHub Pages)</strong>와 <strong>무료 백엔드(Supabase Free)</strong>만으로 링크 보관함을 만들었습니다. 로컬 저장은 <strong>임시 보관 / 영구 북마크 2축</strong>으로 나누고, 로그인은 <strong>8자리 OTP</strong>로 붙였습니다. 무엇을 0원으로 만들었는지 먼저 정리합니다.</p>
+            <p>서버를 빌리지 않고 <strong>정적 프런트(GitHub Pages)</strong>와 <strong>무료 백엔드(Supabase Free)</strong>만으로 링크 보관함을 만들었습니다. 로컬 저장은 <strong>임시 보관 / 영구 북마크 2축</strong>으로 나누고, 로그인은 <strong>6자리 OTP(기본)</strong>로 붙였습니다. 무엇을 0원으로 만들었는지 먼저 정리합니다.</p>
           </div>
           <div class="grid-2" style="margin-top:20px">
             <article class="card">
@@ -181,9 +181,9 @@
             </article>
             <article class="card">
               <span class="num" aria-hidden="true">3</span>
-              <h3>동기화·로그인 — <code>Supabase Free + 8자리 OTP</code></h3>
-              <p>여러 기기에서 같은 링크를 보려면 백엔드가 필요합니다. <strong>Supabase Free</strong>와 SMTP 기반 <strong>8자리 OTP 로그인</strong>으로 동기화를 붙였습니다.</p>
-              <div class="tag-row"><span class="tag mint">Supabase Free</span><span class="tag">OTP 8자리</span></div>
+              <h3>동기화·로그인 — <code>Supabase Free + 6자리 OTP(기본)</code></h3>
+              <p>여러 기기에서 같은 링크를 보려면 백엔드가 필요합니다. <strong>Supabase Free</strong>와 SMTP 기반 <strong>6자리 OTP 로그인(기본)</strong>으로 동기화를 붙였습니다. Supabase Auth 설정에 따라 6~8자리 등 코드 길이를 조정해 쓸 수 있습니다.</p>
+              <div class="tag-row"><span class="tag mint">Supabase Free</span><span class="tag">OTP 6자리(기본)</span></div>
             </article>
             <article class="card">
               <span class="num" aria-hidden="true">4</span>
