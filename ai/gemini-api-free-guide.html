@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>Google Gemini API 무료 시작 가이드 — 키 발급·첫 요청·429 확인법 (2026-12-30 기준) | ZeroLab</title>
+  <meta name="description" content="2026-12-30 공식 문서 기준 Google Gemini API 무료 등급 시작 가이드. AI Studio 키 발급(무료·일부 검증 필요), x-goog-api-key 헤더 curl 첫 요청, 429(RPM·TPM·RPD·태평양 자정 초기화) 확인 순서와 무료 등급 주의점 3가지를 정리했습니다.">
+  <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/gemini-api-free-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZeroLab">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="Google Gemini API 무료 시작 가이드 — 키 발급·첫 요청·429 확인법 (2026-12-30 기준) | ZeroLab">
+  <meta property="og:description" content="2026-12-30 공식 문서 기준 — Gemini API 무료 등급 한도는 API 키가 아니라 프로젝트 단위. 키 발급 → x-goog-api-key 헤더 curl 첫 요청 → 429 점검 순서와 주의점 3가지.">
+  <meta property="og:url" content="https://jongdary2.github.io/zerolab/ai/gemini-api-free-guide.html">
+  <meta property="og:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroLab — Google Gemini API 무료 시작 가이드 (2026-12-30 기준)">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Google Gemini API 무료 시작 가이드 — 키 발급·첫 요청·429 확인법 (2026-12-30 기준) | ZeroLab">
+  <meta name="twitter:description" content="2026-12-30 공식 문서 기준 — Gemini 무료 한도는 프로젝트 단위. 키 발급 → curl 첫 요청 → 429 확인 순서와 주의점 3가지.">
+  <meta name="twitter:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Google Gemini API 무료 시작 가이드 — 키 발급·첫 요청·429 확인법",
+    "description": "2026-12-30 공식 문서 기준 Google Gemini API 무료 등급 시작 가이드. AI Studio 키 발급(무료·일부 검증 필요), x-goog-api-key 헤더 curl 첫 요청, 429(RPM·TPM·RPD·태평양 자정 초기화) 확인 순서와 무료 등급 주의점 3가지를 정리했습니다.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "inLanguage": "ko-KR",
+    "url": "https://jongdary2.github.io/zerolab/ai/gemini-api-free-guide.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jongdary2.github.io/zerolab/ai/gemini-api-free-guide.html"
+    },
+    "image": "https://jongdary2.github.io/zerolab/assets/og-zerolab.png",
+    "author": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ZeroLab 홈",
+        "item": "https://jongdary2.github.io/zerolab/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI · 에이전트 실전",
+        "item": "https://jongdary2.github.io/zerolab/ai/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Google Gemini API 무료 시작 가이드",
+        "item": "https://jongdary2.github.io/zerolab/ai/gemini-api-free-guide.html"
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/phase1.css">
+  <style>
+    /* 이 글 전용 최소 스타일 — 공용 phase1.css 위에 덧붙입니다. */
+    .post-copy p { margin: 0 0 12px; color: #33415a; font-size: 15px; line-height: 1.8; }
+    .post-copy p:last-child { margin-bottom: 0; }
+    .post-copy strong { color: var(--ink); }
+    .formula { margin: 18px 0 0; padding: 14px 16px; border-left: 4px solid #47ad88; border-radius: 0 12px 12px 0; background: #eef4f0; color: #33415a; font-size: 14px; }
+    .formula strong { color: var(--ink); }
+    .day-block h3.svc-name { margin: 6px 0 4px; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.35; letter-spacing: -.03em; }
+    .panel h5.panel-label { margin: 0 0 8px; font-size: 13px; letter-spacing: .03em; color: #2f8a6b; }
+    .panel p code, .post-copy code, .formula code, .check-card code, .footnote code { padding: 1px 6px; border-radius: 6px; background: #eef4f0; color: #1f5240; font-size: .92em; overflow-wrap: anywhere; }
+    .panel p strong { color: var(--ink); }
+    .panel ol { margin: 0; padding-left: 20px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .panel ol li + li { margin-top: 6px; }
+    .day-grid > .panel { min-width: 0; }
+    .scroll-hint { display: none; margin: 8px 0 0; color: #2f8a6b; font-size: 12.5px; font-weight: 700; }
+    .check-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+    .check-card .check-list { margin: 0; color: #33415a; font-size: 14.5px; line-height: 1.75; }
+    .check-card .check-list li + li { margin-top: 8px; }
+    .next-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .next-actions .button-line { border-color: #d8dfdb; background: #fff; color: var(--ink); }
+    .source-line { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .toc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13.5px; line-height: 1.6; }
+    .toc-line strong { color: var(--ink); }
+    .toc-line a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .footnote { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+    /* 코드 블록 — 모바일에서도 페이지가 넓어지지 않게 상자 안에서 가로 스크롤 */
+    .code-box { max-width: 100%; min-width: 0; margin: 14px 0 0; border-radius: 14px; background: #101b2d; overflow: hidden; }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid #22324d; color: #9fb3c8; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .code-head .copy-btn { position: static; }
+    .code-box pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; color: #e8eef5; font-size: 12.5px; line-height: 1.75; white-space: pre; tab-size: 2; }
+    .code-box pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .warn-title { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.03em; }
+    .cmp-list { margin: 0; padding-left: 19px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .cmp-list li + li { margin-top: 4px; }
+    .cmp-list strong { color: var(--ink); }
+    .next-block { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+    .next-block > div { flex: 1 1 300px; min-width: 0; }
+    .next-block h3 { font-size: 19px; margin-bottom: 6px; }
+    .next-block p { margin: 0; color: #33415a; font-size: 14px; }
+    @media (max-width: 640px) {
+      .scroll-hint { display: block; }
+      .code-box pre { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="../index.html" aria-label="ZeroLab 홈"><span class="brand-mark" aria-hidden="true">Z</span><span>ZeroLab</span></a>
+      <div class="nav-links">
+        <a href="../index.html#work">작업물</a>
+        <a href="../index.html#forms">무료 서식</a>
+        <a href="../index.html#downloads">통합 패키지</a>
+        <a href="../index.html#about">소개</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="../data/free-ai-limits.html">무료 데이터</a>
+      </div>
+      <a class="nav-cta" href="../data/free-ai-limits.html">무료 한도 표 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <section class="sub-hero" aria-labelledby="post-title">
+        <div class="inner wrap">
+          <a class="back-link" href="index.html">← AI · 에이전트 허브</a>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ZERO LAB AI · ARTICLE 02 · GEMINI API FREE START</div>
+          <h1 id="post-title">Google Gemini API <span>무료 시작 가이드</span><br>키 발급·첫 요청·429 확인법</h1>
+          <p>Gemini API 무료 등급은 <strong>결제 계정 등록 없이</strong> 활성 프로젝트로 시작할 수 있습니다(일부 프로젝트는 검증 필요). 이 글은 월요일 총정리 표의 숫자를 반복하는 대신, <code style="padding:1px 6px;border-radius:6px;background:#192942;color:#a8f0d1">키 발급 → 첫 요청 → 429 확인 → 무료 등급 주의점</code> 실행 순서만 2026년 12월 30일 공식 문서 기준으로 정리했습니다.</p>
+          <p class="data-meta"><strong>확인일: 2026-12-30</strong> · <strong>다음 갱신 예정: 2027-01-06</strong></p>
+          <div class="data-hero-stats" aria-label="이 글 요약">
+            <span class="stat-chip"><b>3</b>실행 단계</span>
+            <span class="stat-chip"><b>3</b>주의점</span>
+            <span class="stat-chip"><b>5</b>체크리스트</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="../data/free-ai-limits.html">무료 AI·API 한도 표 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="free-ai-api-13.html">월요일 13개 총정리</a>
+            <a class="button button-ghost" href="week1-plan.html">1주차 7편 목차</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="summary-title" id="summary">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">01 · 한눈에 요약</p>
+            <h2 id="summary-title">한눈에 요약 — 한도는 API 키가 아니라 프로젝트 단위</h2>
+          </div>
+          <div class="post-copy">
+            <p>Gemini API 무료 등급은 <strong>결제 계정 등록 없이</strong> 활성 프로젝트로 시작할 수 있습니다(일부 프로젝트는 검증 필요). 다만 블로그 글마다 무료 한도 숫자가 제각각인 이유는 <strong>한도가 API 키가 아니라 프로젝트 단위</strong>이고, 고정 표기 대신 <strong>AI Studio 프로젝트 화면</strong>에서 확인해야 하기 때문입니다.</p>
+            <p>이 글은 월요일 총정리 표의 숫자를 반복하는 대신, <strong>키 발급 → 첫 요청 → 429 확인 → 무료 등급 주의점</strong> 실행 순서만 정리했습니다.</p>
+          </div>
+          <div class="grid-3" style="margin-top:20px">
+            <article class="card">
+              <span class="num" aria-hidden="true">1</span>
+              <h3>한도는 프로젝트 단위</h3>
+              <p>같은 프로젝트에서 API 키를 2개 만들어도 한도는 늘어나지 않습니다. <code>429</code>가 떠도 키를 새로 만들기 전에 프로젝트를 봅니다.</p>
+              <div class="tag-row"><span class="tag mint">프로젝트 단위</span><span class="tag">API 키 단위 아님</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">2</span>
+              <h3>숫자는 AI Studio 화면에서</h3>
+              <p>분당 요청(RPM) · 분당 토큰(TPM) · 일일 요청(RPD) 중 어느 한도인지 AI Studio 프로젝트 화면에서 확인합니다.</p>
+              <div class="tag-row"><span class="tag">RPM</span><span class="tag">TPM</span><span class="tag">RPD</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">3</span>
+              <h3>RPD는 태평양 자정 초기화</h3>
+              <p>일일 한도(RPD)는 태평양 시간(PT) 자정에 초기화됩니다. 한국 시간(KST) 기준 오후 5시(표준시) / 오후 4시(서머타임)입니다.</p>
+              <div class="tag-row"><span class="tag lilac">PT 자정</span><span class="tag">KST 오후 4~5시</span></div>
+            </article>
+          </div>
+          <nav class="toc-line" aria-label="이 글의 섹션 목차">
+            <strong>섹션 바로가기</strong>
+            <a href="#steps">실행 단계 3단계</a>
+            <a href="#warnings">주의점 3가지</a>
+            <a href="#checklist">복사 체크리스트</a>
+            <a href="#next">다음 화 예고</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="steps-title" id="steps">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">02 · 실행 단계</p>
+            <h2 id="steps-title">실행 단계 3단계 — 키 발급 → 첫 요청 → 429 점검</h2>
+            <p class="lead">오늘 10분 안에 끝나는 순서만 담았습니다. 실제 API 키는 코드·저장소에 넣지 말고 <code>$GEMINI_API_KEY</code> 같은 환경변수 자리표시자만 씁니다.</p>
+          </div>
+
+          <article class="day-block" id="step1">
+            <div class="day-head">
+              <span class="day-chip">1단계</span>
+              <span class="date">API 키 발급 · Google AI Studio</span>
+            </div>
+            <h3 class="svc-name">1단계 · API 키 발급 (Google AI Studio)</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h5 class="panel-label">따라 하기</h5>
+                <ol>
+                  <li>Google AI Studio (<a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">https://aistudio.google.com</a>)에 접속해 Google 계정으로 로그인합니다.</li>
+                  <li>API 키 생성 화면에서 <strong>결제 계정 미연결(Free) 프로젝트</strong>로 키를 발급합니다.</li>
+                  <li>발급된 키는 GitHub·프론트엔드 HTML에 직접 넣지 말고, 환경변수(<code>GEMINI_API_KEY</code>)나 서버/시크릿 저장소에만 보관합니다.</li>
+                </ol>
+              </div>
+              <div class="panel full">
+                <h5 class="panel-label">확인 포인트</h5>
+                <p>무료 등급은 <strong>결제 계정 등록 없이</strong> 활성 프로젝트로 시작할 수 있습니다. 다만 <strong>일부 프로젝트는 검증이 필요</strong>합니다.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="step2">
+            <div class="day-head">
+              <span class="day-chip">2단계</span>
+              <span class="date">첫 요청 · curl 최소 예제</span>
+            </div>
+            <h3 class="svc-name">2단계 · 첫 요청 보내기 (curl 최소 예제)</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h5 class="panel-label">호출 방법</h5>
+                <p>무료 등급에서 입력·출력이 모두 <code>Free of charge</code>로 확인된 <code>gemini-3.8-flash</code> 기준으로, <strong>헤더(<code>x-goog-api-key</code>)</strong>에 키를 넣어 호출합니다. <em>(URL 쿼리에 키를 붙이면 로그에 남기 쉬워 헤더 방식을 권장합니다.)</em></p>
+                <div class="code-box">
+                  <div class="code-head"><span>bash · 첫 요청</span><button class="copy-btn" type="button" data-copy="curl-code">복사</button></div>
+                  <pre><code id="curl-code">curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -X POST \
+  -d '{
+    "contents": [{
+      "parts": [{"text": "한 문장으로 오늘 할 일 정리 팁 하나만 알려줘."}]
+    }]
+  }'</code></pre>
+                </div>
+                <p class="scroll-hint">코드가 길면 코드 상자 안에서 옆으로 밀어서 볼 수 있습니다 →</p>
+              </div>
+              <div class="panel full">
+                <h5 class="panel-label">참고</h5>
+                <p>사용하는 시점에 모델 ID나 무료 등급 포함 여부가 바뀔 수 있습니다. <code>404</code>나 <code>403</code>이 뜨면 <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">공식 가격 페이지</a>에서 현재 무료 모델 ID를 먼저 확인하세요. (예: <code>Gemini 4 Carbon·Neon</code>은 무료 등급 미제공)</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="step3">
+            <div class="day-head">
+              <span class="day-chip">3단계</span>
+              <span class="date">429 Too Many Requests</span>
+            </div>
+            <h3 class="svc-name">3단계 · <code>429 Too Many Requests</code> 만났을 때 확인 순서</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h5 class="panel-label">점검 순서</h5>
+                <p><code>429</code>가 뜨면 키를 새로 하나 더 만드는 것부터 하기 전에 아래 3가지를 먼저 봅니다.</p>
+                <ol>
+                  <li><strong>프로젝트 단위인지 확인</strong>: Gemini 한도는 <strong>API 키가 아니라 프로젝트 단위</strong>입니다. 같은 프로젝트에서 키를 2개 만들어도 한도는 늘어나지 않습니다.</li>
+                  <li><strong>AI Studio에서 RPM · TPM · RPD 확인</strong>: 분당 요청(RPM), 분당 토큰(TPM), 일일 요청(RPD) 중 어느 쪽이 먼저 닿았는지 프로젝트 화면에서 확인합니다. <em>(참고 예: <code>gemini-transcribe-1</code>은 무료 30 RPM · 100K TPM · 300 RPD)</em></li>
+                  <li><strong>초기화 시각 확인</strong>: RPD(일일 한도)는 <strong>태평양 시간(PT) 자정</strong>에 초기화됩니다. 한국 시간(KST) 기준으로는 <strong>오후 5시(표준시) / 오후 4시(서머타임)</strong>입니다.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="warn-title" id="warnings">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">03 · 놓치기 쉬운 주의점</p>
+            <h2 id="warn-title">놓치기 쉬운 주의점 3가지</h2>
+            <p class="lead">키를 받은 뒤 실제 서비스에 붙이기 전에 아래 세 가지를 먼저 확인하세요.</p>
+          </div>
+
+          <article class="day-block" id="warn1">
+            <div class="day-head">
+              <span class="day-chip">주의 ①</span>
+              <span class="date">데이터 사용</span>
+            </div>
+            <h3 class="warn-title">① 무료 등급 데이터는 제품 개선에 사용됨</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <p>공식 문서 기준, 무료 등급(Free Tier)의 <strong>입력·출력 데이터는 Google 제품 개선에 사용</strong>됩니다. 주민번호, 계좌·카드번호, 회사 기밀 문서, 고객 개인정보는 절대 무료 등급에 넣지 마세요.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="warn2">
+            <div class="day-head">
+              <span class="day-chip">주의 ②</span>
+              <span class="date">미지원 기능</span>
+            </div>
+            <h3 class="warn-title">② 미지원 기능 구분 (Batch API · 그라운딩)</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <ul class="cmp-list">
+                  <li><strong>Batch API</strong>: 무료 등급 미제공</li>
+                  <li><strong>Google Search 그라운딩</strong>: 무료 등급 미제공</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="warn3">
+            <div class="day-head">
+              <span class="day-chip">주의 ③</span>
+              <span class="date">Context caching</span>
+            </div>
+            <h3 class="warn-title">③ Context caching — 공식 문서 간 표기 충돌 (주의!)</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h5 class="panel-label">2026-12-30 직접 확인 당시</h5>
+                <p>Google 공식 문서 안에서도 설명이 엇갈립니다.</p>
+                <ul class="cmp-list">
+                  <li>가격 페이지 <strong>모델 표의 Free Tier 칸</strong>: <code>3.8 Flash</code> 등에 <strong><code>Free of charge</code></strong>로 표기</li>
+                  <li>같은 페이지 <strong>상단 플랜 안내</strong>: <strong>유료(Paid) 기능</strong>으로 표기</li>
+                </ul>
+              </div>
+              <div class="panel full">
+                <h5 class="panel-label">권장</h5>
+                <p>실제 서비스에 Context caching을 붙일 계획이라면 <strong>AI Studio의 현재 프로젝트 과금/한도 화면</strong>을 직접 확인한 뒤 사용하세요.</p>
+              </div>
+            </div>
+          </article>
+          <p class="formula"><strong>정리:</strong> 무료 등급은 ‘결제 없이 시작’할 수 있지만, 데이터 사용·미지원 기능·문서 표기 충돌은 공식 문서에서 다시 확인해야 합니다. (2026-12-30 기준)</p>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="check-title" id="checklist">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">04 · 복사 체크리스트</p>
+            <h2 id="check-title">복사해 쓸 체크리스트 5개</h2>
+            <p class="lead">키를 받기 전·요청을 보내기 전에 아래 다섯 줄만 확인하면 대부분의 실수를 피할 수 있습니다.</p>
+          </div>
+          <div class="check-card">
+            <ul class="check-list">
+              <li>API 키를 코드·GitHub 공개 저장소에 올리지 않고 환경변수로 분리했다</li>
+              <li>입력·출력에 개인정보·기밀·고객 데이터가 없다</li>
+              <li><code>429</code> 발생 시 키를 늘리지 않고 <strong>프로젝트 단위 RPM/TPM/RPD</strong>를 먼저 봤다</li>
+              <li>일일 한도(RPD) 초기화 시각이 <strong>태평양 시간 자정(한국 오후 4~5시)</strong>임을 기억한다</li>
+              <li>Context caching·Batch API·그라운딩 사용 전 공식 문서 원문을 다시 확인했다</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="next-title" id="next">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">05 · 다음 화 예고</p>
+            <h2 id="next-title">다음 화 예고 (1주차 수~목)</h2>
+            <p class="lead">월요일 13개 총정리, 화요일 Gemini에 이어 수·목요일에는 다른 무료 API를 파고듭니다.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card next-block">
+              <div>
+                <h3>수(01-06) · Groq Cloud API</h3>
+                <p><code>10 RPM / 100 RPD</code> 실전과 <code>x-ratelimit-*</code> 헤더 확인법</p>
+              </div>
+              <span class="tag mint">01-06</span>
+            </article>
+            <article class="card next-block">
+              <div>
+                <h3>목(01-07) · OpenRouter <code>:free</code></h3>
+                <p><code>50회</code> vs <code>1,000회</code>(9~10크레딧) 차이 확인법</p>
+              </div>
+              <span class="tag lilac">01-07</span>
+            </article>
+          </div>
+          <div class="next-actions">
+            <a class="button button-primary" href="../data/free-ai-limits.html">무료 AI·API 한도 표 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button button-line" href="free-ai-api-13.html">월요일 13개 총정리 보기 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="week1-plan.html">1주차 7편 목차 보기 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="source-line">출처 · 2026-12-30 Google 공식 가격·요금제 문서 직접 확인 · 전체 인터랙티브 표: <a href="../data/free-ai-limits.html" style="text-decoration:underline;text-underline-offset:3px">제로랩 무료 AI·API 한도 표</a> · 원본 데이터: <code>data/free-ai-limits.json</code></p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <span class="footer-brand">ZeroLab · 0원 실전 도구 &amp; AI·서식 허브</span>
+      <span class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="week1-plan.html">1주차 7편 목차</a>
+        <a href="../data/free-ai-limits.html">무료 AI·API 한도 표</a>
+      </span>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-copy"));
+        if (!el) return;
+        var text = el.textContent;
+        function done() {
+          btn.textContent = "복사됨";
+          setTimeout(function () { btn.textContent = "복사"; }, 1400);
+        }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          } catch (e) {
+            btn.textContent = "복사 불가";
+            setTimeout(function () { btn.textContent = "복사"; }, 1400);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
