@@ -324,7 +324,7 @@
             <h3 class="warn-title">③ OpenRouter 한도 안이어도 업스트림 <code>429</code> 가능</h3>
             <div class="day-grid">
               <div class="panel full">
-                <p>내 일일 한도(<code>50</code> / <code>1,000 RPD</code>)가 남아 있어도, 뒤쪽 <strong>업스트림 제공자 한도</strong> 때문에 <code>429 Too Many Requests</code>가 날 수 있습니다. 자동화에서는 다른 <code>:free</code> 모델로 fallback 하거나 짧은 대기 후 재시도하는 편이 안전합니다.</p>
+                <p>내 일일 한도(<code>50</code> / <code>1,000 RPD</code>)가 남아 있어도, 뒤쪽 <strong>업스트림 제공자 한도</strong> 때문에 <code>429 Too Many Requests</code>가 날 수 있습니다. 자동화에서는 다른 <code>:free</code> 모델로만 fallback 하거나 짧은 대기 후 재시도하는 편이 안전합니다.</p>
               </div>
             </div>
           </article>
