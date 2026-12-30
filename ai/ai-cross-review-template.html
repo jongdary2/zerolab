@@ -150,7 +150,7 @@
           <a class="back-link" href="index.html">← AI · 에이전트 허브</a>
           <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ZERO LAB AI · ARTICLE 09 · AI CROSS-REVIEW TEMPLATE</div>
           <h1 id="post-title">AI 1개로 끝내지 마세요<br><span>PR #1~#8 교차검수</span>가 잡은 오류와 지시문 템플릿</h1>
-          <p>ZeroLab 저장소에서 <strong>PR #1부터 #8까지 8개</strong>를 올리며 <strong>작성 AI 1곳 + 검수 AI 1곳</strong>으로 역할을 나눠 봤습니다. 막연히 “어때요?”라고 묻는 대신 <strong>4개 검수 항목과 2택 판정 형식</strong>을 고정한 지시문으로 바꾸자, 놓쳤던 오류가 실제로 잡혔습니다. 오늘 그대로 복사해 쓸 수 있는 템플릿과 운영 기록을 정리했습니다.</p>
+          <p>ZeroLab 저장소에서 <strong>PR #1부터 #8까지 8개</strong>를 올리며 <strong>작성 AI 1곳 + 검수 AI 1곳</strong>으로 역할을 나눠 봤습니다. 막연히 “어때요?”라고 묻지 않고 <strong>4개 검수 항목과 2택 판정 형식</strong>을 고정한 지시문으로 검수했고, 그 과정에서 놓쳤던 오류가 실제로 잡혔습니다. 오늘 그대로 복사해 쓸 수 있는 템플릿과 운영 기록을 정리했습니다.</p>
           <p class="data-meta"><strong>확인일: 2026-12-31</strong> · <strong>ZeroLab 실제 PR #1~#8 운영 기록 기반</strong></p>
           <div class="data-hero-stats" aria-label="이 글 요약">
             <span class="stat-chip"><b>8</b>PR 운영 기록</span>
@@ -174,23 +174,29 @@
             <h2 id="summary-title">한눈에 요약 — AI 1개로 끝내지 말고, 판정 형식을 고정한 두 번째 AI로 검수</h2>
           </div>
           <div class="post-copy">
-            <p>2026-12-30~31 사이 ZeroLab 저장소에서 <strong>PR #1부터 #8까지 8개</strong>를 올리며, <strong>작성 AI 1곳 + 검수 AI 1곳</strong>으로 역할을 분리해 봤습니다. 첫 두 PR은 검수에서 걸렸고, 지시문을 4개 항목 + 2택 판정 형식으로 고정한 뒤로는 6개 연속 첫 검수에서 <code>머지 가능</code> 판정을 받았습니다.</p>
+            <p>2026-12-30~31 사이 ZeroLab 저장소에서 <strong>PR #1부터 #8까지 8개</strong>를 올리며, <strong>작성 AI 1곳 + 검수 AI 1곳</strong>으로 역할을 분리해 봤습니다. 같은 형식으로 봐도 첫 두 PR(#1~#2)은 고칠 것이 나왔고, PR #3부터 6개(#3~#8)는 첫 검수에서 <code>머지 가능</code> 판정을 받았습니다(매번 보완 <strong>1~3건</strong>).</p>
           </div>
-          <div class="grid-3" style="margin-top:20px">
+          <div class="grid-2" style="margin-top:20px">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
-              <h3>PR #1~#2 · 첫 검수 <code>수정 후 머지 권장</code></h3>
-              <p>첫 검수에서 <strong><code>수정 후 머지 권장</code></strong> 판정을 받아 팩트·표현·보안 가드를 보완한 뒤 재검수에서 통과해 머지했습니다.</p>
-              <div class="tag-row"><span class="tag peach">수정 후 머지 권장</span><span class="tag">보완 후 통과</span></div>
+              <h3>PR #1 · 첫 검수 <code>수정 후 머지 권장</code> → 재검수 <code>머지 가능</code></h3>
+              <p>첫 검수에서 <strong><code>수정 후 머지 권장</code></strong> 판정을 받아 팩트·표현·보안 가드를 보완했고, <strong>재검수</strong>(<code>afca718</code>)에서 <code>머지 가능</code> 판정을 받은 뒤 머지했습니다.</p>
+              <div class="tag-row"><span class="tag peach">수정 후 머지 권장</span><span class="tag mint">재검수 후 머지 가능</span></div>
             </article>
             <article class="card">
               <span class="num" aria-hidden="true">2</span>
-              <h3>PR #3~#8 · 6개 연속 첫 검수 <code>머지 가능</code></h3>
-              <p>6개 PR 모두 첫 검수에서 <strong><code>머지 가능</code></strong> 판정을 받았습니다. 단, 매번 작은 보완 <strong>1~2건</strong>은 발견돼 반영했습니다.</p>
-              <div class="tag-row"><span class="tag mint">머지 가능</span><span class="tag">6개 연속</span></div>
+              <h3>PR #2 · 첫 검수 <code>수정 후 머지 권장</code> → 지적 반영 후 머지</h3>
+              <p>첫 검수에서 <strong><code>수정 후 머지 권장</code></strong> 판정을 받았고, 지적 사항을 반영한 뒤 <strong>재검수 없이</strong> 머지했습니다. 요청문은 PR #1과 같은 4개 항목 + 2택 판정 형식이었습니다.</p>
+              <div class="tag-row"><span class="tag peach">수정 후 머지 권장</span><span class="tag">재검수 없이 머지</span></div>
             </article>
             <article class="card">
               <span class="num" aria-hidden="true">3</span>
+              <h3>PR #3~#8 · 6개 연속 첫 검수 <code>머지 가능</code></h3>
+              <p>6개 PR 모두 첫 검수에서 <strong><code>머지 가능</code></strong> 판정을 받았습니다. 단, 매번 작은 보완 <strong>1~3건</strong>은 발견돼 반영했습니다.</p>
+              <div class="tag-row"><span class="tag mint">머지 가능</span><span class="tag">6개 연속</span><span class="tag">보완 1~3건</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">4</span>
               <h3>핵심 교훈 · “어때요?” 대신 4개 항목 + 판정 형식</h3>
               <p>검수 AI에게 막연히 묻는 대신 <strong>4개 검수 항목</strong>과 판정 형식을 고정하니, 놓쳤던 오류를 정확히 짚어 냈습니다.</p>
               <div class="tag-row"><span class="tag lilac">4개 항목</span><span class="tag">2택 판정</span></div>
