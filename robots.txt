@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jongdary2.github.io/zerolab/sitemap.xml
