@@ -141,6 +141,58 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="week2-batch-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">WEEK 2 · BATCH 5 · 2026-12-31</p>
+          <h2 id="week2-batch-title">2주차 수~일 5편 — Cerebras·LinkBox·0원 ERP·Mistral/HF·총정리</h2>
+          <p class="lead">2주차 수요일부터 일요일까지 <strong>5편을 한 묶음</strong>으로 올렸습니다. 제목·요약·바로가기입니다. 화요일 <a href="ai-cross-review-template.html" style="text-decoration:underline">AI 교차검수 지시문 템플릿</a>은 바로 위 섹션에 있습니다.</p>
+        </div>
+        <div class="grid-2">
+        <article class="week-card">
+          <div class="day-row"><span class="day-badge"><b>수</b>01.13 · WED</span><span class="tag mint">Cerebras</span></div>
+          <h3>Cerebras Free Trial $5(30일) · inkling-2-small 종료 예정일과 429 피하기</h3>
+          <p>Cerebras는 영구 무료 등급이 없고, 검증된 결제수단을 등록하면 지급 후 30일 만료되는 $5 무료 크레딧을 줍니다. gpt-oss-120b 5 RPM·30K uncached TPM·1M TPD 등 모델별 한도, 요청 전 출력 토큰을 예약해 429가 나는 구조와 max_completion_tokens 팁, inkling-2-small의 2027-01-13 이후 제공 여부 당일 재확인 표기를 정리했습니다.</p>
+          <p class="kw">타깃 키워드 · Cerebras 무료 크레딧, Cerebras 429, max_completion_tokens</p>
+          <a class="more" href="cerebras-trial-token-tips.html">본문 바로 보기 →</a>
+        </article>
+        <article class="week-card">
+          <div class="day-row"><span class="day-badge"><b>목</b>01.14 · THU</span><span class="tag gray">LinkBox</span></div>
+          <h3>0원 링크 보관함(LinkBox v1.1) 제작기 — GitHub Pages + Supabase 실배포와 시행착오</h3>
+          <p>GitHub Pages(정적 프런트) + Supabase Free(인증·동기화)로 0원 PWA 링크 보관함 LinkBox v1.1을 만들어 실배포한 기록입니다. IndexedDB 임시·영구 2축 구조, 입력 경로 4가지(iPhone 단축어·Android 공유 타깃·북마크 HTML/JSON 가져오기·직접 입력), 8자리 OTP 로그인, 매직링크 404 경로 오류와 1주 비활성 주의를 담았습니다.</p>
+          <p class="kw">타깃 키워드 · 0원 링크 보관함, GitHub Pages Supabase, PWA 링크 저장</p>
+          <a class="more" href="linkbox-zero-cost-stack.html">본문 바로 보기 →</a>
+        </article>
+        <article class="week-card">
+          <div class="day-row"><span class="day-badge"><b>금</b>01.15 · FRI</span><span class="tag gray">0원 ERP</span></div>
+          <h3>구글 시트 + Apps Script 0원 ERP 시작법 — 무료 서식 600종 다음 단계</h3>
+          <p>엑셀·한글 서식 한 장을 넘어 거래처·품목·발주·재고·미수가 연결되면 구글 시트(DB) + Apps Script(웹앱)로 0원 ERP를 시작합니다. 5개 시트 분리, 입력 항목 3~5개의 모바일 폼, 안전장치 3가지(PIN·안전재고·일일 요약), 무료 서식에서 넘어가는 순서와 체크리스트 4개를 담았습니다.</p>
+          <p class="kw">타깃 키워드 · 구글 시트 ERP, Apps Script 웹앱, 0원 재고관리</p>
+          <a class="more" href="sheets-erp-starter-guide.html">본문 바로 보기 →</a>
+        </article>
+        <article class="week-card">
+          <div class="day-row"><span class="day-badge"><b>토</b>01.16 · SAT</span><span class="tag gray">Mistral·HF</span></div>
+          <h3>무료라 적혔지만 실제로 막히는 2곳 — Mistral Free(HTTP 402) · Hugging Face(크레딧 0)</h3>
+          <p>‘Free tier 있음’이라고 적혀 있어도 API 키로 호출하면 첫 요청부터 막히는 곳이 있습니다. 2026-12-30 공식 문서 기준 Mistral AI(무료 모드 API 키 → HTTP 402·코드 2314)와 Hugging Face Inference Providers(무료 크레딧 0)의 오해 2가지, 무료 등급·플랜으로 시작할 대안 4곳, 체크리스트 4개를 정리했습니다.</p>
+          <p class="kw">타깃 키워드 · Mistral API 402, Hugging Face 무료 크레딧, 무료 API 안 됨</p>
+          <a class="more" href="free-tier-gotchas-mistral-hf.html">본문 바로 보기 →</a>
+        </article>
+        <article class="week-card">
+          <div class="day-row"><span class="day-badge"><b>일</b>01.17 · SUN</span><span class="tag mint">2주차 총정리</span></div>
+          <h3>제로랩 2주차 총정리 — 무료 데이터 1·2호 연동과 3주차 예고</h3>
+          <p>2주차 월~일 7편을 한 표로 연결한 완주 허브입니다. 무료 데이터 1호(AI·API 13종 한도 표)와 2호(실무 복붙 프롬프트 20선) 연동, 정기 점검 루틴(2027-01-06 1호 재확인), 3주차 예고 후보 3가지, 주간 점검 체크리스트 4개를 담았습니다.</p>
+          <p class="kw">타깃 키워드 · 제로랩 2주차, 무료 데이터 2호, 3주차 예고</p>
+          <a class="more" href="week2-roundup-2027-01.html">본문 바로 보기 →</a>
+        </article>
+        </div>
+        <div class="hero-actions" style="margin-top:24px">
+          <a class="button button-primary" style="color:#101b2d" href="week2-roundup-2027-01.html">2주차 총정리 읽기 <span aria-hidden="true">→</span></a>
+          <a class="button" style="border-color:#d8dfdb;background:#fff" href="ai-cross-review-template.html">2주차 화요일 · 교차검수 템플릿</a>
+          <a class="button" style="border-color:#d8dfdb;background:#fff" href="week1-plan.html">1주차 7편 목차</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="schedule-title">
       <div class="wrap">
         <div class="section-head">
@@ -238,6 +290,7 @@
         </div>
       </div>
     </section>
+
   </main>
   <footer class="site-footer">
     <div class="footer-row wrap">

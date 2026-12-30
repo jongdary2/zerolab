@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>0원 링크 보관함(LinkBox v1.1) 제작기 — GitHub Pages + Supabase 실배포와 시행착오 (2026-12-31 기준) | ZeroLab</title>
+  <meta name="description" content="GitHub Pages(정적 프런트) + Supabase Free(인증·동기화) 조합으로 0원 PWA 링크 보관함 LinkBox v1.1을 만들어 실배포한 기록입니다. IndexedDB 임시·영구 2축 구조, 입력 경로 4가지, 8자리 OTP 로그인, 매직링크 404 경로 오류와 1주 비활성 주의, 점검 체크리스트 4개를 정리했습니다.">
+  <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/linkbox-zero-cost-stack.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZeroLab">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="0원 링크 보관함(LinkBox v1.1) 제작기 — GitHub Pages + Supabase 실배포와 시행착오 (2026-12-31 기준) | ZeroLab">
+  <meta property="og:description" content="2026-12-31 — GitHub Pages + Supabase Free로 만든 0원 PWA 링크 보관함 LinkBox v1.1 실배포 기록. 매직링크 404 경로 오류, 1주 비활성 주의, 0원 풀스택 체크리스트 4개.">
+  <meta property="og:url" content="https://jongdary2.github.io/zerolab/ai/linkbox-zero-cost-stack.html">
+  <meta property="og:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroLab — 0원 링크 보관함(LinkBox v1.1) 제작기 (2026-12-31 기준)">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:modified_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="0원 링크 보관함(LinkBox v1.1) 제작기 — GitHub Pages + Supabase 실배포와 시행착오 (2026-12-31 기준) | ZeroLab">
+  <meta name="twitter:description" content="2026-12-31 — GitHub Pages + Supabase Free로 만든 0원 PWA 링크 보관함 LinkBox v1.1 실배포 기록. 매직링크 404 경로 오류, 1주 비활성 주의, 체크리스트 4개.">
+  <meta name="twitter:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "0원 링크 보관함(LinkBox v1.1) 제작기 — GitHub Pages + Supabase 실배포와 시행착오",
+    "description": "GitHub Pages(정적 프런트) + Supabase Free(인증·동기화) 조합으로 0원 PWA 링크 보관함 LinkBox v1.1을 만들어 실배포한 기록입니다. IndexedDB 임시·영구 2축 구조, 입력 경로 4가지, 8자리 OTP 로그인, 매직링크 404 경로 오류와 1주 비활성 주의, 점검 체크리스트 4개를 정리했습니다.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "inLanguage": "ko-KR",
+    "url": "https://jongdary2.github.io/zerolab/ai/linkbox-zero-cost-stack.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://jongdary2.github.io/zerolab/ai/linkbox-zero-cost-stack.html"
+    },
+    "image": "https://jongdary2.github.io/zerolab/assets/og-zerolab.png",
+    "author": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ZeroLab",
+      "url": "https://jongdary2.github.io/zerolab/"
+    },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "ZeroLab 홈",
+        "item": "https://jongdary2.github.io/zerolab/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI · 에이전트 실전",
+        "item": "https://jongdary2.github.io/zerolab/ai/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "0원 링크 보관함 LinkBox v1.1 제작기",
+        "item": "https://jongdary2.github.io/zerolab/ai/linkbox-zero-cost-stack.html"
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/phase1.css">
+  <style>
+    /* 이 글 전용 최소 스타일 — 공용 phase1.css 위에 덧붙입니다. */
+    .post-copy p { margin: 0 0 12px; color: #33415a; font-size: 15px; line-height: 1.8; }
+    .post-copy p:last-child { margin-bottom: 0; }
+    .post-copy strong { color: var(--ink); }
+    .formula { margin: 18px 0 0; padding: 14px 16px; border-left: 4px solid #47ad88; border-radius: 0 12px 12px 0; background: #eef4f0; color: #33415a; font-size: 14px; }
+    .formula strong { color: var(--ink); }
+    .formula a, .post-copy a, .source-line a, .footnote a, .panel a, .card p a, .check-card a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .post-copy code, .formula code, .check-card code, .source-line code, .card code, .panel p code, .footnote code, .card-link code { padding: 1px 6px; border-radius: 6px; background: #eef4f0; color: #1f5240; font-size: .92em; overflow-wrap: anywhere; }
+    .check-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+    .check-card .check-list { margin: 0; color: #33415a; font-size: 14.5px; line-height: 1.75; }
+    .check-card .check-list li + li { margin-top: 8px; }
+    .next-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .next-actions .button-line { border-color: #d8dfdb; background: #fff; color: var(--ink); }
+    .source-line { margin: 16px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .toc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font-size: 13.5px; line-height: 1.6; }
+    .toc-line strong { color: var(--ink); }
+    .toc-line a { color: #1f6b52; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .card .card-link { margin-top: 12px; font-size: 13.5px; line-height: 1.7; color: #33415a; }
+    .card .card-link a { color: #1f6b52; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .card .card-hint { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+    .panel h4.panel-label { margin: 0 0 8px; font-size: 13px; letter-spacing: .03em; color: #2f8a6b; }
+    .panel p strong { color: var(--ink); }
+    .panel ol { margin: 0; padding-left: 20px; font-size: 14px; color: #33415a; line-height: 1.75; }
+    .panel ol li + li { margin-top: 6px; }
+    .day-grid > .panel { min-width: 0; }
+    .warn-title { margin: 0 0 6px; font-size: 19px; line-height: 1.4; letter-spacing: -.03em; }
+    .footnote { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+    /* 코드 블록 — 모바일에서도 페이지가 넓어지지 않게 상자 안에서 가로 스크롤 */
+    .code-box { max-width: 100%; min-width: 0; margin: 14px 0 0; border-radius: 14px; background: #101b2d; overflow: hidden; }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-bottom: 1px solid #22324d; color: #9fb3c8; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    .code-head .copy-btn { position: static; flex: 0 0 auto; }
+    .code-box pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; color: #e8eef5; font-size: 12.5px; line-height: 1.75; white-space: pre; tab-size: 2; }
+    .code-box pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    @media (max-width: 640px) {
+      .code-box pre { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="../index.html" aria-label="ZeroLab 홈"><span class="brand-mark" aria-hidden="true">Z</span><span>ZeroLab</span></a>
+      <div class="nav-links">
+        <a href="../index.html#work">작업물</a>
+        <a href="../index.html#forms">무료 서식</a>
+        <a href="../index.html#downloads">통합 패키지</a>
+        <a href="../index.html#about">소개</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="../data/free-ai-limits.html">무료 데이터</a>
+      </div>
+      <a class="nav-cta" href="../data/free-ai-limits.html">무료 한도 표 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <section class="sub-hero" aria-labelledby="post-title">
+        <div class="inner wrap">
+          <a class="back-link" href="index.html">← AI · 에이전트 허브</a>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> ZERO LAB AI · ARTICLE 11 · LINKBOX ZERO-COST STACK</div>
+          <h1 id="post-title"><span>0원 링크 보관함(LinkBox v1.1)</span> 제작기 — GitHub Pages + Supabase 실배포와 시행착오</h1>
+          <p>여기저기 흩어진 링크를 한곳에 모으고 싶어서, <strong>GitHub Pages(정적 프런트) + Supabase Free(인증·동기화)</strong> 조합으로 0원 PWA 링크 보관함(<strong>LinkBox v1.1</strong>)을 만들어 실배포했습니다. 만들면서 실제로 부딪힌 시행착오 2가지와 0원 풀스택 점검 체크리스트를 그대로 기록합니다.</p>
+          <p class="data-meta"><strong>확인일: 2026-12-31</strong> · <strong>ZeroLab 실제 제작·배포 기록 기반</strong></p>
+          <div class="data-hero-stats" aria-label="이 글 요약">
+            <span class="stat-chip"><b>2축</b>임시 보관·영구 북마크</span>
+            <span class="stat-chip"><b>4가지</b>입력 경로</span>
+            <span class="stat-chip"><b>8자리</b>OTP 로그인</span>
+            <span class="stat-chip"><b>0원</b>GitHub Pages 호스팅</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#trials">시행착오 2가지 바로 가기 <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="free-static-hosting-compare.html">무료 정적 호스팅 3곳 비교</a>
+            <a class="button button-ghost" href="supabase-free-pause-backup-guide.html">Supabase Free 가이드</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="summary-title" id="summary">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">01 · 한눈에 요약</p>
+            <h2 id="summary-title">한눈에 요약 — GitHub Pages + Supabase Free로 만든 0원 PWA 링크 보관함</h2>
+          </div>
+          <div class="post-copy">
+            <p>서버를 빌리지 않고 <strong>정적 프런트(GitHub Pages)</strong>와 <strong>무료 백엔드(Supabase Free)</strong>만으로 링크 보관함을 만들었습니다. 로컬 저장은 <strong>임시 보관 / 영구 북마크 2축</strong>으로 나누고, 로그인은 <strong>8자리 OTP</strong>로 붙였습니다. 무엇을 0원으로 만들었는지 먼저 정리합니다.</p>
+          </div>
+          <div class="grid-2" style="margin-top:20px">
+            <article class="card">
+              <span class="num" aria-hidden="true">1</span>
+              <h3>로컬 저장 축 — <code>임시 보관 / 영구 북마크 2축 구조</code></h3>
+              <p>IndexedDB 기반으로 <strong>임시 보관</strong>과 <strong>영구 북마크</strong>를 나눠 저장합니다. 링크를 일단 던져 두고, 남길 것만 영구 북마크로 옮기는 흐름입니다.</p>
+              <div class="tag-row"><span class="tag mint">IndexedDB</span><span class="tag">2축 구조</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">2</span>
+              <h3>입력 경로 4가지 — <code>단축어 · 공유 · 가져오기 · 직접 입력</code></h3>
+              <p>iPhone 단축어(<code>?add=URL</code>) · Android 공유 타깃(<code>share_target</code>) · 북마크 HTML/JSON 가져오기 · 직접 입력. 기기에서 링크를 보내는 길을 네 갈래로 열어 뒀습니다.</p>
+              <div class="tag-row"><span class="tag lilac">?add=URL</span><span class="tag">share_target</span><span class="tag">HTML/JSON 가져오기</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">3</span>
+              <h3>동기화·로그인 — <code>Supabase Free + 8자리 OTP</code></h3>
+              <p>여러 기기에서 같은 링크를 보려면 백엔드가 필요합니다. <strong>Supabase Free</strong>와 SMTP 기반 <strong>8자리 OTP 로그인</strong>으로 동기화를 붙였습니다.</p>
+              <div class="tag-row"><span class="tag mint">Supabase Free</span><span class="tag">OTP 8자리</span></div>
+            </article>
+            <article class="card">
+              <span class="num" aria-hidden="true">4</span>
+              <h3>호스팅 — <code>GitHub Pages (0원, 공개 저장소)</code></h3>
+              <p>정적 프런트는 <strong>GitHub Pages</strong>에 올렸습니다. 카드 없이 0원으로 시작했고, 대신 서브 경로(<code>/레포명/</code>) 배포라는 조건을 안고 갔습니다.</p>
+              <div class="tag-row"><span class="tag peach">서브 경로 배포</span><span class="tag">0원</span></div>
+            </article>
+          </div>
+          <p class="formula"><strong>한 줄 요약:</strong> GitHub Pages(정적 프런트) + Supabase Free(인증·동기화) + IndexedDB(임시·영구 2축)로 링크 보관함을 0원에 실배포했습니다. 핵심은 <strong>서브 경로 기준 경로 설정</strong>과 <strong>무료 DB의 1주 비활성·자동 백업 없음 대비</strong>입니다.</p>
+          <nav class="toc-line" aria-label="이 글의 섹션 목차">
+            <strong>섹션 바로가기</strong>
+            <a href="#trials">시행착오 2가지</a>
+            <a href="#checklist">점검 체크리스트</a>
+            <a href="#related">바로 쓰기</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="trials-title" id="trials">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">02 · 만들면서 부딪힌 시행착오</p>
+            <h2 id="trials-title">만들면서 부딪힌 시행착오 2가지</h2>
+            <p class="lead">0원 스택에서 실제로 막혔던 두 지점과, 그것을 어떻게 고쳤는지입니다.</p>
+          </div>
+
+          <article class="day-block" id="trial1">
+            <div class="day-head">
+              <span class="day-chip">시행착오 ①</span>
+              <span class="date">매직링크 404 경로 오류 → v1.1.1 수정</span>
+            </div>
+            <h3 class="warn-title">① 매직링크 404 경로 오류 → v1.1.1 수정</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">무슨 일이 있었나</h4>
+                <p>GitHub Pages는 서브 경로(<code>/linkbox/</code>)에 올라가는 경우가 많습니다. 로그인 리다이렉트·매직링크 경로를 루트(<code>/</code>) 기준으로 잡았더니 <strong>404 오류</strong>가 났습니다.</p>
+              </div>
+              <div class="panel full">
+                <h4 class="panel-label">어떻게 고쳤나</h4>
+                <p>실제 배포 경로에 맞춰 리다이렉트·매직링크 경로를 수정한 뒤에야 정상 동작했습니다(<strong>v1.1.1</strong>). 같은 이유로 <code>manifest</code>·<code>service worker</code> 경로도 서브 경로 기준으로 함께 점검했습니다.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-block" id="trial2">
+            <div class="day-head">
+              <span class="day-chip">시행착오 ②</span>
+              <span class="date">저장공간 분리 · 1주 비활성 주의</span>
+            </div>
+            <h3 class="warn-title">② 브라우저 저장공간 분리 &amp; 1주 비활성 주의</h3>
+            <div class="day-grid">
+              <div class="panel full">
+                <h4 class="panel-label">기기·브라우저별 저장소 분리</h4>
+                <p>크롬·사파리·인앱 브라우저는 로컬 IndexedDB가 서로 따로 놉니다. <strong>여러 기기에서 같은 링크를 보려면 동기화 백엔드가 필수</strong>입니다.</p>
+              </div>
+              <div class="panel full">
+                <h4 class="panel-label">무료 DB 특성 — 1주 비활성·자동 백업 없음</h4>
+                <p>Supabase Free는 <strong>1주일 비활성 자동 일시정지</strong>, <strong>자동 백업·PITR 없음</strong>을 전제로 써야 합니다. 그래서 내보내기(백업)와 상태 점검을 함께 가져갔습니다.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="check-title" id="checklist">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">03 · 복사해 쓸 0원 풀스택 점검 체크리스트</p>
+            <h2 id="check-title">복사해 쓸 0원 풀스택 점검 체크리스트 4개</h2>
+            <p class="lead">GitHub Pages + Supabase Free 조합으로 배포하기 전에 아래 네 줄만 확인하세요.</p>
+          </div>
+          <div class="check-card">
+            <ul class="check-list">
+              <li>GitHub Pages <strong>서브 경로(<code>/레포명/</code>) 기준</strong>으로 리다이렉트·manifest·service worker 경로를 맞췄다</li>
+              <li>클라이언트 코드에는 <strong>공개용 키만</strong> 넣고 비밀/관리자 키(<code>service_role</code>)는 저장소에 올리지 않았다</li>
+              <li>무료 DB의 <strong>1주일 비활성 일시정지</strong>와 <strong>자동 백업 없음</strong>에 대비해 내보내기(백업) 기능을 뒀다</li>
+              <li><strong>모바일 실기기(iOS 단축어·Android 공유)</strong>에서 실제 저장 동작을 따로 확인했다</li>
+            </ul>
+          </div>
+          <div class="code-box">
+            <div class="code-head"><span>text · 0원 풀스택 점검 체크리스트 (복사용)</span><button class="copy-btn" type="button" data-copy="linkbox-checklist">복사</button></div>
+            <pre><code id="linkbox-checklist">- [ ] GitHub Pages 서브 경로(/레포명/) 기준으로 리다이렉트·manifest·service worker 경로를 맞췄다
+- [ ] 클라이언트 코드에는 공개용 키만 넣고 비밀/관리자 키(service_role)는 저장소에 올리지 않았다
+- [ ] 무료 DB의 1주일 비활성 일시정지와 자동 백업 없음에 대비해 내보내기(백업) 기능을 뒀다
+- [ ] 모바일 실기기(iOS 단축어·Android 공유)에서 실제 저장 동작을 따로 확인했다</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="related-title" id="related">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">04 · 바로 쓰기</p>
+            <h2 id="related-title">바로 쓰기 — 함께 보면 좋은 제로랩 자료</h2>
+            <p class="lead">이 글의 스택을 고를 때 함께 보는 1주차 가이드입니다.</p>
+          </div>
+          <div class="grid-2">
+            <article class="card">
+              <h3>1주차 토요일 — 무료 정적 호스팅 3곳 비교</h3>
+              <p>GitHub Pages·Cloudflare Pages·Vercel Hobby를 “무엇을 금지하는가” 기준으로 비교했습니다. GitHub Pages는 온라인 비즈니스·상거래·SaaS 호스팅이 금지입니다.</p>
+              <p class="card-link"><a href="free-static-hosting-compare.html">free-static-hosting-compare.html — 비교표 보기 →</a></p>
+            </article>
+            <article class="card">
+              <h3>1주차 일요일 — Supabase Free 무료 한도 실전</h3>
+              <p>$0/월 포함량과 진짜 제약인 <strong>1주 비활성 일시정지</strong>·무료 플랜 자동 백업·PITR 없음에 대한 대응법 3가지입니다.</p>
+              <p class="card-link"><a href="supabase-free-pause-backup-guide.html">supabase-free-pause-backup-guide.html — 가이드 읽기 →</a></p>
+            </article>
+            <article class="card">
+              <h3>무료 데이터 1호 — 무료 AI·API 한도 표</h3>
+              <p>무료 백엔드·무료 정적 호스팅을 포함한 13개 서비스의 무료 한도·카드 필요 여부·주의점을 검색·필터로 봅니다.</p>
+              <p class="card-link"><a href="../data/free-ai-limits.html">../data/free-ai-limits.html — 한도 표 보기 →</a></p>
+            </article>
+            <article class="card">
+              <h3>AI · 에이전트 허브 · 1주차 7편 목차</h3>
+              <p>AI · 에이전트 실전 노트 전체와 1주차 7편(월~일) 편성표를 한곳에서 봅니다.</p>
+              <p class="card-link"><a href="index.html">index.html — AI · 에이전트 허브 →</a> · <a href="week1-plan.html">week1-plan.html — 1주차 7편 목차 →</a></p>
+            </article>
+          </div>
+          <div class="next-actions">
+            <a class="button button-primary" style="color:#101b2d" href="free-static-hosting-compare.html">무료 정적 호스팅 3곳 비교 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="supabase-free-pause-backup-guide.html">Supabase Free 가이드 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="../data/free-ai-limits.html">무료 AI·API 한도 표 <span aria-hidden="true">→</span></a>
+            <a class="button button-line" href="index.html">AI · 에이전트 허브 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="source-line">출처 · ZeroLab 실제 제작·배포 기록 기반(2026-12-31) · 개인정보·키·프로젝트 식별자 미포함 · 확인일 2026-12-31</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row wrap">
+      <span class="footer-brand">ZeroLab · 0원 실전 도구 &amp; AI·서식 허브</span>
+      <span class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="index.html">AI · 에이전트</a>
+        <a href="week1-plan.html">1주차 7편 목차</a>
+        <a href="../data/free-ai-limits.html">무료 AI·API 한도 표</a>
+        <a href="../data/prompts.html">프롬프트 20선 뷰어</a>
+      </span>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-copy"));
+        if (!el) return;
+        var text = el.textContent;
+        function done() {
+          btn.textContent = "복사됨 ✓";
+          setTimeout(function () { btn.textContent = "복사"; }, 1600);
+        }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          } catch (e) {
+            btn.textContent = "복사 불가";
+            setTimeout(function () { btn.textContent = "복사"; }, 1600);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
