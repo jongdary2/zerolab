@@ -155,7 +155,7 @@
         <article class="week-card">
           <div class="day-row"><span class="day-badge"><b>수</b>01.06 · WED</span><span class="tag gray">글 3</span></div>
           <h3>Groq Cloud API 무료 한도 실전 — 10 RPM·100 RPD와 x-ratelimit-* 헤더 확인법</h3>
-          <p>하루 100회는 ‘배치 작업’이 아니라 ‘대화형 점검’에 맞는 양 — 요청을 모아 보내는 대신 작은 단위로 나눠 쓰는 설계. 실행 단계: 키 발급 → 첫 요청 → 429 응답 헤더(x-ratelimit-*) 확인.</p>
+          <p>한도는 API 키를 늘려도 그대로인 ‘조직 단위’ — 문서 표는 ‘높은 수준 요약’이니 콘솔 Limits에서 내 조직 한도를 먼저 보고, 첫 요청은 curl -i로 x-ratelimit-* 헤더까지 확인. 실행 단계: 키 발급 → 콘솔 Limits 확인 → curl -i 헤더로 429 원인 구분.</p>
           <p class="kw">타깃 키워드 · Groq 무료 한도, Groq 429, gpt-oss-120b 무료</p>
           <a class="more" href="groq-api-rate-limits-guide.html">글 3 본문 바로 보기 →</a>
           <a class="more" href="week1-plan.html#wed" style="padding-top:2px">검증 체크리스트·OSMU 보기 →</a>

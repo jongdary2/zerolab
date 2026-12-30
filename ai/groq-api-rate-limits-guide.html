@@ -271,11 +271,11 @@
                 <h4 class="panel-label">응답 헤더에서 먼저 읽을 값</h4>
                 <p><code>429 Too Many Requests</code>는 <strong>RPM · RPD · TPM · TPD 중 어느 한도든 먼저 닿으면</strong> 발생합니다. 응답 헤더에서 아래 값을 먼저 읽으면 원인이 바로 갈립니다.</p>
                 <ul class="cmp-list">
-                  <li><code>x-ratelimit-remaining-requests</code> / <code>x-ratelimit-reset-requests</code>: 남은 <strong>요청 수(RPD)</strong>와 초기화까지 남은 시간</li>
-                  <li><code>x-ratelimit-remaining-tokens</code> / <code>x-ratelimit-reset-tokens</code>: 남은 <strong>토큰 수(TPM)</strong>와 초기화까지 남은 시간</li>
+                  <li><code>x-ratelimit-limit-requests</code> / <code>x-ratelimit-remaining-requests</code> / <code>x-ratelimit-reset-requests</code>: <strong>요청 한도 창</strong>의 상한·남은 수·초기화까지 남은 시간</li>
+                  <li><code>x-ratelimit-limit-tokens</code> / <code>x-ratelimit-remaining-tokens</code> / <code>x-ratelimit-reset-tokens</code>: <strong>토큰 한도 창</strong>의 상한·남은 수·초기화까지 남은 시간</li>
                   <li><code>retry-after</code> (<code>429</code> 응답 시): 다시 호출하기 전 기다려야 할 시간(초)</li>
                 </ul>
-                <p class="footnote">정확한 헤더 목록과 제공 여부는 모델·시점에 따라 달라질 수 있으니, 실제 <code>curl -i</code> 출력과 <a href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">공식 Rate Limits 문서</a>를 기준으로 확인하세요.</p>
+                <p class="footnote">헤더 이름에는 분(RPM·TPM)·일(RPD·TPD) 구분이 없으니, 헤더 값만으로 단정하지 말고 콘솔 Limits의 분·일 한도 값과 맞춰 어느 한도 창의 값인지 판단하세요. 정확한 헤더 목록과 제공 여부는 모델·시점에 따라 달라질 수 있으니, 실제 <code>curl -i</code> 출력과 <a href="https://console.groq.com/docs/rate-limits" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;word-break:break-all">공식 Rate Limits 문서</a>를 기준으로 확인하세요.</p>
               </div>
             </div>
           </article>
