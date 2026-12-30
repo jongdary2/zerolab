@@ -9,10 +9,14 @@
   <link rel="canonical" href="https://jongdary2.github.io/zerolab/ai/index.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ZeroLab">
+  <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="AI · 에이전트 실전 — 0원 실전 노트 | ZeroLab">
   <meta property="og:description" content="가입·결제·팝업 없이 바로 쓰는 0원 AI·에이전트 실전 노트. 공식 문서로 검증한 무료 AI·API 한도, 5칸 표준 글 템플릿, 1주차 7편(월~일) 편성표를 한곳에 모았습니다.">
   <meta property="og:url" content="https://jongdary2.github.io/zerolab/ai/index.html">
   <meta property="og:image" content="https://jongdary2.github.io/zerolab/assets/og-zerolab.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZeroLab AI · 에이전트 실전 — 0원 실전 노트">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI · 에이전트 실전 — 0원 실전 노트 | ZeroLab">
   <meta name="twitter:description" content="가입·결제·팝업 없이 바로 쓰는 0원 AI·에이전트 실전 노트. 공식 문서로 검증한 무료 AI·API 한도, 5칸 표준 글 템플릿, 1주차 7편(월~일) 편성표를 한곳에 모았습니다.">
@@ -134,50 +138,50 @@
         <div class="grid-2">
         <article class="week-card">
           <div class="day-row"><span class="day-badge"><b>월</b>01.04 · MON</span><span class="tag mint">무료 데이터 1호</span></div>
-          <h3>무료 AI·API 한도 총정리 (2026-12-30 기준) — 지금 진짜 공짜인 것만 13개</h3>
-          <p>무료 데이터 1호 표 전체 공개 — 13개 서비스, 3개 카테고리(AI API 9 · 무료 백엔드 1 · 무료 정적 호스팅 3).</p>
+          <h3>무료 AI·API 13개 총정리 (2026-12-30 기준) — 바로 무료·카드 필요·종료 구분</h3>
+          <p>무료 데이터 1호 표 전체 공개 — 13개 서비스, 3개 카테고리(AI API 9 · 무료 백엔드 1 · 무료 정적 호스팅 3). 바로 무료·카드 필요·종료로 나눠 구분합니다.</p>
           <p class="kw">타깃 키워드 · 무료 AI API 한도, 무료 API 정리, 0원 AI</p>
           <a class="more" href="week1-plan.html#mon">검증 체크리스트·OSMU 보기 →</a>
         </article>
         <article class="week-card">
           <div class="day-row"><span class="day-badge"><b>화</b>01.05 · TUE</span><span class="tag gray">글 2</span></div>
           <h3>Gemini API 무료 등급, 하루에 몇 번까지? — 문서에 없는 한도는 어디서 보나</h3>
-          <p>무료 등급은 있지만 ‘숫자 확인 경로’가 핵심 — AI Studio 프로젝트 화면에서 RPM·TPM·RPD를 본다. RPD는 태평양 자정 초기화, 한도는 API 키가 아닌 프로젝트 단위.</p>
+          <p>무료 등급은 있지만 ‘숫자 확인 경로’가 핵심 — AI Studio 프로젝트 화면에서 RPM·TPM·RPD를 본다. RPD는 태평양 자정 초기화, 한도는 API 키가 아닌 프로젝트 단위. 실행 단계: API 키 발급 → 첫 요청 → 429가 나면 RPM·TPM·RPD 중 어느 한도인지 확인.</p>
           <p class="kw">타깃 키워드 · Gemini API 무료 한도, Gemini 3.8 Flash 무료, Gemini 429</p>
           <a class="more" href="week1-plan.html#tue">검증 체크리스트·OSMU 보기 →</a>
         </article>
         <article class="week-card">
           <div class="day-row"><span class="day-badge"><b>수</b>01.06 · WED</span><span class="tag gray">글 3</span></div>
           <h3>Groq 무료 한도 10 RPM·100 RPD — 하루 100번으로 뭘 할 수 있고, 어디서 429가 나나</h3>
-          <p>하루 100회는 ‘배치 작업’이 아니라 ‘대화형 점검’에 맞는 양 — 요청을 모아 보내는 대신 작은 단위로 나눠 쓰는 설계.</p>
+          <p>하루 100회는 ‘배치 작업’이 아니라 ‘대화형 점검’에 맞는 양 — 요청을 모아 보내는 대신 작은 단위로 나눠 쓰는 설계. 실행 단계: 키 발급 → 첫 요청 → 429 응답 헤더(x-ratelimit-*) 확인.</p>
           <p class="kw">타깃 키워드 · Groq 무료 한도, Groq 429, gpt-oss-120b 무료</p>
           <a class="more" href="week1-plan.html#wed">검증 체크리스트·OSMU 보기 →</a>
         </article>
         <article class="week-card">
           <div class="day-row"><span class="day-badge"><b>목</b>01.07 · THU</span><span class="tag gray">글 4</span></div>
           <h3>OpenRouter 무료 모델, 하루 50회 vs 1,000회 — 10달러 충전이 한도를 20배로 바꾸는 조건</h3>
-          <p>무료 모델(:free)의 일일 한도는 ‘충전 이력’이 가른다 — 50회 vs 1,000회, 분당 한도는 둘 다 20 RPM.</p>
+          <p>무료 모델(:free)의 일일 한도는 ‘충전 이력’이 가른다 — 50회 vs 1,000회, 분당 한도는 둘 다 20 RPM. 실행 단계: :free 모델 키 발급 → 첫 요청 → /api/v1/key로 남은 한도 확인.</p>
           <p class="kw">타깃 키워드 · OpenRouter 무료 한도, OpenRouter :free, OpenRouter 50 RPD</p>
           <a class="more" href="week1-plan.html#thu">검증 체크리스트·OSMU 보기 →</a>
         </article>
         <article class="week-card">
           <div class="day-row"><span class="day-badge"><b>금</b>01.08 · FRI</span><span class="tag gray">글 5</span></div>
-          <h3>GitHub Models는 2026년 7월 30일 끝났다 — 대신 쓸 무료 AI API와 호스팅 3곳</h3>
-          <p>종료된 서비스를 목록에서 빼고, 공식 문서가 안내하는 대안(Azure AI Foundry·GitHub Copilot)과 여전히 무료인 API를 가른다.</p>
+          <h3>GitHub Models는 2026년 7월 30일 끝났다 — 대신 쓸 무료 AI API</h3>
+          <p>종료된 서비스를 목록에서 빼고, 공식 문서가 안내하는 대안(Azure AI Foundry·GitHub Copilot)과 여전히 무료인 API를 가른다. 실행 단계: 기존 GitHub Models 호출을 남은 무료 API 키 발급·첫 요청으로 옮기기.</p>
           <p class="kw">타깃 키워드 · GitHub Models 종료, 무료 AI API 대체, GitHub Models retired</p>
           <a class="more" href="week1-plan.html#fri">검증 체크리스트·OSMU 보기 →</a>
         </article>
         <article class="week-card">
           <div class="day-row"><span class="day-badge"><b>토</b>01.09 · SAT</span><span class="tag gray">글 6</span></div>
           <h3>0원 정적 호스팅 3곳 비교 — GitHub Pages vs Cloudflare Pages vs Vercel Hobby</h3>
-          <p>셋 다 0원이지만 ‘무엇을 금지하는가’가 다르다 — 상업 금지(GitHub Pages), 파일 수·크기(Cloudflare Pages), 포함량 초과 시 일시정지(Vercel).</p>
+          <p>셋 다 0원이지만 ‘무엇을 금지하는가’가 다르다 — 상업 금지(GitHub Pages), 파일 수·크기(Cloudflare Pages), 포함량 초과 시 일시정지(Vercel). 실행 단계: 공개 저장소·브랜치·.nojekyll 확인 → 첫 배포 → 금지 조건 점검.</p>
           <p class="kw">타깃 키워드 · 무료 정적 호스팅 비교, GitHub Pages 한도, Cloudflare Pages 무료</p>
           <a class="more" href="week1-plan.html#sat">검증 체크리스트·OSMU 보기 →</a>
         </article>
         <article class="week-card">
           <div class="day-row"><span class="day-badge"><b>일</b>01.10 · SUN</span><span class="tag gray">글 7</span></div>
           <h3>Supabase 무료 플랜은 1주일 놀면 잠든다 — 0원 백엔드 한도와 깨우는 법</h3>
-          <p>무료 백엔드의 진짜 제약은 용량이 아니라 ‘휴면’ — 1주 비활성이면 잠들고, 자동 백업도 없다.</p>
+          <p>무료 백엔드의 진짜 제약은 용량이 아니라 ‘휴면’ — 1주 비활성이면 잠들고, 자동 백업도 없다. 실행 단계: 무료 프로젝트 생성 → 일시정지 확인·재개 → 백업 없다는 점 대비.</p>
           <p class="kw">타깃 키워드 · Supabase 무료 한도, Supabase 프로젝트 일시정지, 무료 DB</p>
           <a class="more" href="week1-plan.html#sun">검증 체크리스트·OSMU 보기 →</a>
         </article>
