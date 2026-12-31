@@ -24,6 +24,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/phase1.css">
   <link rel="stylesheet" href="../assets/nav.css">
+  <link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -70,12 +71,12 @@
 
     <section class="section" aria-labelledby="overview-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="kicker">OVERVIEW</p>
           <h2 id="overview-title">한눈에 보는 1주차 7편</h2>
           <p class="lead">편성 기준일 2026-12-30. 날짜가 밀리면 요일 순서(월→일)를 유지해 옮깁니다. <strong>외부 채널 게시·발송은 검증 체크리스트를 통과한 뒤 승인을 받아 진행</strong>합니다.</p>
         </div>
-        <div class="table-scroll">
+        <div class="table-scroll reveal">
           <table class="schedule">
             <thead><tr><th scope="col">요일</th><th scope="col">제목</th><th scope="col">타깃 키워드</th></tr></thead>
             <tbody>
@@ -122,12 +123,12 @@
 
     <section class="section alt" aria-labelledby="detail-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="kicker">DAY BY DAY</p>
           <h2 id="detail-title">요일별 상세 글감</h2>
           <p class="lead">각 글은 <a href="_template.html" rel="nofollow" style="text-decoration:underline">글 5칸 표준 템플릿</a>(① 한눈에 결론 3줄 → ② 비교·수치 표 → ③ 따라 하기 복사 박스 → ④ 실패·주의점 → ⑤ 관련 제로랩 도구·서식 링크)으로 씁니다.</p>
         </div>
-      <article class="day-block" id="mon">
+      <article class="day-block reveal" id="mon">
         <div class="day-head">
           <span class="day-chip">월 · MON</span>
           <span class="date">2027-01-04 · 1주차 1편</span>
@@ -181,7 +182,7 @@
           </div>
         </div>
       </article>
-      <article class="day-block" id="tue">
+      <article class="day-block reveal" id="tue">
         <div class="day-head">
           <span class="day-chip">화 · TUE</span>
           <span class="date">2027-01-05 · 1주차 2편</span>
@@ -234,7 +235,7 @@
           </div>
         </div>
       </article>
-      <article class="day-block" id="wed">
+      <article class="day-block reveal" id="wed">
         <div class="day-head">
           <span class="day-chip">수 · WED</span>
           <span class="date">2027-01-06 · 1주차 3편</span>
@@ -287,7 +288,7 @@
           </div>
         </div>
       </article>
-      <article class="day-block" id="thu">
+      <article class="day-block reveal" id="thu">
         <div class="day-head">
           <span class="day-chip">목 · THU</span>
           <span class="date">2027-01-07 · 1주차 4편</span>
@@ -340,7 +341,7 @@
           </div>
         </div>
       </article>
-      <article class="day-block" id="fri">
+      <article class="day-block reveal" id="fri">
         <div class="day-head">
           <span class="day-chip">금 · FRI</span>
           <span class="date">2027-01-08 · 1주차 5편</span>
@@ -393,7 +394,7 @@
           </div>
         </div>
       </article>
-      <article class="day-block" id="sat">
+      <article class="day-block reveal" id="sat">
         <div class="day-head">
           <span class="day-chip">토 · SAT</span>
           <span class="date">2027-01-09 · 1주차 6편</span>
@@ -446,7 +447,7 @@
           </div>
         </div>
       </article>
-      <article class="day-block" id="sun">
+      <article class="day-block reveal" id="sun">
         <div class="day-head">
           <span class="day-chip">일 · SUN</span>
           <span class="date">2027-01-10 · 1주차 7편</span>
@@ -513,5 +514,6 @@
       </span>
     </div>
   </footer>
+  <script src="../assets/motion.js" defer></script>
 </body>
 </html>

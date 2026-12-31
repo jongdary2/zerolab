@@ -124,6 +124,7 @@
       .code-box pre { font-size: 12px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -177,14 +178,14 @@
 
       <section class="section" aria-labelledby="summary-title" id="summary">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">01 · 한눈에 요약</p>
             <h2 id="summary-title">한눈에 요약 — 한도는 API 키가 아니라 프로젝트 단위</h2>
           </div>
           <div class="post-copy">
             <p>Gemini API 무료 등급은 <strong>결제 계정 등록 없이</strong> 활성 프로젝트로 시작할 수 있습니다(일부 프로젝트는 검증 필요). 다만 블로그 글마다 무료 한도 숫자가 제각각인 이유는 <strong>한도가 API 키가 아니라 프로젝트 단위</strong>이고, 고정 표기 대신 <strong>AI Studio 프로젝트 화면</strong>에서 확인해야 하기 때문입니다.</p>
           </div>
-          <div class="grid-3" style="margin-top:20px">
+          <div class="grid-3 reveal" style="margin-top:20px">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
               <h3>한도는 프로젝트 단위</h3>
@@ -216,13 +217,13 @@
 
       <section class="section alt" aria-labelledby="steps-title" id="steps">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">02 · 실행 단계</p>
             <h2 id="steps-title">실행 단계 3단계 — 키 발급 → 첫 요청 → 429 점검</h2>
             <p class="lead">오늘 10분 안에 끝나는 순서만 담았습니다. 실제 API 키는 코드·저장소에 넣지 말고 <code>$GEMINI_API_KEY</code> 같은 환경변수 자리표시자만 씁니다.</p>
           </div>
 
-          <article class="day-block" id="step1">
+          <article class="day-block reveal" id="step1">
             <div class="day-head">
               <span class="day-chip">1단계</span>
               <span class="date">API 키 발급 · Google AI Studio</span>
@@ -244,7 +245,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="step2">
+          <article class="day-block reveal" id="step2">
             <div class="day-head">
               <span class="day-chip">2단계</span>
               <span class="date">첫 요청 · curl 최소 예제</span>
@@ -275,7 +276,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="step3">
+          <article class="day-block reveal" id="step3">
             <div class="day-head">
               <span class="day-chip">3단계</span>
               <span class="date">429 Too Many Requests</span>
@@ -298,13 +299,13 @@
 
       <section class="section" aria-labelledby="warn-title" id="warnings">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">03 · 놓치기 쉬운 주의점</p>
             <h2 id="warn-title">놓치기 쉬운 주의점 3가지</h2>
             <p class="lead">키를 받은 뒤 실제 서비스에 붙이기 전에 아래 세 가지를 먼저 확인하세요.</p>
           </div>
 
-          <article class="day-block" id="warn1">
+          <article class="day-block reveal" id="warn1">
             <div class="day-head">
               <span class="day-chip">주의 ①</span>
               <span class="date">데이터 사용</span>
@@ -317,7 +318,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="warn2">
+          <article class="day-block reveal" id="warn2">
             <div class="day-head">
               <span class="day-chip">주의 ②</span>
               <span class="date">미지원 기능</span>
@@ -333,7 +334,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="warn3">
+          <article class="day-block reveal" id="warn3">
             <div class="day-head">
               <span class="day-chip">주의 ③</span>
               <span class="date">Context caching</span>
@@ -360,12 +361,12 @@
 
       <section class="section alt" aria-labelledby="check-title" id="checklist">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">04 · 복사 체크리스트</p>
             <h2 id="check-title">복사해 쓸 체크리스트 5개</h2>
             <p class="lead">키를 받기 전·요청을 보내기 전에 아래 다섯 줄만 확인하면 대부분의 실수를 피할 수 있습니다.</p>
           </div>
-          <div class="check-card">
+          <div class="check-card reveal">
             <ul class="check-list">
               <li>API 키를 코드·GitHub 공개 저장소에 올리지 않고 환경변수로 분리했다</li>
               <li>입력·출력에 개인정보·기밀·고객 데이터가 없다</li>
@@ -379,12 +380,12 @@
 
       <section class="section" aria-labelledby="next-title" id="next">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">05 · 다음 화 예고</p>
             <h2 id="next-title">다음 화 예고 (1주차 수~목)</h2>
             <p class="lead">월요일 13개 총정리, 화요일 Gemini에 이어 수·목요일에는 다른 무료 API를 파고듭니다.</p>
           </div>
-          <div class="grid-2">
+          <div class="grid-2 reveal">
             <article class="card next-block">
               <div>
                 <h3>수(01-06) · Groq Cloud API</h3>
@@ -430,7 +431,9 @@
         var text = el.textContent;
         function done() {
           btn.textContent = "복사됨";
-          setTimeout(function () { btn.textContent = "복사"; }, 1400);
+          btn.classList.remove("is-failed");
+          btn.classList.add("is-copied");
+          setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("is-copied", "is-failed"); }, 1400);
         }
         function fallback() {
           try {
@@ -446,7 +449,9 @@
             done();
           } catch (e) {
             btn.textContent = "복사 불가";
-            setTimeout(function () { btn.textContent = "복사"; }, 1400);
+            btn.classList.remove("is-copied");
+            btn.classList.add("is-failed");
+            setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("is-copied", "is-failed"); }, 1400);
           }
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -457,5 +462,6 @@
       });
     });
   </script>
+  <script src="../assets/motion.js" defer></script>
 </body>
 </html>

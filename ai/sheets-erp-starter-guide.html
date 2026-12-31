@@ -118,6 +118,7 @@
       .code-box pre { font-size: 12px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -172,14 +173,14 @@
 
       <section class="section" aria-labelledby="summary-title" id="summary">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">01 · 한눈에 요약</p>
             <h2 id="summary-title">한눈에 요약 — 왜 파일에서 웹앱으로 넘어갔나?</h2>
           </div>
           <div class="post-copy">
             <p>서식 파일은 한 장짜리 기록에는 충분합니다. 하지만 거래가 쌓이면 <strong>같은 값을 여러 파일에 손으로 옮겨 적는 순간</strong> 버전이 갈라지고 수식이 깨집니다. 구글 시트를 DB처럼 쓰고 Apps Script로 입력 화면을 붙이면, PC·모바일에서 같은 데이터를 보고 서버비 0원으로 시작할 수 있습니다.</p>
           </div>
-          <div class="grid-3" style="margin-top:20px">
+          <div class="grid-3 reveal" style="margin-top:20px">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
               <h3>적합한 대상</h3>
@@ -211,13 +212,13 @@
 
       <section class="section alt" aria-labelledby="steps-title" id="steps">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">02 · 0원 ERP 설계</p>
             <h2 id="steps-title">0원 ERP 설계 4단계</h2>
             <p class="lead">처음부터 기능을 다 붙이지 않고, 시트 5개와 입력 폼 하나에서 출발합니다.</p>
           </div>
 
-          <article class="day-block" id="step1">
+          <article class="day-block reveal" id="step1">
             <div class="day-head">
               <span class="day-chip">1단계</span>
               <span class="date">시트(테이블) 5개부터 분리</span>
@@ -237,7 +238,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="step2">
+          <article class="day-block reveal" id="step2">
             <div class="day-head">
               <span class="day-chip">2단계</span>
               <span class="date">모바일 입력 화면(Apps Script 웹앱)</span>
@@ -251,7 +252,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="step3">
+          <article class="day-block reveal" id="step3">
             <div class="day-head">
               <span class="day-chip">3단계</span>
               <span class="date">안전장치 3가지(PIN · 안전재고 · 일일 요약)</span>
@@ -269,7 +270,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="step4">
+          <article class="day-block reveal" id="step4">
             <div class="day-head">
               <span class="day-chip">4단계</span>
               <span class="date">무료 서식 → ERP 연동 순서</span>
@@ -291,12 +292,12 @@
 
       <section class="section" aria-labelledby="check-title" id="checklist">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">03 · 주의점 3가지 &amp; 체크리스트</p>
             <h2 id="check-title">주의점 3가지 &amp; 복사해 쓸 체크리스트 4개</h2>
             <p class="lead">시트와 스크립트가 서로 어긋나지 않게, 아래 네 줄만 확인하세요.</p>
           </div>
-          <article class="day-block" id="cautions">
+          <article class="day-block reveal" id="cautions">
             <div class="day-head">
               <span class="day-chip">주의점 3가지</span>
               <span class="date">열 순서 · 행 삭제 · 외부 연동</span>
@@ -317,7 +318,7 @@
               </div>
             </div>
           </article>
-          <div class="check-card" style="margin-top:16px">
+          <div class="check-card reveal" style="margin-top:16px">
             <ul class="check-list">
               <li>시제품·데모·샘플 스크린샷에는 <strong>실명·실제 거래처·연락처 대신 더미 데이터</strong>를 사용했다</li>
               <li>시트 원본 열 순서를 바꿀 때 <strong>Apps Script 코드의 열 인덱스/헤더 매핑</strong>을 함께 확인했다</li>
@@ -325,7 +326,7 @@
               <li>외부 세무·결제 시스템과 연동할 때는 <strong>권한 범위와 공식 API 약관</strong>을 먼저 확인한다</li>
             </ul>
           </div>
-          <div class="code-box">
+          <div class="code-box reveal">
             <div class="code-head"><span>text · 0원 ERP 시작 체크리스트 (복사용)</span><button class="copy-btn" type="button" data-copy="sheets-erp-checklist">복사</button></div>
             <pre><code id="sheets-erp-checklist">- [ ] 시제품·데모·샘플 스크린샷에는 실명·실제 거래처·연락처 대신 더미 데이터를 사용했다
 - [ ] 시트 원본 열 순서를 바꿀 때 Apps Script 코드의 열 인덱스/헤더 매핑을 함께 확인했다
@@ -337,12 +338,12 @@
 
       <section class="section alt" aria-labelledby="related-title" id="related">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">04 · 바로 쓰기</p>
             <h2 id="related-title">바로 쓰기 — 함께 보면 좋은 제로랩 자료</h2>
             <p class="lead">무료 서식에서 ERP로 넘어갈 때 함께 보는 자료입니다.</p>
           </div>
-          <div class="grid-2">
+          <div class="grid-2 reveal">
             <article class="card">
               <h3>ZeroLab 홈 — 무료 서식 600종</h3>
               <p>4포맷×3디자인 무료 서식 카탈로그와 업무 자동화 카드·다운로드 아카이브를 한곳에서 봅니다.</p>
@@ -396,7 +397,9 @@
         var text = el.textContent;
         function done() {
           btn.textContent = "복사됨 ✓";
-          setTimeout(function () { btn.textContent = "복사"; }, 1600);
+          btn.classList.remove("is-failed");
+          btn.classList.add("is-copied");
+          setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("is-copied", "is-failed"); }, 1600);
         }
         function fallback() {
           try {
@@ -412,7 +415,9 @@
             done();
           } catch (e) {
             btn.textContent = "복사 불가";
-            setTimeout(function () { btn.textContent = "복사"; }, 1600);
+            btn.classList.remove("is-copied");
+            btn.classList.add("is-failed");
+            setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("is-copied", "is-failed"); }, 1600);
           }
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -423,5 +428,6 @@
       });
     });
   </script>
+  <script src="../assets/motion.js" defer></script>
 </body>
 </html>

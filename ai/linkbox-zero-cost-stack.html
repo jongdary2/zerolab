@@ -118,6 +118,7 @@
       .code-box pre { font-size: 12px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -172,14 +173,14 @@
 
       <section class="section" aria-labelledby="summary-title" id="summary">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">01 · 한눈에 요약</p>
             <h2 id="summary-title">한눈에 요약 — GitHub Pages + Supabase Free로 만든 0원 PWA 링크 보관함</h2>
           </div>
           <div class="post-copy">
             <p>서버를 빌리지 않고 <strong>정적 프런트(GitHub Pages)</strong>와 <strong>무료 백엔드(Supabase Free)</strong>만으로 링크 보관함을 만들었습니다. 로컬 저장은 <strong>임시 보관 / 영구 북마크 2축</strong>으로 나누고, 로그인은 <strong>6자리 OTP(기본)</strong>로 붙였습니다. 무엇을 0원으로 만들었는지 먼저 정리합니다.</p>
           </div>
-          <div class="grid-2" style="margin-top:20px">
+          <div class="grid-2 reveal" style="margin-top:20px">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
               <h3>로컬 저장 축 — <code>임시 보관 / 영구 북마크 2축 구조</code></h3>
@@ -217,13 +218,13 @@
 
       <section class="section alt" aria-labelledby="trials-title" id="trials">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">02 · 만들면서 부딪힌 시행착오</p>
             <h2 id="trials-title">만들면서 부딪힌 시행착오 2가지</h2>
             <p class="lead">0원 스택에서 실제로 막혔던 두 지점과, 그것을 어떻게 고쳤는지입니다.</p>
           </div>
 
-          <article class="day-block" id="trial1">
+          <article class="day-block reveal" id="trial1">
             <div class="day-head">
               <span class="day-chip">시행착오 ①</span>
               <span class="date">매직링크 404 경로 오류 → v1.1.1 수정</span>
@@ -241,7 +242,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="trial2">
+          <article class="day-block reveal" id="trial2">
             <div class="day-head">
               <span class="day-chip">시행착오 ②</span>
               <span class="date">저장공간 분리 · 1주 비활성 주의</span>
@@ -263,12 +264,12 @@
 
       <section class="section" aria-labelledby="check-title" id="checklist">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">03 · 복사해 쓸 0원 풀스택 점검 체크리스트</p>
             <h2 id="check-title">복사해 쓸 0원 풀스택 점검 체크리스트 4개</h2>
             <p class="lead">GitHub Pages + Supabase Free 조합으로 배포하기 전에 아래 네 줄만 확인하세요.</p>
           </div>
-          <div class="check-card">
+          <div class="check-card reveal">
             <ul class="check-list">
               <li>GitHub Pages <strong>서브 경로(<code>/레포명/</code>) 기준</strong>으로 리다이렉트·manifest·service worker 경로를 맞췄다</li>
               <li>클라이언트 코드에는 <strong>공개용 키만</strong> 넣고 비밀/관리자 키(<code>service_role</code>)는 저장소에 올리지 않았다</li>
@@ -276,7 +277,7 @@
               <li><strong>모바일 실기기(iOS 단축어·Android 공유)</strong>에서 실제 저장 동작을 따로 확인했다</li>
             </ul>
           </div>
-          <div class="code-box">
+          <div class="code-box reveal">
             <div class="code-head"><span>text · 0원 풀스택 점검 체크리스트 (복사용)</span><button class="copy-btn" type="button" data-copy="linkbox-checklist">복사</button></div>
             <pre><code id="linkbox-checklist">- [ ] GitHub Pages 서브 경로(/레포명/) 기준으로 리다이렉트·manifest·service worker 경로를 맞췄다
 - [ ] 클라이언트 코드에는 공개용 키만 넣고 비밀/관리자 키(service_role)는 저장소에 올리지 않았다
@@ -288,12 +289,12 @@
 
       <section class="section alt" aria-labelledby="related-title" id="related">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">04 · 바로 쓰기</p>
             <h2 id="related-title">바로 쓰기 — 함께 보면 좋은 제로랩 자료</h2>
             <p class="lead">이 글의 스택을 고를 때 함께 보는 1주차 가이드입니다.</p>
           </div>
-          <div class="grid-2">
+          <div class="grid-2 reveal">
             <article class="card">
               <h3>1주차 토요일 — 무료 정적 호스팅 3곳 비교</h3>
               <p>GitHub Pages·Cloudflare Pages·Vercel Hobby를 “무엇을 금지하는가” 기준으로 비교했습니다. GitHub Pages는 온라인 비즈니스·상거래·SaaS 호스팅이 금지입니다.</p>
@@ -347,7 +348,9 @@
         var text = el.textContent;
         function done() {
           btn.textContent = "복사됨 ✓";
-          setTimeout(function () { btn.textContent = "복사"; }, 1600);
+          btn.classList.remove("is-failed");
+          btn.classList.add("is-copied");
+          setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("is-copied", "is-failed"); }, 1600);
         }
         function fallback() {
           try {
@@ -363,7 +366,9 @@
             done();
           } catch (e) {
             btn.textContent = "복사 불가";
-            setTimeout(function () { btn.textContent = "복사"; }, 1600);
+            btn.classList.remove("is-copied");
+            btn.classList.add("is-failed");
+            setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("is-copied", "is-failed"); }, 1600);
           }
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -374,5 +379,6 @@
       });
     });
   </script>
+  <script src="../assets/motion.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 /* ZeroLab Stage 2 — 절제된 모션 (스크롤 진입 페이드인) 최소 스크립트
-   지금은 ai/ai-cross-review-template.html 1페이지에서만 로드합니다.
+   ai/·data/ 하위 페이지 19개(ai/ai-cross-review-template.html 1 + PR #14 확장 18)에서 로드합니다.
+   홈 index.html은 3단계 경량화에서 별도로 다룹니다.
    - JS가 없거나 prefers-reduced-motion: reduce 이면 html.motion-ready를 붙이지 않으므로
      CSS가 어떤 요소도 숨기지 않습니다. (내용은 항상 그대로 보입니다.)
    - 화면에 들어온 .reveal 요소에 .is-visible을 한 번만 붙이고 관찰을 끝냅니다. */
