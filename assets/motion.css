@@ -1,0 +1,156 @@
+/* ZeroLab Stage 2 — 시각화·모션 시안 (2027-01-01, PR #13 프로토타입)
+   지금은 ai/ai-cross-review-template.html 1페이지에서만 로드합니다. 승인되면 다른 페이지로 넓힙니다.
+   - phase1.css·nav.css는 건드리지 않고, 이 파일 하나만 빼면 모션이 0으로 돌아갑니다.
+   - 0원 순수 CSS + 최소 JS(motion.js). 외부 라이브러리·폰트·이미지 0.
+   - 원칙: JS가 꺼졌거나 prefers-reduced-motion: reduce 이면 내용은 숨김 없이 그대로 보입니다. */
+
+/* ── 1) 절제된 호버·전환 (150~220ms) ───────────────────────────────── */
+
+.button {
+  transition: transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s ease,
+              background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.button:active { transform: translateY(0); }
+.button-ghost { transition: transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s ease,
+                background-color .18s ease, border-color .18s ease, color .18s ease; }
+.back-link, .toc-line a { transition: color .16s ease, text-decoration-color .16s ease; }
+
+.card {
+  transition: transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .2s ease, border-color .2s ease;
+}
+
+.day-block {
+  transition: border-color .2s ease, box-shadow .2s ease, opacity .55s ease,
+              transform .55s cubic-bezier(.2,.7,.2,1);
+}
+
+.compare-table tbody tr { transition: background-color .18s ease; }
+
+.copy-btn {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease,
+              transform .18s cubic-bezier(.2,.7,.2,1);
+}
+.copy-btn:active { transform: translateY(0); }
+
+@media (hover: hover) {
+  .button:hover { transform: translateY(-2px); }
+  .button-primary:hover { box-shadow: 0 10px 24px rgba(71,173,136,.32); }
+  .button-ghost:hover { border-color: #47ad88; color: var(--mint); background-color: rgba(168,240,209,.08); }
+  .button-line:hover { border-color: #47ad88; color: #1f6c52; box-shadow: 0 8px 20px rgba(17,32,53,.06); }
+  .back-link:hover { color: var(--mint); }
+  .card:hover { transform: translateY(-2px); border-color: #cfe5da; box-shadow: 0 14px 34px rgba(17,32,53,.08); }
+  .day-block:hover { border-color: #cfe5da; box-shadow: 0 10px 28px rgba(17,32,53,.06); }
+  .compare-table tbody tr:hover { background-color: #f2f9f5; }
+  .copy-btn:hover { transform: translateY(-1px); }
+}
+
+/* 복사 버튼 피드백 — 기존 인라인 스크립트가 붙이는 is-copied / is-failed 클래스에 반응 */
+.copy-btn.is-copied,
+.copy-btn.is-copied:hover {
+  background: #47ad88;
+  border-color: #47ad88;
+  color: #101b2d;
+  animation: zl-pop .26s cubic-bezier(.2,.7,.2,1);
+}
+.copy-btn.is-failed,
+.copy-btn.is-failed:hover {
+  background: #ffd8c2;
+  border-color: #ffd8c2;
+  color: #7a3d1c;
+}
+@keyframes zl-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.09); }
+  100% { transform: scale(1); }
+}
+
+/* ── 2) 인라인 SVG 도식 (워크플로우 · 판정 타임라인) ───────────────── */
+
+.zl-figure {
+  margin: 22px 0 0;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 6px 22px rgba(18,34,55,.025);
+}
+.zl-figure-head { display: flex; flex-direction: column; gap: 3px; margin: 0 0 14px; }
+.zl-figure-kicker { color: #2f8a6b; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.zl-figure-title { color: var(--ink); font-size: 17px; font-weight: 800; letter-spacing: -.03em; line-height: 1.4; }
+.zl-figure-note { margin: 12px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+.zl-figure code {
+  padding: 1px 6px; border-radius: 6px; background: #eef4f0; color: #1f5240;
+  font-size: .92em; overflow-wrap: anywhere;
+}
+
+.wf-svg { display: block; width: 100%; height: auto; }
+.wf-svg text, .vd-svg text { font-family: inherit; }
+.wf-svg-wide { display: block; }
+.wf-svg-tall { display: none; max-width: 420px; margin: 0 auto; }
+
+.vd-layout { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 22px; align-items: center; }
+.vd-svg { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; }
+.vd-notes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.vd-notes li { display: flex; align-items: flex-start; gap: 8px; color: #33415a; font-size: 13.5px; line-height: 1.65; }
+.vd-notes strong { color: var(--ink); }
+.vd-dot { flex: 0 0 auto; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; }
+.vd-dot.peach { background: #e29a72; }
+.vd-dot.mint { background: #47ad88; }
+
+@media (max-width: 1060px) {
+  .wf-svg-wide { display: none; }
+  .wf-svg-tall { display: block; }
+}
+@media (max-width: 860px) {
+  .vd-layout { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 640px) {
+  .zl-figure { padding: 16px 12px 14px; border-radius: 16px; }
+  .zl-figure-title { font-size: 15.5px; }
+  .vd-notes li { font-size: 13px; }
+}
+
+/* ── 3) 스크롤 진입 페이드인 (IntersectionObserver) ─────────────────
+   motion.js가 html.motion-ready를 붙였을 때만 숨김 상태가 생깁니다.
+   JS 꺼짐 · IntersectionObserver 없음 · prefers-reduced-motion: reduce → 아무것도 숨지 않습니다. */
+html.motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1),
+              border-color .2s ease, box-shadow .2s ease;
+}
+html.motion-ready .reveal.is-visible { opacity: 1; transform: none; }
+
+/* SVG 안 요소의 순차 등장 (①→⑤, PR #1→#8) */
+@keyframes zl-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+html.motion-ready .reveal.is-visible .zl-seq {
+  animation: zl-rise .5s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: calc(var(--i, 0) * 85ms);
+}
+html.motion-ready .reveal.is-visible .vd-row {
+  animation-delay: calc(var(--i, 0) * 65ms);
+}
+
+/* 연결선 위를 지나가는 미세한 민트 펄스 (Stroke dash) */
+.zl-pulse { opacity: 0; stroke-dasharray: 7 40; }
+@keyframes zl-dash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -32; }
+}
+html.motion-ready .reveal.is-visible .zl-pulse {
+  opacity: 1;
+  animation: zl-dash 1.9s linear infinite;
+}
+
+/* ── 4) 모션 줄이기 존중 ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html.motion-ready .reveal,
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .zl-pulse { opacity: 0 !important; }
+  .button:hover, .card:hover, .day-block:hover, .copy-btn:hover { transform: none !important; }
+}
