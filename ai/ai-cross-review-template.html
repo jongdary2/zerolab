@@ -129,6 +129,7 @@
       .code-box pre { font-size: 12px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -184,14 +185,14 @@
 
       <section class="section" aria-labelledby="summary-title" id="summary">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">01 · 한눈에 요약</p>
             <h2 id="summary-title">한눈에 요약 — AI 1개로 끝내지 말고, 판정 형식을 고정한 두 번째 AI로 검수</h2>
           </div>
           <div class="post-copy">
             <p>2026-12-30~31 사이 ZeroLab 저장소에서 <strong>PR #1부터 #8까지 8개</strong>를 올리며, <strong>작성 AI 1곳 + 검수 AI 1곳</strong>으로 역할을 분리해 봤습니다. 같은 형식으로 봐도 첫 두 PR(#1~#2)은 고칠 것이 나왔고, PR #3부터 6개(#3~#8)는 첫 검수에서 <code>머지 가능</code> 판정을 받았습니다(매번 보완 <strong>1~3건</strong>).</p>
           </div>
-          <div class="grid-2" style="margin-top:20px">
+          <div class="grid-2 reveal" style="margin-top:20px">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
               <h3>PR #1 · 첫 검수 <code>수정 후 머지 권장</code> → 재검수 <code>머지 가능</code></h3>
@@ -218,6 +219,200 @@
             </article>
           </div>
           <p class="formula"><strong>한 줄 요약:</strong> 작성 AI 1곳 + 검수 AI 1곳으로 나누고, 검수 지시문에 ① 정본 데이터 대조 ② SEO·구조·링크 ③ 모바일·보안 ④ 보호 자산 4개 항목과 <code>머지 가능</code> / <code>수정 후 머지 권장</code> 판정 형식을 고정했습니다. 오늘 바로 쓰는 지시문은 아래 템플릿에서 복사합니다.</p>
+          <figure class="zl-figure wf-figure reveal">
+            <figcaption class="zl-figure-head">
+              <span class="zl-figure-kicker">한눈에 보는 교차검수 흐름</span>
+              <strong class="zl-figure-title">초안 1개가 main에 들어가기까지 — 5단계</strong>
+            </figcaption>
+          <svg class="wf-svg wf-svg-wide" viewBox="0 0 1100 164" role="img" aria-labelledby="wf-title-wide wf-desc-wide" focusable="false">
+            <title id="wf-title-wide">AI 교차검수 워크플로우 5단계</title>
+            <desc id="wf-desc-wide">AI 교차검수 워크플로우 5단계. 1 초안·수정(작성 AI 1곳이 PR 브랜치에서 수정) → 2 PR 오픈(main은 아직 미변경) → 3 타 AI 교차검수(4개 항목 + 2택 판정, 작성 AI와 다른 AI) → 4 보완·재검증([보완] 직접 확인·수정 후 테스트 재실행) → 5 main 머지·실배포(최종 결정·승인은 사람).</desc>
+            <defs>
+              <marker id="wf-arrow-wide" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" refX="7.5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#47ad88"></path></marker>
+            </defs>
+            <line x1="209" y1="80" x2="231" y2="80" stroke="#a9d8c6" stroke-width="2" stroke-linecap="round" marker-end="url(#wf-arrow-wide)"></line>
+            <line class="zl-pulse" x1="209" y1="80" x2="231" y2="80" stroke="#47ad88" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="429" y1="80" x2="451" y2="80" stroke="#a9d8c6" stroke-width="2" stroke-linecap="round" marker-end="url(#wf-arrow-wide)"></line>
+            <line class="zl-pulse" x1="429" y1="80" x2="451" y2="80" stroke="#47ad88" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="649" y1="80" x2="671" y2="80" stroke="#a9d8c6" stroke-width="2" stroke-linecap="round" marker-end="url(#wf-arrow-wide)"></line>
+            <line class="zl-pulse" x1="649" y1="80" x2="671" y2="80" stroke="#47ad88" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="869" y1="80" x2="891" y2="80" stroke="#a9d8c6" stroke-width="2" stroke-linecap="round" marker-end="url(#wf-arrow-wide)"></line>
+            <line class="zl-pulse" x1="869" y1="80" x2="891" y2="80" stroke="#47ad88" stroke-width="2.5" stroke-linecap="round"></line>
+            <g class="zl-seq" style="--i:0">
+              <rect x="15" y="12" width="190" height="136" rx="18" fill="#ffffff" stroke="#d9e4de" stroke-width="1.5"></rect>
+              <circle cx="45" cy="40" r="14" fill="#172238"></circle>
+              <text x="45" y="45.2" text-anchor="middle" font-size="14" font-weight="800" fill="#a8f0d1">1</text>
+              <text x="67" y="44.6" font-size="11.5" font-weight="800" letter-spacing=".9" fill="#2f8a6b">STEP 1</text>
+              <text x="31" y="88" font-size="17" font-weight="800" fill="#172238">초안 · 수정</text>
+              <text x="31" y="114" font-size="13" fill="#59667a">작성 AI 1곳</text>
+              <text x="31" y="133" font-size="13" fill="#59667a">PR 브랜치에서 수정</text>
+            </g>
+            <g class="zl-seq" style="--i:1">
+              <rect x="235" y="12" width="190" height="136" rx="18" fill="#ffffff" stroke="#d9e4de" stroke-width="1.5"></rect>
+              <circle cx="265" cy="40" r="14" fill="#172238"></circle>
+              <text x="265" y="45.2" text-anchor="middle" font-size="14" font-weight="800" fill="#a8f0d1">2</text>
+              <text x="287" y="44.6" font-size="11.5" font-weight="800" letter-spacing=".9" fill="#2f8a6b">STEP 2</text>
+              <text x="251" y="88" font-size="17" font-weight="800" fill="#172238">PR 오픈</text>
+              <text x="251" y="114" font-size="13" fill="#59667a">main은 아직 미변경</text>
+              <text x="251" y="133" font-size="13" fill="#59667a">PR #1~#8 운영 기록</text>
+            </g>
+            <g class="zl-seq" style="--i:2">
+              <rect x="455" y="12" width="190" height="136" rx="18" fill="#eef7f2" stroke="#47ad88" stroke-width="1.8"></rect>
+              <circle cx="485" cy="40" r="14" fill="#172238"></circle>
+              <text x="485" y="45.2" text-anchor="middle" font-size="14" font-weight="800" fill="#a8f0d1">3</text>
+              <text x="507" y="44.6" font-size="11.5" font-weight="800" letter-spacing=".9" fill="#1f6c52">STEP 3</text>
+              <text x="471" y="88" font-size="17" font-weight="800" fill="#172238">타 AI 교차검수</text>
+              <text x="471" y="114" font-size="13" fill="#33604f">4개 항목 + 2택 판정</text>
+              <text x="471" y="133" font-size="13" fill="#33604f">작성 AI와 다른 AI</text>
+            </g>
+            <g class="zl-seq" style="--i:3">
+              <rect x="675" y="12" width="190" height="136" rx="18" fill="#ffffff" stroke="#d9e4de" stroke-width="1.5"></rect>
+              <circle cx="705" cy="40" r="14" fill="#172238"></circle>
+              <text x="705" y="45.2" text-anchor="middle" font-size="14" font-weight="800" fill="#a8f0d1">4</text>
+              <text x="727" y="44.6" font-size="11.5" font-weight="800" letter-spacing=".9" fill="#2f8a6b">STEP 4</text>
+              <text x="691" y="88" font-size="17" font-weight="800" fill="#172238">보완 · 재검증</text>
+              <text x="691" y="114" font-size="13" fill="#59667a">[보완] 직접 확인·수정</text>
+              <text x="691" y="133" font-size="13" fill="#59667a">테스트 재실행 후 머지</text>
+            </g>
+            <g class="zl-seq" style="--i:4">
+              <rect x="895" y="12" width="190" height="136" rx="18" fill="#101b2d" stroke="#101b2d" stroke-width="1.5"></rect>
+              <circle cx="925" cy="40" r="14" fill="#a8f0d1"></circle>
+              <text x="925" y="45.2" text-anchor="middle" font-size="14" font-weight="800" fill="#101b2d">5</text>
+              <text x="947" y="44.6" font-size="11.5" font-weight="800" letter-spacing=".9" fill="#a8f0d1">STEP 5</text>
+              <text x="911" y="88" font-size="17" font-weight="800" fill="#ffffff">main 머지 · 실배포</text>
+              <text x="911" y="114" font-size="13" fill="#bdc7d4">최종 결정·승인은 사람</text>
+              <text x="911" y="133" font-size="13" fill="#bdc7d4">실배포도 승인 후</text>
+            </g>
+          </svg>
+          <svg class="wf-svg wf-svg-tall" viewBox="0 0 360 606" role="img" aria-labelledby="wf-title-tall wf-desc-tall" focusable="false">
+            <title id="wf-title-tall">AI 교차검수 워크플로우 5단계</title>
+            <desc id="wf-desc-tall">AI 교차검수 워크플로우 5단계. 1 초안·수정(작성 AI 1곳이 PR 브랜치에서 수정) → 2 PR 오픈(main은 아직 미변경) → 3 타 AI 교차검수(4개 항목 + 2택 판정, 작성 AI와 다른 AI) → 4 보완·재검증([보완] 직접 확인·수정 후 테스트 재실행) → 5 main 머지·실배포(최종 결정·승인은 사람).</desc>
+            <defs>
+              <marker id="wf-arrow-tall" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" refX="7.5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#47ad88"></path></marker>
+            </defs>
+            <line x1="180" y1="110" x2="180" y2="128" stroke="#a9d8c6" stroke-width="2" stroke-linecap="round" marker-end="url(#wf-arrow-tall)"></line>
+            <line class="zl-pulse" x1="180" y1="110" x2="180" y2="128" stroke="#47ad88" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="180" y1="232" x2="180" y2="250" stroke="#a9d8c6" stroke-width="2" stroke-linecap="round" marker-end="url(#wf-arrow-tall)"></line>
+            <line class="zl-pulse" x1="180" y1="232" x2="180" y2="250" stroke="#47ad88" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="180" y1="354" x2="180" y2="372" stroke="#a9d8c6" stroke-width="2" stroke-linecap="round" marker-end="url(#wf-arrow-tall)"></line>
+            <line class="zl-pulse" x1="180" y1="354" x2="180" y2="372" stroke="#47ad88" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="180" y1="476" x2="180" y2="494" stroke="#a9d8c6" stroke-width="2" stroke-linecap="round" marker-end="url(#wf-arrow-tall)"></line>
+            <line class="zl-pulse" x1="180" y1="476" x2="180" y2="494" stroke="#47ad88" stroke-width="2.5" stroke-linecap="round"></line>
+            <g class="zl-seq" style="--i:0">
+              <rect x="16" y="12" width="328" height="94" rx="16" fill="#ffffff" stroke="#d9e4de" stroke-width="1.5"></rect>
+              <circle cx="46" cy="37" r="13" fill="#172238"></circle>
+              <text x="46" y="41.8" text-anchor="middle" font-size="13" font-weight="800" fill="#a8f0d1">1</text>
+              <text x="66" y="41.6" font-size="11.5" font-weight="800" letter-spacing=".4" fill="#2f8a6b">STEP 1</text>
+              <text x="32" y="67" font-size="16" font-weight="800" fill="#172238">초안 · 수정</text>
+              <text x="32" y="84.5" font-size="12" fill="#59667a">작성 AI 1곳</text>
+              <text x="32" y="100" font-size="12" fill="#59667a">PR 브랜치에서 수정</text>
+            </g>
+            <g class="zl-seq" style="--i:1">
+              <rect x="16" y="134" width="328" height="94" rx="16" fill="#ffffff" stroke="#d9e4de" stroke-width="1.5"></rect>
+              <circle cx="46" cy="159" r="13" fill="#172238"></circle>
+              <text x="46" y="163.8" text-anchor="middle" font-size="13" font-weight="800" fill="#a8f0d1">2</text>
+              <text x="66" y="163.6" font-size="11.5" font-weight="800" letter-spacing=".4" fill="#2f8a6b">STEP 2</text>
+              <text x="32" y="189" font-size="16" font-weight="800" fill="#172238">PR 오픈</text>
+              <text x="32" y="206.5" font-size="12" fill="#59667a">main은 아직 미변경</text>
+              <text x="32" y="222" font-size="12" fill="#59667a">PR #1~#8 운영 기록</text>
+            </g>
+            <g class="zl-seq" style="--i:2">
+              <rect x="16" y="256" width="328" height="94" rx="16" fill="#eef7f2" stroke="#47ad88" stroke-width="1.8"></rect>
+              <circle cx="46" cy="281" r="13" fill="#172238"></circle>
+              <text x="46" y="285.8" text-anchor="middle" font-size="13" font-weight="800" fill="#a8f0d1">3</text>
+              <text x="66" y="285.6" font-size="11.5" font-weight="800" letter-spacing=".4" fill="#1f6c52">STEP 3</text>
+              <text x="32" y="311" font-size="16" font-weight="800" fill="#172238">타 AI 교차검수</text>
+              <text x="32" y="328.5" font-size="12" fill="#33604f">4개 항목 + 2택 판정</text>
+              <text x="32" y="344" font-size="12" fill="#33604f">작성 AI와 다른 AI</text>
+            </g>
+            <g class="zl-seq" style="--i:3">
+              <rect x="16" y="378" width="328" height="94" rx="16" fill="#ffffff" stroke="#d9e4de" stroke-width="1.5"></rect>
+              <circle cx="46" cy="403" r="13" fill="#172238"></circle>
+              <text x="46" y="407.8" text-anchor="middle" font-size="13" font-weight="800" fill="#a8f0d1">4</text>
+              <text x="66" y="407.6" font-size="11.5" font-weight="800" letter-spacing=".4" fill="#2f8a6b">STEP 4</text>
+              <text x="32" y="433" font-size="16" font-weight="800" fill="#172238">보완 · 재검증</text>
+              <text x="32" y="450.5" font-size="12" fill="#59667a">[보완] 직접 확인·수정</text>
+              <text x="32" y="466" font-size="12" fill="#59667a">테스트 재실행 후 머지</text>
+            </g>
+            <g class="zl-seq" style="--i:4">
+              <rect x="16" y="500" width="328" height="94" rx="16" fill="#101b2d" stroke="#101b2d" stroke-width="1.5"></rect>
+              <circle cx="46" cy="525" r="13" fill="#a8f0d1"></circle>
+              <text x="46" y="529.8" text-anchor="middle" font-size="13" font-weight="800" fill="#101b2d">5</text>
+              <text x="66" y="529.6" font-size="11.5" font-weight="800" letter-spacing=".4" fill="#a8f0d1">STEP 5</text>
+              <text x="32" y="555" font-size="16" font-weight="800" fill="#ffffff">main 머지 · 실배포</text>
+              <text x="32" y="572.5" font-size="12" fill="#bdc7d4">최종 결정·승인은 사람</text>
+              <text x="32" y="588" font-size="12" fill="#bdc7d4">실배포도 승인 후</text>
+            </g>
+          </svg>
+            <p class="zl-figure-note">작성 AI 1곳이 초안을 만들고, <strong>다른 AI 1곳</strong>이 4개 항목과 2택 판정 형식으로 검수합니다. <code>main</code>은 마지막 사람 승인 전까지 바뀌지 않습니다. (ZeroLab PR #1~#8 운영 기록 기준)</p>
+          </figure>
+
+          <figure class="zl-figure vd-figure reveal">
+            <figcaption class="zl-figure-head">
+              <span class="zl-figure-kicker">첫 검수 판정 한눈에</span>
+              <strong class="zl-figure-title">PR #1~#8 첫 검수 판정 — 2건은 수정 후, 6건은 머지 가능</strong>
+            </figcaption>
+            <div class="vd-layout">
+          <svg class="vd-svg" viewBox="0 0 360 296" role="img" aria-labelledby="vd-title vd-desc" focusable="false">
+            <title id="vd-title">PR #1~#8 첫 검수 판정 타임라인</title>
+            <desc id="vd-desc">PR #1~#8 첫 검수 판정 타임라인. PR #1과 PR #2는 첫 검수에서 수정 후 머지 권장(2건), PR #3부터 PR #8까지 6개는 첫 검수에서 머지 가능(6건 연속).</desc>
+            <g class="zl-seq vd-row" style="--i:0">
+              <text x="2" y="28.6" font-size="12.5" font-weight="800" fill="#172238">PR #1</text>
+              <rect x="50" y="12" width="202" height="24" rx="12" fill="#ffd8c2"></rect>
+              <text x="151" y="28.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7a3d1c">수정 후 머지 권장</text>
+            </g>
+            <g class="zl-seq vd-row" style="--i:1">
+              <text x="2" y="64.6" font-size="12.5" font-weight="800" fill="#172238">PR #2</text>
+              <rect x="50" y="48" width="202" height="24" rx="12" fill="#ffd8c2"></rect>
+              <text x="151" y="64.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7a3d1c">수정 후 머지 권장</text>
+            </g>
+            <g class="zl-seq vd-row" style="--i:2">
+              <text x="2" y="100.6" font-size="12.5" font-weight="800" fill="#172238">PR #3</text>
+              <rect x="50" y="84" width="202" height="24" rx="12" fill="#a8f0d1"></rect>
+              <text x="151" y="100.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#101b2d">머지 가능</text>
+            </g>
+            <g class="zl-seq vd-row" style="--i:3">
+              <text x="2" y="136.6" font-size="12.5" font-weight="800" fill="#172238">PR #4</text>
+              <rect x="50" y="120" width="202" height="24" rx="12" fill="#a8f0d1"></rect>
+              <text x="151" y="136.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#101b2d">머지 가능</text>
+            </g>
+            <g class="zl-seq vd-row" style="--i:4">
+              <text x="2" y="172.6" font-size="12.5" font-weight="800" fill="#172238">PR #5</text>
+              <rect x="50" y="156" width="202" height="24" rx="12" fill="#a8f0d1"></rect>
+              <text x="151" y="172.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#101b2d">머지 가능</text>
+            </g>
+            <g class="zl-seq vd-row" style="--i:5">
+              <text x="2" y="208.6" font-size="12.5" font-weight="800" fill="#172238">PR #6</text>
+              <rect x="50" y="192" width="202" height="24" rx="12" fill="#a8f0d1"></rect>
+              <text x="151" y="208.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#101b2d">머지 가능</text>
+            </g>
+            <g class="zl-seq vd-row" style="--i:6">
+              <text x="2" y="244.6" font-size="12.5" font-weight="800" fill="#172238">PR #7</text>
+              <rect x="50" y="228" width="202" height="24" rx="12" fill="#a8f0d1"></rect>
+              <text x="151" y="244.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#101b2d">머지 가능</text>
+            </g>
+            <g class="zl-seq vd-row" style="--i:7">
+              <text x="2" y="280.6" font-size="12.5" font-weight="800" fill="#172238">PR #8</text>
+              <rect x="50" y="264" width="202" height="24" rx="12" fill="#a8f0d1"></rect>
+              <text x="151" y="280.4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#101b2d">머지 가능</text>
+            </g>
+            <g class="zl-seq vd-row" style="--i:2">
+              <path d="M262 14 h6 V70 h-6" fill="none" stroke="#b8c6bf" stroke-width="1.5" stroke-linecap="round"></path>
+              <text x="276" y="46.4" font-size="12" font-weight="800" fill="#7a3d1c">2건</text>
+            </g>
+            <g class="zl-seq vd-row" style="--i:8">
+              <path d="M262 86 h6 V286 h-6" fill="none" stroke="#b8c6bf" stroke-width="1.5" stroke-linecap="round"></path>
+              <text x="276" y="190.4" font-size="12" font-weight="800" fill="#1f6c52">6건 연속</text>
+            </g>
+          </svg>
+              <ul class="vd-notes">
+                <li><span class="vd-dot peach" aria-hidden="true"></span><span><strong>PR #1</strong> — 첫 검수 <code>수정 후 머지 권장</code> → 보완 → 재검수(<code>afca718</code>) <code>머지 가능</code> → 머지</span></li>
+                <li><span class="vd-dot peach" aria-hidden="true"></span><span><strong>PR #2</strong> — 첫 검수 <code>수정 후 머지 권장</code> → 지적 반영 후 <strong>재검수 없이</strong> 머지</span></li>
+                <li><span class="vd-dot mint" aria-hidden="true"></span><span><strong>PR #3~#8</strong> — 6개 연속 첫 검수 <code>머지 가능</code> · 매번 보완 <strong>1~3건</strong>은 발견돼 반영</span></li>
+              </ul>
+            </div>
+            <p class="zl-figure-note">출처 · ZeroLab 저장소 PR #1~#8 교차검수 운영 기록(2026-12-30~31). 막대는 <strong>첫 검수</strong>에서 받은 판정이며, PR #1은 재검수에서 <code>머지 가능</code>을 받은 뒤 머지했습니다.</p>
+          </figure>
           <nav class="toc-line" aria-label="이 글의 섹션 목차">
             <strong>섹션 바로가기</strong>
             <a href="#errors">잡아낸 오류 5가지</a>
@@ -230,12 +425,12 @@
 
       <section class="section alt" aria-labelledby="errors-title" id="errors">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">02 · 실제로 잡아낸 오류</p>
             <h2 id="errors-title">실제 교차검수가 잡아낸 오류 5가지</h2>
             <p class="lead">ZeroLab PR #1~#8 운영 기록에서 검수 AI가 짚어 준 것만 모았습니다. <strong>PR 번호 · 놓쳤던 부분 · 수정한 결과</strong> 순서로 봅니다.</p>
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap reveal">
             <table class="compare-table">
               <thead>
                 <tr>
@@ -280,12 +475,12 @@
 
       <section class="section" aria-labelledby="template-title" id="template">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">03 · 복붙 지시문</p>
             <h2 id="template-title">그대로 복사해 쓰는 교차검수 지시문 템플릿</h2>
             <p class="lead">대괄호 <code>[ ]</code> 안만 내 프로젝트 값으로 바꿔 두 번째 AI에 붙여 넣습니다. <strong>실제 API 키·토큰·개인정보는 넣지 않습니다.</strong></p>
           </div>
-          <div class="code-box">
+          <div class="code-box reveal">
             <div class="code-head"><span>text · PR 교차검수 지시문 템플릿</span><button class="copy-btn" type="button" data-copy="xreview-template">복사</button></div>
             <pre><code id="xreview-template">[프로젝트명 PR #N 교차검수 요청]
 
@@ -305,7 +500,7 @@
           </div>
           <p class="scroll-hint">지시문이 길면 코드 상자 안에서 옆으로 밀어서 볼 수 있습니다 →</p>
 
-          <article class="day-block" id="template-how">
+          <article class="day-block reveal" id="template-how">
             <div class="day-head">
               <span class="day-chip">복사한 뒤</span>
               <span class="date">채워 넣는 순서 3단계</span>
@@ -331,13 +526,13 @@
 
       <section class="section alt" aria-labelledby="why-title" id="why">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">04 · 잘 작동하는 이유</p>
             <h2 id="why-title">이 템플릿이 잘 작동하는 3가지 장치</h2>
             <p class="lead">템플릿에서 특히 효과가 있었던 세 가지 장치입니다.</p>
           </div>
 
-          <article class="day-block" id="why1">
+          <article class="day-block reveal" id="why1">
             <div class="day-head">
               <span class="day-chip">장치 ①</span>
               <span class="date">main 미변경 명시</span>
@@ -351,7 +546,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="why2">
+          <article class="day-block reveal" id="why2">
             <div class="day-head">
               <span class="day-chip">장치 ②</span>
               <span class="date">보호 자산 목록 고정</span>
@@ -365,7 +560,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="why3">
+          <article class="day-block reveal" id="why3">
             <div class="day-head">
               <span class="day-chip">장치 ③</span>
               <span class="date">판정 라벨 2택 고정</span>
@@ -385,12 +580,12 @@
 
       <section class="section" aria-labelledby="check-title" id="checklist">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">05 · 복사해 쓸 주의 체크리스트</p>
             <h2 id="check-title">복사해 쓸 주의 체크리스트 4개</h2>
             <p class="lead">검수 지시문을 보내기 전과 머지하기 전에 아래 네 줄만 확인하세요.</p>
           </div>
-          <div class="check-card">
+          <div class="check-card reveal">
             <ul class="check-list">
               <li>검수 지시문에 <strong>실제 API 키·토큰·개인정보</strong>를 넣지 않았다</li>
               <li>검수 결과의 <strong><code>[보완]</code></strong>은 원본 파일에서 직접 확인·수정하고 테스트까지 다시 돌렸다</li>
@@ -403,12 +598,12 @@
 
       <section class="section alt" aria-labelledby="related-title" id="related">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">06 · 바로 쓰기</p>
             <h2 id="related-title">바로 쓰기 — 함께 보면 좋은 제로랩 자료</h2>
             <p class="lead">교차검수 지시문은 프롬프트 20선 뷰어에서 검색·복사하고, 무료 AI·API 한도 표와 1주차 7편 목차도 함께 봅니다.</p>
           </div>
-          <div class="grid-2">
+          <div class="grid-2 reveal">
             <article class="card">
               <h3>프롬프트 20선 뷰어 — <code>review-01</code></h3>
               <p>PR 교차검수 지시문(review-01)을 포함한 실무 프롬프트 20개를 키워드 검색·카테고리 필터·원클릭 복사로 씁니다.</p>
@@ -461,13 +656,21 @@
         var el = document.getElementById(btn.getAttribute("data-copy"));
         if (!el) return;
         var text = el.textContent;
+        function reset() {
+          btn.textContent = "복사";
+          btn.classList.remove("is-copied", "is-failed");
+        }
         function done() {
           btn.textContent = "복사됨 ✓";
-          setTimeout(function () { btn.textContent = "복사"; }, 1600);
+          btn.classList.remove("is-failed");
+          btn.classList.add("is-copied");
+          setTimeout(reset, 1600);
         }
         function fail() {
           btn.textContent = "복사 실패";
-          setTimeout(function () { btn.textContent = "복사"; }, 1600);
+          btn.classList.remove("is-copied");
+          btn.classList.add("is-failed");
+          setTimeout(reset, 1600);
         }
         function fallback() {
           var ta = document.createElement("textarea");
@@ -494,5 +697,6 @@
       });
     });
   </script>
+  <script src="../assets/motion.js"></script>
 </body>
 </html>
