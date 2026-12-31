@@ -130,6 +130,7 @@
       .code-box pre { font-size: 12px; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -184,12 +185,12 @@
 
       <section class="section" aria-labelledby="summary-title" id="summary">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">01 · 2주차에 쌓인 자산</p>
             <h2 id="summary-title">2주차에 쌓인 자산 한눈에 보기</h2>
             <p class="lead">요일 · 페이지 · 핵심 가치 순서로 봅니다. 페이지 이름을 누르면 해당 글로 이동합니다.</p>
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap reveal">
             <table class="compare-table">
               <thead>
                 <tr>
@@ -252,12 +253,12 @@
 
       <section class="section alt" aria-labelledby="routine-title" id="routine">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">02 · 정기 점검 루틴</p>
             <h2 id="routine-title">정기 점검 루틴 (실제 운영 기준)</h2>
             <p class="lead">데이터는 한 번 만들고 끝이 아니라, 정해진 날짜에 공식 문서로 다시 확인합니다.</p>
           </div>
-          <div class="grid-3">
+          <div class="grid-3 reveal">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
               <h3>무료 데이터 1호 <code>free-ai-limits.json</code></h3>
@@ -282,12 +283,12 @@
 
       <section class="section" aria-labelledby="next-title" id="next">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">03 · 3주차 예고</p>
             <h2 id="next-title">3주차 예고 — 다음 묶음 후보 3가지</h2>
             <p class="lead">3주차 편성은 확정이 아니라 후보입니다. 아래 셋 중 무엇을 먼저 할지는 1호 데이터 재확인(2027-01-06) 결과를 보고 정합니다.</p>
           </div>
-          <article class="day-block" id="next-list">
+          <article class="day-block reveal" id="next-list">
             <div class="day-head">
               <span class="day-chip">3주차 후보</span>
               <span class="date">데이터 · 유입 점검 · 실전 실험기</span>
@@ -309,12 +310,12 @@
 
       <section class="section alt" aria-labelledby="check-title" id="checklist">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">04 · 복사해 쓸 주간 점검 체크리스트</p>
             <h2 id="check-title">복사해 쓸 주간 점검 체크리스트 4개</h2>
             <p class="lead">매주 새 글을 올리기 전에 아래 네 줄만 확인하세요.</p>
           </div>
-          <div class="check-card">
+          <div class="check-card reveal">
             <ul class="check-list">
               <li><code>free-ai-limits.json</code> 확인일(<code>checked_at</code>)이 최신인가?</li>
               <li><code>sitemap.xml</code>에 새 글 URL이 빠짐없이 들어갔는가?</li>
@@ -322,7 +323,7 @@
               <li>외부 게시(스레드·X·블로그)는 <strong>초안만 만들고 최종 승인 후</strong> 올리는가?</li>
             </ul>
           </div>
-          <div class="code-box">
+          <div class="code-box reveal">
             <div class="code-head"><span>text · 주간 점검 체크리스트 (복사용)</span><button class="copy-btn" type="button" data-copy="week2-checklist">복사</button></div>
             <pre><code id="week2-checklist">- [ ] free-ai-limits.json 확인일(checked_at)이 최신인가?
 - [ ] sitemap.xml에 새 글 URL이 빠짐없이 들어갔는가?
@@ -334,12 +335,12 @@
 
       <section class="section" aria-labelledby="related-title" id="related">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">05 · 바로 쓰기</p>
             <h2 id="related-title">바로 쓰기 — 함께 보면 좋은 제로랩 자료</h2>
             <p class="lead">2주차 월~일 7편과 무료 데이터 1·2호를 다음 한 번에 오갑니다.</p>
           </div>
-          <div class="grid-2">
+          <div class="grid-2 reveal">
             <article class="card">
               <h3>무료 데이터 1호 — 무료 AI·API 한도 표</h3>
               <p>2026-12-30 공식 문서로 확인한 13개 서비스의 무료 한도·카드 필요 여부·주의점·출처를 검색·필터로 봅니다.</p>
@@ -396,7 +397,9 @@
         var text = el.textContent;
         function done() {
           btn.textContent = "복사됨 ✓";
-          setTimeout(function () { btn.textContent = "복사"; }, 1600);
+          btn.classList.remove("is-failed");
+          btn.classList.add("is-copied");
+          setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("is-copied", "is-failed"); }, 1600);
         }
         function fallback() {
           try {
@@ -412,7 +415,9 @@
             done();
           } catch (e) {
             btn.textContent = "복사 불가";
-            setTimeout(function () { btn.textContent = "복사"; }, 1600);
+            btn.classList.remove("is-copied");
+            btn.classList.add("is-failed");
+            setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("is-copied", "is-failed"); }, 1600);
           }
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -423,5 +428,6 @@
       });
     });
   </script>
+  <script src="../assets/motion.js" defer></script>
 </body>
 </html>

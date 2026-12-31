@@ -134,6 +134,7 @@
       .scroll-hint { display: block; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -187,14 +188,14 @@
 
       <section class="section" aria-labelledby="summary-title" id="summary">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">01 · 한눈에 요약</p>
             <h2 id="summary-title">한눈에 요약 — 세 곳 다 0원, 무엇을 금지하는지가 다르다</h2>
           </div>
           <div class="post-copy">
             <p>정적 사이트는 서버가 필요 없어 무료 호스팅 선택지가 많습니다. 그중 가장 많이 비교하는 세 곳이 <strong>GitHub Pages · Cloudflare Pages · Vercel Hobby</strong>입니다. 셋 다 0원으로 시작할 수 있지만 <strong>상업적 사용·파일 크기·초과 시 정지</strong> 같은 제한 조건이 서로 다릅니다.</p>
           </div>
-          <div class="grid-3" style="margin-top:20px">
+          <div class="grid-3 reveal" style="margin-top:20px">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
               <h3>GitHub Pages — 가장 단순한 문서·포트폴리오</h3>
@@ -228,12 +229,12 @@
 
       <section class="section alt" aria-labelledby="compare-title" id="compare">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">02 · 비교표</p>
             <h2 id="compare-title">무료 정적 호스팅 3곳 비교 (2026-12-30 기준)</h2>
             <p class="lead">수치와 문구는 2026-12-30에 공식 문서를 직접 확인한 제로랩 정본 데이터 <code>data/free-ai-limits.json</code>과 그대로 맞췄습니다. 공식 문서에서 확인하지 못한 항목은 <code>공식 문서 확인 필요</code>로 남겼습니다.</p>
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap reveal">
             <table class="compare-table">
               <thead>
                 <tr>
@@ -276,13 +277,13 @@
 
       <section class="section" aria-labelledby="choose-title" id="choose">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">03 · 상황별 빠른 선택법</p>
             <h2 id="choose-title">상황별 빠른 선택법 — 내 프로젝트는 어디에 올릴까</h2>
             <p class="lead">셋 다 무료지만 용도에 따라 정답이 다릅니다. 아래 ①·②·③ 중 내 프로젝트에 맞는 줄을 먼저 고르세요.</p>
           </div>
 
-          <article class="day-block" id="choose1">
+          <article class="day-block reveal" id="choose1">
             <div class="day-head">
               <span class="day-chip">선택 ①</span>
               <span class="date">가장 단순한 문서·포트폴리오·정적 사이트</span>
@@ -311,7 +312,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="choose2">
+          <article class="day-block reveal" id="choose2">
             <div class="day-head">
               <span class="day-chip">선택 ②</span>
               <span class="date">커스텀 도메인 다수 · 빌드 분리 · R2/Workers 확장</span>
@@ -339,7 +340,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="choose3">
+          <article class="day-block reveal" id="choose3">
             <div class="day-head">
               <span class="day-chip">선택 ③</span>
               <span class="date">Next.js 등 프런트+함수 · 이미지 변환 중심</span>
@@ -372,13 +373,13 @@
 
       <section class="section alt" aria-labelledby="warn-title" id="warnings">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">04 · 놓치기 쉬운 주의점</p>
             <h2 id="warn-title">놓치기 쉬운 주의점 3가지</h2>
             <p class="lead">올리기 전에 아래 세 가지를 먼저 확인하세요.</p>
           </div>
 
-          <article class="day-block" id="warn1">
+          <article class="day-block reveal" id="warn1">
             <div class="day-head">
               <span class="day-chip">주의 ①</span>
               <span class="date">상업적·민감 거래 용도에 주의</span>
@@ -394,7 +395,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="warn2">
+          <article class="day-block reveal" id="warn2">
             <div class="day-head">
               <span class="day-chip">주의 ②</span>
               <span class="date">한도 초과 시 동작이 다름</span>
@@ -411,7 +412,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="warn3">
+          <article class="day-block reveal" id="warn3">
             <div class="day-head">
               <span class="day-chip">주의 ③</span>
               <span class="date">"카드 불필요" 여부는 GitHub Pages만 명시 확인</span>
@@ -429,12 +430,12 @@
 
       <section class="section" aria-labelledby="check-title" id="checklist">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">05 · 복사 체크리스트</p>
             <h2 id="check-title">복사해 쓸 선택 체크리스트 5개</h2>
             <p class="lead">올리기 전에 아래 다섯 줄만 확인하면 대부분의 실수를 피할 수 있습니다.</p>
           </div>
-          <div class="check-card">
+          <div class="check-card reveal">
             <ul class="check-list">
               <li>공개해도 되는 정적 사이트인가? (비공개·상업·민감 거래가 아닌가?)</li>
               <li>저장소 크기·파일당 용량(GitHub 1GB / Cloudflare 파일당 25MiB) 안에 들어오는가?</li>
@@ -448,12 +449,12 @@
 
       <section class="section alt" aria-labelledby="next-title" id="next">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">06 · 다음 화 예고</p>
             <h2 id="next-title">다음 화 예고 — 일요일 Supabase Free</h2>
             <p class="lead">토요일 정적 호스팅에 이어 일요일에는 무료 백엔드 Supabase Free의 1주 비활성 일시정지와 무백업 대응법을 다룹니다. 1주차 7편의 마지막 편입니다.</p>
           </div>
-          <div class="grid-2">
+          <div class="grid-2 reveal">
             <article class="card next-block">
               <div>
                 <h3><a href="supabase-free-pause-backup-guide.html">일(01-10) · Supabase Free 무료 한도 실전</a></h3>
@@ -496,5 +497,6 @@
       </span>
     </div>
   </footer>
+  <script src="../assets/motion.js" defer></script>
 </body>
 </html>

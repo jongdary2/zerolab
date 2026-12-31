@@ -102,6 +102,7 @@
     .card .card-link a { color: #1f6b52; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
     .card .card-hint { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
   </style>
+  <link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -157,14 +158,14 @@
 
       <section class="section" aria-labelledby="summary-title" id="summary">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">01 · 한눈에 요약</p>
             <h2 id="summary-title">한눈에 요약 — 4개 분야 × 5개, 바로 복사해 쓰는 프롬프트 20선</h2>
           </div>
           <div class="post-copy">
             <p>AI를 쓸 때마다 처음부터 지시문을 고민할 필요가 없도록, <strong>바로 복사해 칸만 채워 쓰는 실무 프롬프트 20개</strong>를 4개 분야로 묶었습니다. 실명·개인정보 0건(자리표시자만 사용) · 카테고리 필터 + 원클릭 복사 · JSON 정본 기반입니다.</p>
           </div>
-          <div class="grid-2" style="margin-top:20px">
+          <div class="grid-2 reveal" style="margin-top:20px">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
               <h3>업무·자동화 (5선)</h3>
@@ -203,12 +204,12 @@
 
       <section class="section alt" aria-labelledby="rules-title" id="rules">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">02 · 잘 쓰는 3가지 규칙</p>
             <h2 id="rules-title">잘 쓰는 3가지 규칙</h2>
             <p class="lead">프롬프트를 그대로 붙여 넣기 전에 이 세 가지만 지키면 실수가 크게 줄어듭니다.</p>
           </div>
-          <div class="grid-3">
+          <div class="grid-3 reveal">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
               <h3>자리표시자(<code>[붙여 넣기]</code>)만 바꾸기</h3>
@@ -233,12 +234,12 @@
 
       <section class="section" aria-labelledby="picks-title" id="picks">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">03 · 분야별 대표 프롬프트 1줄 보기</p>
             <h2 id="picks-title">분야별 대표 프롬프트 1줄 보기</h2>
             <p class="lead">20개 중 분야마다 대표 1개씩만 먼저 봅니다. 전체 20개 원문과 원클릭 복사 버튼은 <a href="../data/prompts.html" style="text-decoration:underline;font-weight:700">/data/prompts.html</a>에서 바로 쓸 수 있습니다.</p>
           </div>
-          <div class="grid-2">
+          <div class="grid-2 reveal">
             <article class="card">
               <div class="tag-row" style="margin-top:0"><span class="tag mint">업무 · work-01</span></div>
               <h3 style="margin-top:10px">회의록 → 액션아이템 표 정리</h3>
@@ -273,12 +274,12 @@
 
       <section class="section alt" aria-labelledby="check-title" id="checklist">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">04 · 복사해 쓸 주의 체크리스트</p>
             <h2 id="check-title">복사해 쓸 주의 체크리스트</h2>
             <p class="lead">발행·발송 전에 아래 세 줄만 확인하세요.</p>
           </div>
-          <div class="check-card">
+          <div class="check-card reveal">
             <ul class="check-list">
               <li>프롬프트에 실제 API 키·토큰·주민번호·계좌번호를 넣지 않았다</li>
               <li>AI가 만든 수치·날짜·링크는 원본 문서에서 직접 1회 대조했다</li>
@@ -290,12 +291,12 @@
 
       <section class="section" aria-labelledby="related-title" id="related">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">05 · 바로 쓰기</p>
             <h2 id="related-title">바로 쓰기 — 뷰어·원본 데이터·함께 보기</h2>
             <p class="lead">프롬프트 20선은 뷰어에서 검색·복사하고, 원본 JSON은 내려받아 내 도구·자동화에 그대로 붙여 씁니다.</p>
           </div>
-          <div class="grid-2">
+          <div class="grid-2 reveal">
             <article class="card">
               <h3>프롬프트 20선 뷰어</h3>
               <p>키워드 검색·카테고리 필터(전체 / 업무·자동화 / 검수·코드·PR / 구직·문서 작성 / 콘텐츠·리서치)와 카드별 원클릭 복사 버튼. 휴대폰에서는 카드가 한 줄로 펼쳐집니다.</p>
@@ -335,5 +336,6 @@
       </span>
     </div>
   </footer>
+  <script src="../assets/motion.js" defer></script>
 </body>
 </html>

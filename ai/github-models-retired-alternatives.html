@@ -132,6 +132,7 @@
       .scroll-hint { display: block; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -185,14 +186,14 @@
 
       <section class="section" aria-labelledby="summary-title" id="summary">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">01 · 한눈에 요약</p>
             <h2 id="summary-title">한눈에 요약 — GitHub Models는 2026-07-30부로 완전 종료</h2>
           </div>
           <div class="post-copy">
             <p>예전 블로그·유튜브 글에는 아직도 GitHub Models를 "무료 LLM 테스트 API"로 추천하는 경우가 많지만, <strong>2026-07-30부로 서비스가 완전히 종료</strong>됐습니다. 따라서 무료 토큰으로 프로토타입·개인 자동화를 테스트하려던 분은 <strong>다른 무료 AI API</strong>로 옮겨야 합니다.</p>
           </div>
-          <div class="grid-3" style="margin-top:20px">
+          <div class="grid-3 reveal" style="margin-top:20px">
             <article class="card">
               <span class="num" aria-hidden="true">1</span>
               <h3>2026-07-30 완전 종료 — 전부 사용 불가</h3>
@@ -226,12 +227,12 @@
 
       <section class="section alt" aria-labelledby="compare-title" id="compare">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">02 · 비교표</p>
             <h2 id="compare-title">대신 쓸 무료 등급·플랜 API 5곳 비교 (2026-12-30 기준)</h2>
             <p class="lead">수치와 문구는 2026-12-30에 공식 문서를 직접 확인한 제로랩 정본 데이터 <code>data/free-ai-limits.json</code>과 그대로 맞췄습니다. 공식 문서에서 확인하지 못한 항목은 <code>공식 문서 확인 필요</code>로 남겼습니다.</p>
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap reveal">
             <table class="compare-table">
               <thead>
                 <tr>
@@ -276,7 +277,7 @@
             </table>
           </div>
           <p class="scroll-hint">표가 넓으면 표 상자 안에서 옆으로 밀어서 볼 수 있습니다 →</p>
-          <div class="panel" style="margin-top:16px">
+          <div class="panel reveal" style="margin-top:16px">
             <h3>참고 — '완전 무료'로 보기 어려운 3곳</h3>
             <p><strong>Cerebras</strong>는 결제수단 등록 후 <strong>$5</strong>(30일 만료) 체험이고, <strong>Mistral Free</strong>는 API 호출 시 <strong>HTTP 402</strong>, <strong>Hugging Face Free</strong>는 월간 무료 크레딧이 <strong>0</strong>입니다. "완전 무료"만 찾고 있다면 위 5곳부터 확인하는 편이 안전합니다.</p>
           </div>
@@ -286,13 +287,13 @@
 
       <section class="section" aria-labelledby="choose-title" id="choose">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">03 · 상황별 빠른 선택법</p>
             <h2 id="choose-title">상황별 빠른 선택법 — 전환 3단계</h2>
             <p class="lead">기존 GitHub Models 호출을 어디로 옮길지, 상황별로 먼저 고르세요. 각 선택지에는 앞선 1주차 글 3편의 링크를 달았습니다.</p>
           </div>
 
-          <article class="day-block" id="choose1">
+          <article class="day-block reveal" id="choose1">
             <div class="day-head">
               <span class="day-chip">1단계</span>
               <span class="date">긴 문서 요약·다국어·AI Studio 테스트</span>
@@ -314,7 +315,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="choose2">
+          <article class="day-block reveal" id="choose2">
             <div class="day-head">
               <span class="day-chip">2단계</span>
               <span class="date">빠른 응답 확인·OpenAI 호환 엔드포인트 교체</span>
@@ -339,7 +340,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="choose3">
+          <article class="day-block reveal" id="choose3">
             <div class="day-head">
               <span class="day-chip">3단계</span>
               <span class="date">Cloudflare 생태계 · 소량 Embeddings/Rerank</span>
@@ -368,13 +369,13 @@
 
       <section class="section alt" aria-labelledby="warn-title" id="warnings">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">04 · 놓치기 쉬운 주의점</p>
             <h2 id="warn-title">옮길 때 놓치기 쉬운 주의점 3가지</h2>
             <p class="lead">옮기기 전에 아래 세 가지를 먼저 확인하세요.</p>
           </div>
 
-          <article class="day-block" id="warn1">
+          <article class="day-block reveal" id="warn1">
             <div class="day-head">
               <span class="day-chip">주의 ①</span>
               <span class="date">옛 <code>GITHUB_TOKEN</code> 호출부 교체</span>
@@ -387,7 +388,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="warn2">
+          <article class="day-block reveal" id="warn2">
             <div class="day-head">
               <span class="day-chip">주의 ②</span>
               <span class="date">카드 필요 여부 구분</span>
@@ -400,7 +401,7 @@
             </div>
           </article>
 
-          <article class="day-block" id="warn3">
+          <article class="day-block reveal" id="warn3">
             <div class="day-head">
               <span class="day-chip">주의 ③</span>
               <span class="date">무료 등급의 숨은 조건 · fallback</span>
@@ -423,12 +424,12 @@
 
       <section class="section" aria-labelledby="check-title" id="checklist">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">05 · 복사 체크리스트</p>
             <h2 id="check-title">복사해 쓸 체크리스트 5개</h2>
             <p class="lead">옮기기 전에 아래 다섯 줄만 확인하면 대부분의 실수를 피할 수 있습니다.</p>
           </div>
-          <div class="check-card">
+          <div class="check-card reveal">
             <ul class="check-list">
               <li>기존 프로젝트·GitHub Actions에서 GitHub Models 호출부를 모두 찾아냈다</li>
               <li>공식 대안(Azure AI Foundry · GitHub Copilot)과 무료 등급 API 5곳 중 목적에 맞는 곳을 골랐다</li>
@@ -442,12 +443,12 @@
 
       <section class="section alt" aria-labelledby="next-title" id="next">
         <div class="wrap">
-          <div class="section-head">
+          <div class="section-head reveal">
             <p class="kicker">06 · 다음 화 예고</p>
             <h2 id="next-title">다음 화 예고 (1주차 토~일)</h2>
             <p class="lead">월요일 13개 총정리, 화요일 Gemini, 수요일 Groq, 목요일 OpenRouter, 금요일 GitHub Models 종료에 이어 토·일요일에는 무료 정적 호스팅 3곳과 무료 백엔드 Supabase를 다룹니다.</p>
           </div>
-          <div class="grid-2">
+          <div class="grid-2 reveal">
             <article class="card next-block">
               <div>
                 <h3>토(01-09) · 무료 정적 호스팅 3곳</h3>
@@ -488,5 +489,6 @@
       </span>
     </div>
   </footer>
+  <script src="../assets/motion.js" defer></script>
 </body>
 </html>
