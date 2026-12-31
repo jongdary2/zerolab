@@ -1,0 +1,164 @@
+/* ZeroLab 공통 헤더·메뉴·드롭다운·모바일 드로어 (Stage 1, 2027-01-01)
+   홈(index.html)과 ai/*, data/* 모든 페이지가 함께 로드합니다.
+   - 데스크톱(> 960px): 로고 + 메뉴 5개 + CTA 1개. '무료 데이터'는 hover·focus·클릭으로 하위 2개를 엽니다.
+   - 태블릿·모바일(<= 960px, JS 켜짐): 햄버거 버튼 + 드로어 메뉴(하위 링크는 펼쳐진 상태로 표시).
+   - JS 꺼짐(nav-js 클래스 없음): 햄버거·드롭다운 버튼을 숨기고 링크를 그대로 펼쳐 보여 줍니다. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(247, 248, 245, .92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(227, 232, 229, .8);
+}
+.nav { position: relative; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; color: var(--ink, #172238); font-size: 18px; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+.brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 12px; color: var(--mint, #a8f0d1); background: var(--navy, #101b2d); font-size: 18px; }
+
+/* 햄버거 버튼 — JS가 있을 때만 모바일에서 보입니다. */
+.nav-toggle {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #d8dfdb;
+  border-radius: 12px;
+  background: var(--white, #fff);
+  color: var(--ink, #172238);
+}
+.nav-toggle:hover { background: #eef4f0; }
+.nav-toggle-icon { display: inline-flex; flex-direction: column; justify-content: center; gap: 4px; width: 20px; height: 14px; }
+.nav-toggle-icon span { display: block; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .18s ease, opacity .18s ease; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* 데스크톱 메뉴 */
+.nav-menu { flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: flex-end; gap: 26px; }
+.nav-links { align-self: stretch; display: flex; align-items: center; gap: 24px; margin: 0; padding: 0; list-style: none; color: #59667a; font-size: 14px; font-weight: 650; }
+.nav-item { position: relative; display: flex; align-items: center; }
+.has-dropdown { align-self: stretch; }
+.nav-link { display: inline-flex; align-items: center; padding: 6px 0; color: #59667a; font-size: 14px; font-weight: 650; white-space: nowrap; }
+.nav-link:hover { color: var(--ink, #172238); }
+.nav-link[aria-current="page"], .nav-link.is-active { color: var(--ink, #172238); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #47ad88; }
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border: 1px solid #d8dfdb;
+  border-radius: 999px;
+  background: var(--white, #fff);
+  color: var(--ink, #172238);
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.nav-cta:hover { border-color: #bfcac4; }
+
+/* '무료 데이터' 드롭다운 */
+.nav-drop-toggle { display: none; }
+.nav-js .nav-drop-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 32px;
+  margin-left: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #59667a;
+  font-size: 12px;
+  line-height: 1;
+}
+.nav-js .nav-drop-toggle:hover { color: var(--ink, #172238); background: #eef4f0; }
+.nav-caret { display: inline-block; transition: transform .18s ease; }
+.nav-drop-toggle[aria-expanded="true"] .nav-caret,
+.has-dropdown.is-open .nav-caret { transform: rotate(180deg); }
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  z-index: 30;
+  display: none;
+  min-width: 236px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--line, #e3e8e5);
+  border-radius: 14px;
+  background: var(--white, #fff);
+  box-shadow: 0 18px 40px rgba(17, 32, 53, .12);
+}
+.has-dropdown:hover:not(.hover-off) > .nav-dropdown,
+.has-dropdown.is-open > .nav-dropdown { display: block; }
+/* JS가 없을 때는 키보드 포커스(focus-within)만으로도 하위 링크가 열립니다. */
+html:not(.nav-js) .has-dropdown:focus-within > .nav-dropdown { display: block; }
+.nav-dropdown a { display: block; padding: 10px 12px; border-radius: 9px; color: #33415a; font-size: 13.5px; font-weight: 650; white-space: nowrap; }
+.nav-dropdown a:hover { background: #eef4f0; color: var(--ink, #172238); }
+.nav-dropdown a[aria-current="page"], .nav-dropdown a.is-current { background: #eef4f0; color: var(--ink, #172238); font-weight: 800; }
+
+/* 태블릿·모바일 공통(<= 960px) — 먼저 JS 없는 환경의 펼침 메뉴부터 정의합니다. */
+@media (max-width: 960px) {
+  .nav { flex-wrap: wrap; min-height: 0; padding: 10px 0 9px; gap: 4px 16px; }
+  .nav-menu { flex: 1 1 100%; align-self: auto; flex-wrap: wrap; justify-content: flex-start; gap: 6px 16px; }
+  .nav-links { align-self: auto; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+  .nav-item, .has-dropdown { align-self: auto; }
+  .nav-link { padding: 2px 0; font-size: 13px; }
+  .nav-dropdown { position: static; display: block; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .nav-dropdown li { display: inline-block; margin-right: 10px; }
+  .nav-dropdown a { display: inline-block; padding: 2px 0; border-radius: 0; font-size: 12.5px; white-space: normal; }
+  .nav-dropdown a:hover, .nav-dropdown a.is-current { background: transparent; }
+  .nav-cta { padding: 7px 14px; font-size: 13px; }
+
+  /* JS가 켜진 태블릿·모바일 — 햄버거 + 드로어 */
+  html.nav-js .nav { flex-wrap: nowrap; min-height: 64px; padding: 0; gap: 12px; }
+  html.nav-js .nav-toggle { display: inline-flex; }
+  html.nav-js .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    flex: none;
+    align-self: auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    padding: 6px 20px 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--white, #fff);
+    border-top: 1px solid var(--line, #e3e8e5);
+    border-bottom: 1px solid var(--line, #e3e8e5);
+    box-shadow: 0 18px 34px rgba(17, 32, 53, .14);
+  }
+  html.nav-js .nav-menu.is-open { display: flex; }
+  html.nav-js .nav-links { flex: none; align-self: auto; flex-direction: column; align-items: stretch; gap: 0; width: 100%; font-size: 16px; }
+  html.nav-js .nav-item { display: block; border-bottom: 1px solid #eef1ef; }
+  html.nav-js .nav-link { display: block; padding: 14px 2px; font-size: 16px; font-weight: 700; }
+  html.nav-js .nav-drop-toggle { display: none; }
+  html.nav-js .nav-dropdown { position: static; display: block; min-width: 0; margin: -4px 0 12px; padding: 2px 0 2px 12px; border: 0; border-left: 2px solid #cfe9dc; border-radius: 0; background: transparent; box-shadow: none; }
+  html.nav-js .nav-dropdown li { display: block; margin: 0; }
+  html.nav-js .nav-dropdown a { display: block; padding: 11px 10px; border-radius: 8px; font-size: 15px; font-weight: 650; white-space: normal; }
+  html.nav-js .nav-dropdown a:hover { background: #eef4f0; }
+  html.nav-js .nav-dropdown a.is-current { background: #eef4f0; color: var(--ink, #172238); font-weight: 800; }
+  html.nav-js .nav-cta { display: flex; min-height: 48px; margin-top: 14px; padding: 0 18px; border-color: var(--navy, #101b2d); background: var(--navy, #101b2d); color: #fff; font-size: 15px; font-weight: 800; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle-icon span, .nav-caret { transition: none; }
+}

@@ -79,6 +79,7 @@
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101b2d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23a8f0d1' font-family='sans-serif'%3EZ%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/phase1.css">
+  <link rel="stylesheet" href="../assets/nav.css">
   <style>
     /* 이 글 전용 최소 스타일 — 공용 phase1.css 위에 덧붙입니다. */
     .post-copy p { margin: 0 0 12px; color: #33415a; font-size: 15px; line-height: 1.8; }
@@ -128,17 +129,29 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="주요 메뉴">
       <a class="brand" href="../index.html" aria-label="ZeroLab 홈"><span class="brand-mark" aria-hidden="true">Z</span><span>ZeroLab</span></a>
-      <div class="nav-links">
-        <a href="../index.html#work">작업물</a>
-        <a href="../index.html#forms">무료 서식</a>
-        <a href="../index.html#downloads">통합 패키지</a>
-        <a href="../index.html#about">소개</a>
-        <a href="index.html">AI · 에이전트</a>
-        <a href="../data/free-ai-limits.html">무료 데이터</a>
+      <button class="nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <div class="nav-menu" id="site-menu">
+        <ul class="nav-links">
+          <li class="nav-item"><a class="nav-link" href="../index.html#forms">무료 서식</a></li>
+          <li class="nav-item has-dropdown">
+            <a class="nav-link" href="../data/free-ai-limits.html">무료 데이터</a>
+            <button class="nav-drop-toggle" type="button" aria-controls="nav-data-menu" aria-expanded="false" aria-label="무료 데이터 하위 메뉴"><span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-dropdown" id="nav-data-menu">
+              <li><a href="../data/free-ai-limits.html">무료 AI·API 한도 표</a></li>
+              <li><a href="../data/prompts.html">프롬프트 20선</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="../ai/index.html" aria-current="page">AI · 에이전트</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#work">도구 · 작업물</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#about">소개</a></li>
+        </ul>
+        <a class="nav-cta" href="../index.html#downloads">통합 패키지 <span aria-hidden="true">↗</span></a>
       </div>
-      <a class="nav-cta" href="../data/free-ai-limits.html">무료 한도 표 <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+  <script src="../assets/nav.js"></script>
 
   <main>
     <article>
