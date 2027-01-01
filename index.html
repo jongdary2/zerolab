@@ -604,8 +604,8 @@
       {
         id: "sheets-erp-starter-guide",
         title: "구글 시트 0원 ERP 시작법",
-        category: "automation",
-        categoryLabel: "업무 자동화",
+        category: "guide",
+        categoryLabel: "실전 가이드",
         icon: "⟳",
         tone: "",
         badge: "실전 가이드",
@@ -879,7 +879,7 @@
           initControls();
           render(true);
         } catch (err) {
-          showLoadError("인터넷 연결을 확인한 뒤 다시 시도해 주세요. 목록 파일(data/forms-catalog.json)을 읽지 못했습니다.");
+          showLoadError("인터넷 연결을 확인한 뒤 다시 시도해 주세요. 목록 파일을 읽지 못했습니다.");
         } finally {
           if (timer) clearTimeout(timer);
         }
