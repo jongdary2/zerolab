@@ -1,6 +1,6 @@
-/* ZeroLab Stage 2 — 시각화·모션 (2027-01-01, PR #13 프로토타입 → PR #14 하위 페이지 전체 확장)
-   ai/·data/ 하위 페이지 19개(ai/ai-cross-review-template.html 1 + PR #14 확장 18)에서 로드합니다.
-   홈 index.html은 3단계 경량화에서 별도로 다룹니다.
+/* ZeroLab Stage 2 — 시각화·모션 (2027-01-01, PR #13 프로토타입 → PR #14 하위 페이지 전체 확장 → PR #16 홈·forms 연결)
+   ai/·data/ 하위 페이지 19개(ai/ai-cross-review-template.html 1 + PR #14 확장 18)와
+   홈 index.html, forms.html 에서 로드합니다. (홈·forms 의 부유·글로우 키프레임은 각 페이지 <style>에 있습니다.)
    - phase1.css·nav.css는 건드리지 않고, 이 파일 하나만 빼면 모션이 0으로 돌아갑니다.
    - 0원 순수 CSS + 최소 JS(motion.js). 외부 라이브러리·폰트·이미지 0.
    - 원칙: JS가 꺼졌거나 prefers-reduced-motion: reduce 이면 내용은 숨김 없이 그대로 보입니다. */
